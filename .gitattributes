@@ -1,0 +1,20 @@
+# Normalizacion de finales de linea (Argos).
+# Motivo: la copia desplegada en CT108 llego con CRLF (working-tree Windows via tar)
+# y `backup.sh` fallo en `set -o pipefail` (el `\r` invalida la opcion). Los scripts
+# y el SQL que se despliegan al homelab (Linux) DEBEN llegar con LF.
+
+# Normalizar texto por defecto, dejando que git decida el resto.
+* text=auto
+
+# Scripts de shell y SQL: SIEMPRE LF, en el repo y en el working-tree.
+*.sh   text eol=lf
+*.bash text eol=lf
+*.sql  text eol=lf
+
+# Ficheros de entorno/compose/proxy que tambien viajan al Linux del homelab.
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.tmpl text eol=lf
+Caddyfile   text eol=lf
+.env.example text eol=lf
+.gitattributes text eol=lf

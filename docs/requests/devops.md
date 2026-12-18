@@ -286,3 +286,12 @@ Cuando exista el equipo:
 - **Probar la restauración desde el off-site** y registrarla en `docs/runbooks/restore.md`.
 
 Hasta entonces el backup sigue siendo solo al NAS (destino único, RAID0).
+
+## Escaneo del paquete compilado + HSTS (de security-privacy, 2026-12-18)
+
+Implementar `docs/security/csp-y-escaneo-paquete.md` §2: nuevo job **`package-scan-web`** (gitleaks
+en modo filesystem sobre `apps/web/.next/` tras el build, **bloqueante**), fichero
+`.gitleaks.package.toml` con denylist (service_role, JWT_SECRET, Turnstile secret, PEM, webhook
+secrets, tokens) y **allowlist** (anon key de Supabase y Turnstile site key, públicas por diseño),
+paso de escaneo del **APK** en el flujo de build local (ADR-0007, aborta si hay secretos), y
+confirmar `includeSubDomains`/`preload` del HSTS antes de activarlos.

@@ -1,0 +1,4 @@
+# El kong.yml RENDERIZADO contiene las claves reales ANON_KEY/SERVICE_ROLE_KEY:
+# NUNCA debe versionarse. La fuente versionada es kong.yml.tmpl; bootstrap.sh
+# genera kong.yml a partir de ella en el despliegue.
+kong.yml

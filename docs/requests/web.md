@@ -99,3 +99,12 @@ tipo inferido de `RootLayout` y revienta en el monorepo. Posibles arreglos (en t
 (`@argos/core`, `@argos/ui`: 40 tests en verde) están bien; **solo `@argos/web` deja el job
 `quality` en rojo**. Hasta que arregles estos 3 puntos, `main` no puede quedar 100% verde.
 Cuando los tengas, avísame o al director y re-corremos la CI.
+
+## CSP y cabeceras de seguridad (de security-privacy, 2026-12-18)
+
+Implementar la spec de `docs/security/csp-y-escaneo-paquete.md` §1: **nonce por petición** en
+`middleware.ts` + CSP dinámica (sin `unsafe-inline`; con `strict-dynamic`), cabeceras estáticas en
+`next.config.mjs` (`headers()`), relajación por entorno en dev (HMR), **despliegue inicial en
+`Content-Security-Policy-Report-Only` sobre staging** antes de bloquear, y ampliación de
+`connect-src`/`script-src` por variable de entorno cuando entre la observabilidad (ADR-0010).
+Valores exactos (connect-src a `api.argos.mrtony.net` + `wss`, Turnstile, etc.) en el documento.

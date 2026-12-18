@@ -1,7 +1,17 @@
-# Kong declarativo (DB-less) para Supabase self-hosted de Argos.
+# PLANTILLA de Kong declarativo (DB-less) para Supabase self-hosted de Argos.
+# ESTA es la fuente versionada; `infra/compose/bootstrap.sh` la renderiza en
+# `infra/kong/kong.yml` sustituyendo ${ANON_KEY}/${SERVICE_ROLE_KEY} por las claves
+# reales del .env y dejando el resultado en modo 644.
+#
+# Por que renderizar (hallazgo del despliegue en CT108): Kong 2.8.1 NO expande
+# `${ANON_KEY}`/`${SERVICE_ROLE_KEY}` por si solo (y el contenedor recibe los nombres
+# SUPABASE_ANON_KEY/SUPABASE_SERVICE_KEY, distintos), asi que registraba el literal y
+# toda peticion daba "Invalid authentication credentials". El fichero renderizado DEBE
+# quedar 644: el usuario `kong` del contenedor no es root y no puede leer un 600.
+#
 # Publica Auth/REST/Realtime/Storage/Functions/Studio bajo api.argos.mrtony.net (ADR-0004).
-# Clave de seguridad: PostgREST ya expone SOLO el esquema `api` (ADR-0002); aqui ademas
-# se controla el acceso por consumidor (anon / service_role).
+# PostgREST ya expone SOLO el esquema `api` (ADR-0002); aqui ademas se controla el acceso
+# por consumidor (anon / service_role).
 _format_version: "2.1"
 _transform: true
 
