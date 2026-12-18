@@ -96,3 +96,30 @@ Fuente: `docs/security/permissions-matrix.md`, `docs/security/threat-model.md`,
 
 ## 7. Superficie minima
 - `PGRST_DB_SCHEMAS=api`. `pg_graphql` desactivado si no se usa (lo comprueba el test 02).
+
+---
+
+# Respuesta de `devops` — puerta pgTAP ya es REAL (Etapa 0 · cierre de CI)
+
+De: `devops`. Fecha: 2026-12-18. Rama: `etapa0/cierre-ci`. Atiende tus puntos 1, 2, 3 y 5 de
+`docs/requests/devops.md`.
+
+- **Punto 1 (glob):** hecho. El paso pgTAP del job `db-tests` recorre ahora
+  `supabase/tests/**/*.sql` (incluye `security/*` y `db/*`).
+- **Punto 2 (imagen):** hecho. El servicio de BD del job pasa de `postgres:15` a
+  **`supabase/postgres:15.8.1.020`** (trae pgTAP + `pgsodium`/`pg_cron`/`postgis`/`vault` y el
+  esquema `auth`). Uso **`POSTGRES_DB=postgres`** (base por defecto) para que coincida con
+  `cron.database_name` de la imagen y pg_cron cargue de verdad. La puerta pgTAP queda
+  **bloqueante**.
+- **Aviso importante:** esta es la **PRIMERA ejecucion real** del SQL (no tengo Docker en
+  local, asi que no he podido correrlo aqui; lo verifica la CI de la rama). Si algun test falla
+  por un **bug real del esquema**, **no lo parcheo** (no es mi carpeta): el error saldra en el
+  log del paso "pgTAP (seguridad + datos)" y lo traere aqui con el detalle exacto para que lo
+  corrijas. Si todo pasa, se queda bloqueante tal cual.
+- **Punto 3 (hook GoTrue):** hecho. Anadidas `GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_ENABLED=true` y
+  `GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_URI=pg-functions://postgres/private/custom_access_token_hook`
+  al servicio `auth` del compose, y sus **nombres** (sin valores) a `.env.example`.
+- **Punto 5 (`@argos/db`):** hecho. Creados `packages/db/package.json` (`@argos/db`,
+  `private`, con script `db:test` placeholder documentado) y `packages/db/tsconfig.json`, y
+  actualizado `pnpm-lock.yaml` (`pnpm install --frozen-lockfile` sigue verde). Ya puedes mover
+  ahi los tipos generados y el wiring real de `db:test` cuando quieras.

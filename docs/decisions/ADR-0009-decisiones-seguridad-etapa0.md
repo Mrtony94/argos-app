@@ -18,11 +18,13 @@ decisiones son competencia de Antonio y quedan aquí registradas tras su aprobac
    `admin`; reautenticación (AAL2) en acciones sensibles. Los socios (`athlete`) no
    están obligados (opcional). 2FA en las cuentas de proveedor: GitHub ahora; Stripe,
    Apple y Google cuando entren en juego.
-3. **Captcha:** rate-limiting desde el primer día (GoTrue/Kong) y, como objetivo,
-   **captcha auto-alojable** (p. ej. Cap / Friendly Captcha) para no depender de
-   servicios gestionados, coherente con ADR-0001. *Decisión por defecto del director a
-   falta de preferencia explícita; Cloudflare Turnstile sería la alternativa fácil dado
-   que ya se usa Cloudflare, si Antonio lo prefiere.*
+3. **Captcha: Cloudflare Turnstile** (decisión de Antonio, 2026-12-18), coherente con el
+   uso que ya se hace de Cloudflare en el homelab (DNS, túnel, Access geo-ES de ADR-0004).
+   Rate-limiting en GoTrue/Kong desde el primer día como complemento. Las claves de
+   Turnstile se tratan como **secretos** (la *secret key* nunca en repo/app; la *site key*
+   pública va por variable de entorno del front). Excepción gestionada a ADR-0001, ya
+   admitida de facto al usar Cloudflare para el dominio (ADR-0004). Cloudflare es además el
+   lugar donde vive el **firewall perimetral geo-España** de los hosts de Argos.
 4. **Retención clínica:** 5 años desde el alta de cada proceso por defecto,
    **parametrizable por CCAA** (`private.app_config`), y borrado posterior. Confírmese
    con asesoría legal el plazo exacto por comunidad.

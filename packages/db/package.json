@@ -1,0 +1,13 @@
+{
+  "name": "@argos/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Contrato de datos de Argos: documentacion del esquema (migraciones en supabase/), forma del claim multi-box y wiring de db:test (migraciones + pgTAP). STUB de bootstrap (Etapa 0); los tipos generados y el resto los aporta db-backend.",
+  "type": "module",
+  "scripts": {
+    "db:test": "node -e \"console.log('@argos/db db:test: la puerta real corre en CI (job db-tests): aplica supabase/migrations/*.sql y ejecuta pgTAP (supabase/tests/**/*.sql) sobre supabase/postgres. En local: levanta infra/compose/docker-compose.yml y corre psql, o usa esta tarea cuando db-backend conecte el runner. Placeholder sin stack: OK.')\""
+  },
+  "devDependencies": {
+    "@argos/config": "workspace:*"
+  }
+}

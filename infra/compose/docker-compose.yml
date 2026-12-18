@@ -102,6 +102,10 @@ services:
       GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
       GOTRUE_DISABLE_SIGNUP: "false"
       GOTRUE_MAILER_AUTOCONFIRM: "false"
+      # Hook de acceso (ADR-0008 §multi-box): GoTrue llama a la funcion SQL que cachea
+      # rol/box en el JWT (claim `box_roles`). No es un secreto; URI fija pg-functions.
+      GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_ENABLED: "true"
+      GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_URI: "pg-functions://postgres/private/custom_access_token_hook"
 
   # ---------------------------------------------------------------------------
   # PostgREST — expone UNICAMENTE el esquema `api` (ADR-0002/0008).
