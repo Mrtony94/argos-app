@@ -3,9 +3,9 @@
 Argos es un ecosistema para CrossFit, Hyrox, fuerza, running y nutrición:
 - app móvil del atleta y modo coach (Expo);
 - web pública, panel del box, panel del profesional (Argos Nutri y Argos Fisio) y administración (Next.js);
-- backend en Supabase (región Frankfurt).
+- backend en Supabase **auto-alojado** en el homelab (Proxmox).
 
-La especificación completa está en `docs/spec/especificacion-tecnica.md`. Ante cualquier duda manda ese documento.
+La especificación completa está en `docs/spec/especificacion-tecnica.md`. Ante cualquier duda manda ese documento, **salvo que una ADR en `docs/decisions/` lo contradiga: las ADR prevalecen sobre el spec y sobre estas instrucciones.** En particular, el despliegue es **100 % auto-alojado** (ADR-0001..0007): nada de servicios gestionados en la nube (Supabase Cloud, Vercel, EAS, Sentry, PostHog, Better Stack) salvo GitHub para el código.
 
 ## Tu papel en la sesión principal
 
@@ -23,14 +23,14 @@ Reglas de orquestación:
 
 ## Por dónde empezar
 
-Etapa 0 · Cimientos: `architect` y `devops` primero (repositorio, entornos, CI/CD, Supabase staging, Vercel, EAS, Sentry, PostHog y Better Stack); después `design-system` y `security-privacy`. La observabilidad va desde el primer día.
+Etapa 0 · Cimientos: `architect` y `devops` primero (repositorio, entornos, CI/CD, Supabase self-hosted en Docker, despliegue auto-alojado en Proxmox, build local de APK, y observabilidad con GlitchTip + Umami + Uptime Kuma); después `design-system` y `security-privacy`. La observabilidad va desde el primer día. Detalles en `docs/decisions/` (ADR-0001..0007).
 
 ## Reglas que no se negocian
 
 - Nadie lee la base de datos directamente: tablas en esquemas privados, solo el esquema `api` expuesto y RLS en todas las tablas igualmente.
 - Ninguna clave secreta en la app, la web ni el repositorio.
 - Un socio solo ve lo suyo; un profesional solo ve a los pacientes de su centro que atiende.
-- Ningún dato personal ni de salud en logs, Sentry o PostHog.
+- Ningún dato personal ni de salud en logs ni en la telemetría (GlitchTip, Umami).
 - La historia clínica se conserva 5 años desde el alta de cada proceso (o más si la comunidad autónoma lo exige) y después se borra.
 - Argos no tiene IA dentro: reconocimiento en el dispositivo y reglas fijas. Los asistentes de IA solo entran por el servidor MCP, con permisos del usuario.
 

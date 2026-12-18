@@ -12,3 +12,4 @@ Formato: Estado · Fecha · Contexto · Decisión · Consecuencias · Alternativ
 | [0005](ADR-0005-alertas-telegram.md) | Alertas por Telegram | Aceptada |
 | [0006](ADR-0006-backups-synology.md) | Copias de seguridad en Synology NAS | Aceptada |
 | [0007](ADR-0007-codigo-github-apk-local.md) | Código en GitHub + build de APK local | Aceptada |
+| [0008](ADR-0008-modelo-acceso-datos.md) | Modelo de acceso a datos (`api`, RPC, Edge Functions, idempotencia, multi-box) | Aceptada |
