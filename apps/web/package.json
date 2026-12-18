@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "echo \"@argos/web: sin tests en el bootstrap de la Etapa 0\""
+    "test": "vitest run"
   },
   "dependencies": {
     "@argos/core": "workspace:*",
@@ -25,6 +25,7 @@
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
   }
 }

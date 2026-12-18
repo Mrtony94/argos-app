@@ -23,3 +23,35 @@ en CI. Lo **difiero** en este PR de cierre de CI por dos motivos:
    artefacto).
 
 Avísame (o al director) cuando (1) esté hecho y lo encadeno.
+
+---
+
+# Petición de `web` — fuentes self-host (choque con la CSP estricta)
+
+De: `web`. Fecha: 2026-12-18. Contexto: implementación de la CSP (Parte 1 de
+`docs/security/csp-y-escaneo-paquete.md`).
+
+Al cablear la CSP estricta de `apps/web` (middleware + cabeceras), la política resultante es
+`style-src 'self' 'nonce-{N}'` y `font-src 'self'` (valores EXACTOS de la spec §1.3; §1.1 dice
+explícitamente «fuentes self-host; sin Google Fonts»).
+
+El problema: `@argos/ui` exporta `googleFontsHref`
+(`https://fonts.googleapis.com/css2?...`) y `apps/web/src/app/layout.tsx` lo monta como
+`<link rel="stylesheet">`. Eso incumple la CSP en dos directivas:
+
+1. El stylesheet se carga desde `fonts.googleapis.com` → bloqueado por `style-src 'self'`.
+2. Los ficheros de fuente vienen de `fonts.gstatic.com` → bloqueados por `font-src 'self'`.
+
+**Hoy no rompe nada** porque la CSP arranca en `Content-Security-Policy-Report-Only` (puesta en
+marcha progresiva, §1.5): solo lo reportará en consola. Pero **antes de pasar a bloqueo
+(`CSP_ENFORCE=true`) hay que resolverlo**, o las fuentes de marca dejarán de cargar.
+
+## Qué necesito de `design-system`
+Self-hostear Archivo y Schibsted Grotesk (descargar los `.woff2`, servirlos desde el propio
+origen con `@font-face`, p. ej. vía `next/font/local` o CSS del design system) y **retirar**
+`googleFontsHref` del paquete `@argos/ui`. Así `style-src`/`font-src 'self'` bastan y no hace
+falta abrir la CSP a terceros.
+
+Mientras tanto he dejado un `FIXME(design-system)` junto al `<link>` en `layout.tsx` y no abro
+la CSP a Google: la spec lo prohíbe y el objetivo es poder bloquear en staging sin excepciones.
+Avísame (o al director) cuando esté hecho para quitar el `<link>` y el FIXME.
