@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Pantalla del evento (TV)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:1280px;height:720px;background:#0C0D10;color:#FFFFFF;font-family:'Schibsted Grotesk',sans-serif;display:flex;flex-direction:column;padding:36px 48px;gap:22px"><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><p style="margin:0;font-size:18px;font-weight:800;color:#C6FF3D;letter-spacing:0.08em">RELEVOS HYROX ENTRE BOXES · RX MIXTO</p><p style="margin:6px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:46px">Prueba 1 · Heat 4</p></div><div style="text-align:right"><p style="margin:0;font-size:16px;opacity:0.6">Tiempo</p><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:72px;font-variant-numeric:tabular-nums;color:#FF5A1F">14:22</p></div></div><div style="display:flex;flex-direction:column;gap:10px;flex:1"><div style="display:grid;grid-template-columns:48px 1fr 120px 120px;align-items:center;padding:14px 20px;border-radius:14px;background:#1F2228;font-size:22px;font-weight:800"><span style="font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:30px">1</span><span>Retiro A<span style="font-size:14px;font-weight:600;opacity:0.6;margin-left:10px">CrossFit Retiro</span></span><span style="text-align:right">25:12</span><span style="text-align:right;color:#C6FF3D">100</span></div><div style="display:grid;grid-template-columns:48px 1fr 120px 120px;align-items:center;padding:14px 20px;border-radius:14px;background:#3A1A14;font-size:22px;font-weight:800"><span style="font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:30px">2</span><span>Vallecas A<span style="font-size:14px;font-weight:600;opacity:0.6;margin-left:10px">Box Vallecas</span></span><span style="text-align:right">en curso</span><span style="text-align:right;color:#C6FF3D">—</span></div><div style="display:grid;grid-template-columns:48px 1fr 120px 120px;align-items:center;padding:14px 20px;border-radius:14px;background:#1F2228;font-size:22px;font-weight:800"><span style="font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:30px">3</span><span>Chamberí B<span style="font-size:14px;font-weight:600;opacity:0.6;margin-left:10px">Hybrid Lab</span></span><span style="text-align:right">26:58</span><span style="text-align:right;color:#C6FF3D">90</span></div><div style="display:grid;grid-template-columns:48px 1fr 120px 120px;align-items:center;padding:14px 20px;border-radius:14px;background:#1F2228;font-size:22px;font-weight:800"><span style="font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:30px">4</span><span>Norte A<span style="font-size:14px;font-weight:600;opacity:0.6;margin-left:10px">Norte TC</span></span><span style="text-align:right">27:30</span><span style="text-align:right;color:#C6FF3D">85</span></div><div style="display:grid;grid-template-columns:48px 1fr 120px 120px;align-items:center;padding:14px 20px;border-radius:14px;background:#1F2228;font-size:22px;font-weight:800"><span style="font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:30px">5</span><span>Getafe A<span style="font-size:14px;font-weight:600;opacity:0.6;margin-left:10px">Getafe Functional</span></span><span style="text-align:right">en curso</span><span style="text-align:right;color:#C6FF3D">—</span></div></div><div style="display:flex;justify-content:space-between;font-size:16px;opacity:0.7"><span>Siguiente: heat 5 a las 10:40 · Chamberí A, Vallecas B, Norte B, Getafe B</span><span>Clasificación en directo: argos.app/e/relevos-madrid</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  renderVals() {
+    const P = palette(this.props.theme);
+    const dark = this.props.theme === 'dark';
+    return { ...P, danger: dark ? '#FF6B6B' : '#C62828', dangerBg: dark ? '#2A1515' : '#FDECEC', warnBg: dark ? '#2B2410' : '#FFF4D6', warnText: dark ? '#F2C94C' : '#8A5A00' };
+  }
+}
+</script>
+</body>
+</html>

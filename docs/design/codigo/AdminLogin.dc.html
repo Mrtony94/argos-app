@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Acceso al panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:#0C0D10;font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;align-items:center;justify-content:center;padding:40px"><div style="width:420px;background:{{surface}};border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:16px"><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:118%;font-weight:900;font-size:24px">ARGOS <span style="font-size:11px;color:{{accent}};font-weight:800;vertical-align:middle">ADMIN</span></p><sc-if value="{{paso1}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:14px"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:24px">Acceso al panel</h1><div style="display:flex;flex-direction:column;gap:6px"><label for="a-email" style="font-size:13px;font-weight:600">Email</label><input id="a-email" type="email" value="antonio@argos.app" placeholder="" style="height:44px;border-radius:10px;border:1px solid {{border}};background:{{bg}};color:{{text}};padding:0 12px;font-size:14px;font-family:'Schibsted Grotesk',sans-serif"></div><div style="display:flex;flex-direction:column;gap:6px"><label for="a-pass" style="font-size:13px;font-weight:600">Contraseña</label><input id="a-pass" type="password" placeholder="••••••••••" style="height:44px;border-radius:10px;border:1px solid {{border}};background:{{bg}};color:{{text}};padding:0 12px;font-size:14px;font-family:'Schibsted Grotesk',sans-serif"></div><button onClick="{{siguiente}}" style="height:46px;border:none;border-radius:12px;background:{{accent}};color:{{ink}};font-size:15px;font-weight:800;cursor:pointer">Continuar</button></div></sc-if><sc-if value="{{paso2}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:14px"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:24px">Código de verificación</h1><p style="margin:0;font-size:14px;color:{{textDim}}">Escribe el código de 6 cifras de tu app de autenticación.</p><div style="display:flex;gap:8px"><span style="width:46px;height:54px;border-radius:12px;border:1px solid {{border}};background:{{bg}};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800">4</span><span style="width:46px;height:54px;border-radius:12px;border:1px solid {{border}};background:{{bg}};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800">8</span><span style="width:46px;height:54px;border-radius:12px;border:1px solid {{border}};background:{{bg}};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800">1</span><span style="width:46px;height:54px;border-radius:12px;border:1px solid {{border}};background:{{bg}};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800">·</span><span style="width:46px;height:54px;border-radius:12px;border:1px solid {{border}};background:{{bg}};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800">·</span><span style="width:46px;height:54px;border-radius:12px;border:1px solid {{border}};background:{{bg}};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800">·</span></div><a href="Admin.dc.html" style="height:46px;border-radius:12px;background:{{accent}};color:{{ink}};font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center">Entrar</a><button onClick="{{atras}}" style="height:40px;border:none;background:transparent;color:{{textDim}};font-size:13px;cursor:pointer">Volver</button></div></sc-if><p style="margin:0;font-size:12px;color:{{textFaint}};line-height:1.5">Solo personal autorizado. Cada acceso queda registrado con IP y hora. Acceso únicamente a través de Cloudflare Access.</p></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { paso: 1 };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const dark = this.props.theme === 'dark';
+    const s = this.state;
+    const danger = dark ? '#FF6B6B' : '#C62828';
+    return { ...P, danger, dangerBg: dark ? '#2A1515' : '#FDECEC', warnBg: dark ? '#2B2410' : '#FFF4D6', warnText: dark ? '#F2C94C' : '#8A5A00',
+      paso1: s.paso === 1, paso2: s.paso === 2,
+      siguiente: () => this.setState({ paso: 2 }), atras: () => this.setState({ paso: 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

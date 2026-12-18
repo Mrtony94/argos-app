@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Rutas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="position:relative;height:340px;flex-shrink:0">
+    <svg width="390" height="340" viewBox="0 0 390 340" role="img" aria-label="Mapa de calor con las rutas más corridas de tu zona" style="display:block">
+      <rect width="390" height="340" fill="{{mapBg}}"/>
+      <path d="M140 70h170c25 0 40 15 40 40v120c0 25-15 40-40 40H160c-25 0-40-15-40-40V90c0-12 8-20 20-20z" fill="{{mapPark}}"/>
+      <path d="M0 270c60-10 100 30 150 20s80-40 130-20v70H0z" fill="{{mapWater}}"/>
+      <path d="M0 40h390M0 300h390M100 0v340M370 0v340M0 160h100" stroke="{{mapRoad}}" stroke-width="10"/>
+      <g fill="none" stroke="{{route}}" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M150 240c-10-50 0-110 20-140s60-40 110-30 60 50 50 100-30 70-80 74-90 6-100-4z" stroke-width="14" stroke-opacity="0.18"/>
+        <path d="M150 240c-10-50 0-110 20-140s60-40 110-30 60 50 50 100-30 70-80 74-90 6-100-4z" stroke-width="5" stroke-opacity="0.85"/>
+        <path d="M100 40V300" stroke-width="10" stroke-opacity="0.2"/>
+        <path d="M100 40V300" stroke-width="3" stroke-opacity="0.6"/>
+        <path d="M0 300h370" stroke-width="8" stroke-opacity="0.15"/>
+        <path d="M200 100c30 20 50 60 40 100" stroke-width="3" stroke-opacity="0.45"/>
+        <path d="M0 160h100" stroke-width="3" stroke-opacity="0.35"/>
+      </g>
+    </svg>
+    <div style="position:absolute;top:20px;left:20px;right:20px;display:flex;align-items:center;gap:10px">
+      <a href="Carrera.dc.html" aria-label="Volver" style="width:44px;height:44px;border-radius:14px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div style="flex:1;height:44px;border-radius:14px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;padding:0 14px;gap:8px">
+        <span style="font-size:14px;font-weight:700">Rutas</span><span style="font-size:12px;color:{{textDim}}">· mapa de calor de tu zona</span>
+      </div>
+      <a href="ZonasCarrera.dc.html" style="height:44px;padding:0 12px;border-radius:14px;background:{{accent}};color:{{ink}};display:flex;align-items:center;font-size:12px;font-weight:800;flex-shrink:0">Zonas para ti</a>
+    </div>
+  </div>
+
+  <div style="flex:1;margin-top:-20px;position:relative;background:{{bg}};border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden">
+    <div style="padding:16px 20px 0 20px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:4px;background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:4px">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+          <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.segStyle}}flex:1;height:38px;border:none;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex:1;overflow:auto;padding:12px 20px 12px 20px;display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{rutas}}" as="r" hint-placeholder-count="4">
+        <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px">
+          <span style="width:44px;height:44px;border-radius:12px;background:{{highlightBg}};color:{{accent}};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18c2-6 5-9 8-9s4 4 6 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="5" cy="18" r="2" fill="currentColor"/></svg>
+          </span>
+          <div style="flex:1;min-width:0"><p style="margin:0;font-size:14px;font-weight:600">{{r.nombre}}</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">{{r.datos}}</p></div>
+          <a href="Carrera.dc.html" style="height:34px;padding:0 12px;border-radius:10px;border:1px solid {{border}};font-size:12px;font-weight:700;display:flex;align-items:center;flex-shrink:0">Correr</a>
+        </div>
+      </sc-for>
+    </div>
+    <div style="flex-shrink:0;padding:10px 20px 22px 20px;border-top:1px solid {{border}};display:flex;gap:10px">
+      <button style="flex:1;height:50px;border-radius:14px;border:1px solid {{border}};background:{{surface}};color:{{text}};font-size:14px;font-weight:700;cursor:pointer">Importar GPX</button>
+      <button style="flex:1;height:50px;border-radius:14px;border:none;background:{{text}};color:{{bg}};font-size:14px;font-weight:700;cursor:pointer">Crear ruta</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'pop' };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const tab = this.state.tab;
+    const segOn = 'background:' + P.text + ';color:' + P.bg + ';';
+    const segOff = 'background:transparent;color:' + P.textDim + ';';
+    const tabs = [{ id: 'pop', label: 'Populares cerca' }, { id: 'mias', label: 'Guardadas' }]
+      .map((t) => ({ label: t.label, on: t.id === tab, segStyle: t.id === tab ? segOn : segOff, pick: () => this.setState({ tab: t.id }) }));
+    const populares = [
+      { nombre: 'Vuelta al Retiro', datos: '4,8 km · llano · 2.310 runners este mes' },
+      { nombre: 'Retiro + Madrid Río', datos: '10,4 km · 62 m desnivel · 940 runners' },
+      { nombre: 'Casa de Campo, lago', datos: '7,2 km · 85 m desnivel · 610 runners' },
+      { nombre: 'Anillo verde norte', datos: '15 km · 120 m desnivel · 280 runners' }
+    ];
+    const mias = [
+      { nombre: 'Rodaje de los martes', datos: '6,1 km · la has corrido 14 veces' },
+      { nombre: 'Series en la pista', datos: '400 m · pista de atletismo' }
+    ];
+    return {
+      ...P,
+      tabs,
+      rutas: tab === 'pop' ? populares : mias
+    };
+  }
+}
+</script>
+</body>
+</html>

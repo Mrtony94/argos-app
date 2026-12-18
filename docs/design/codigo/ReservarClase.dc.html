@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Reservar clase</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden"><div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px"><a href="Box.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Reservar clase</h1></div></div><div style="flex:1;overflow:auto;padding:6px 20px 20px 20px;display:flex;flex-direction:column;gap:12px">
+  <div style="display:flex;gap:6px">
+    <sc-for list="{{dias}}" as="d" hint-placeholder-count="6">
+      <button onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="{{d.st}}flex:1;height:58px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit">
+        <span style="font-size:11px;font-weight:700;opacity:0.7">{{d.dia}}</span><span style="font-size:17px;font-weight:900">{{d.num}}</span>
+      </button>
+    </sc-for>
+  </div>
+  <sc-for list="{{clases}}" as="c" hint-placeholder-count="5">
+    <div style="{{c.cardSt}}flex-shrink:0;border-radius:16px;overflow:hidden">
+      <div style="padding:12px 14px;display:flex;align-items:center;gap:12px">
+        <button onClick="{{c.toggle}}" aria-expanded="{{c.abierta}}" aria-label="{{c.aria}}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:none;padding:0;text-align:left;cursor:pointer;color:{{text}};font-family:inherit">
+          <span style="width:50px;flex-shrink:0"><span style="display:block;font-size:16px;font-weight:900">{{c.hora}}</span><span style="display:block;margin-top:1px;font-size:11px;color:{{textDim}}">60 min</span></span>
+          <span style="flex:1;min-width:0">
+            <span style="display:block;font-size:14px;font-weight:700">{{c.tipo}} · {{c.coach}}</span>
+            <span style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="flex:1;height:6px;border-radius:99px;background:{{surface2}};overflow:hidden"><span style="{{c.barSt}}display:block;height:100%;border-radius:99px"></span></span><b style="font-size:13px;white-space:nowrap">{{c.occ}}</b></span>
+            <span style="display:block;margin-top:4px;font-size:12px;color:{{textDim}}">{{c.estado}}</span>
+          </span>
+        </button>
+        <button onClick="{{c.act}}" style="{{c.btnSt}}height:38px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0">{{c.btn}}</button>
+      </div>
+      <sc-if value="{{c.abierta}}" hint-placeholder-val="{{false}}">
+        <div style="padding:0 14px 14px 14px;border-top:1px solid {{border}}">
+          <p style="margin:12px 0 8px 0;font-size:12px;font-weight:800;color:{{textDim}};letter-spacing:0.04em">APUNTADOS · {{c.occ}}</p>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+            <sc-for list="{{c.gente}}" as="g" hint-placeholder-count="6">
+              <span style="display:flex;align-items:center;gap:8px;font-size:13px;min-width:0"><span style="{{g.avSt}}width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#0C0D10;flex-shrink:0">{{g.ini}}</span><span style="{{g.nSt}}white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{g.n}}</span></span>
+            </sc-for>
+          </div>
+          <sc-if value="{{c.hayEspera}}" hint-placeholder-val="{{true}}">
+            <p style="margin:14px 0 8px 0;font-size:12px;font-weight:800;color:{{warnText}};letter-spacing:0.04em">LISTA DE ESPERA · {{c.nEspera}}</p>
+            <sc-for list="{{c.espera}}" as="e" hint-placeholder-count="3">
+              <div style="{{e.st}}display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;font-size:13px"><b style="width:22px">{{e.pos}}.</b><span style="flex:1">{{e.n}}</span><span style="font-size:11px;color:{{textDim}}">{{e.desde}}</span></div>
+            </sc-for>
+          </sc-if>
+          <p style="margin:10px 0 0 0;font-size:11px;color:{{textFaint}}">Solo ven esta lista los socios del box. Puedes ocultar tu nombre en Ajustes › Privacidad.</p>
+        </div>
+      </sc-if>
+    </div>
+  </sc-for>
+  <a href="CheckinSalud.dc.html" style="flex-shrink:0;height:46px;border-radius:12px;border:1px solid {{border}};background:{{surface}};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">Check-in de hoy: ¿cómo llegas?</a>
+  <p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5">Cancela sin coste hasta 2 h antes. Si se libera una plaza, avisamos al primero de la lista de espera y tiene 15 minutos para quedársela; si no, pasa al siguiente.</p>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { dia: 3, res: { '19:00': 'espera' }, abierta: '19:00' }; }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const D = [['LUN', '14'], ['MAR', '15'], ['MIÉ', '16'], ['JUE', '17'], ['VIE', '18'], ['SÁB', '19']];
+    const dias = D.map((d, i) => ({ dia: d[0], num: d[1], on: i === this.state.dia ? 'true' : 'false',
+      st: i === this.state.dia ? 'background:' + P.text + ';color:' + P.bg + ';border:none;' : 'background:' + P.surface + ';color:' + P.text + ';border:1px solid ' + P.border + ';',
+      pick: () => this.setState({ dia: i }) }));
+    const NOMBRES = ['Lucía García', 'David Romero', 'Sara M.', 'Pablo D.', 'Carmen R.', 'Elena C.', 'Ana T.', 'Javi P.', 'Marcos L.', 'Rubén A.', 'Nuria V.', 'Iker S.', 'Laura P.', 'Sergio M.', 'Bea G.', 'Óscar F.'];
+    const COL = ['#C6FF3D', '#FF5A1F', '#7AB8FF', '#FFC857', '#F59BD0', '#8FE3C4'];
+    const ESPERA = { '18:00': ['Paula R.', 'Hugo T.', 'Irene S.', 'Mario C.'], '19:00': ['Clara B.', 'TÚ', 'Hugo T.', 'Paula R.', 'Jaime L.'] };
+    const C = [['07:00', 'CrossFit', 'Dani', 10, 14], ['09:30', 'CrossFit', 'Laura', 7, 14], ['18:00', 'Hyrox', 'Iván', 16, 16], ['19:00', 'CrossFit', 'Iván', 14, 14], ['20:00', 'CrossFit', 'Laura', 8, 14]];
+    const clases = C.map(([hora, tipo, coach, o0, max], idx) => {
+      const r = this.state.res[hora];
+      const yo = r === 'ok';
+      const o = o0 + (yo ? 1 : 0);
+      const lleno = o0 >= max;
+      let esp = (ESPERA[hora] || []).slice();
+      if (r !== 'espera') esp = esp.filter(n => n !== 'TÚ');
+      if (r === 'espera' && !esp.includes('TÚ')) esp.push('TÚ');
+      const miPos = esp.indexOf('TÚ') + 1;
+      let btn, btnSt;
+      if (yo) { btn = 'Reservada ✓'; btnSt = 'background:' + P.accent2 + ';color:#FFFFFF;border:none;'; }
+      else if (r === 'espera') { btn = 'En espera · ' + miPos + '.º'; btnSt = 'background:' + P.warnBg + ';color:' + P.warnText + ';border:none;'; }
+      else if (lleno) { btn = 'Lista de espera'; btnSt = 'background:' + P.surface + ';color:' + P.text + ';border:1px solid ' + P.border + ';'; }
+      else { btn = 'Reservar'; btnSt = 'background:' + P.accent + ';color:' + P.ink + ';border:none;'; }
+      const libres = max - o;
+      const estado = yo ? 'Tienes plaza · ' + (libres > 0 ? libres + ' libres' : 'completa')
+        : r === 'espera' ? 'Completa · eres el ' + miPos + '.º de ' + esp.length + ' en espera'
+        : lleno ? 'Completa · ' + esp.length + ' en lista de espera' : libres + ' plazas libres';
+      const pct = Math.round(Math.min(o, max) / max * 100);
+      const barCol = pct >= 100 ? P.accent : pct >= 75 ? P.warnText : P.accent2;
+      const gente = NOMBRES.slice(0, o0).map((n, i) => ({ n, ini: n.split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase(), avSt: 'background:' + COL[(i + idx) % COL.length] + ';', nSt: '' }));
+      if (yo) gente.unshift({ n: 'Tú', ini: 'TÚ', avSt: 'background:' + P.text + ';color:' + P.bg + ';', nSt: 'font-weight:800;' });
+      const espera = esp.map((n, i) => ({ pos: String(i + 1), n: n === 'TÚ' ? 'Tú' : n, desde: n === 'TÚ' ? 'te avisamos por push' : 'desde hace ' + (i + 1) * 3 + ' h',
+        st: n === 'TÚ' ? 'background:' + P.warnBg + ';font-weight:800;' : '' }));
+      const abierta = this.state.abierta === hora;
+      const act = () => { const res = { ...this.state.res }; if (r) delete res[hora]; else res[hora] = lleno ? 'espera' : 'ok'; this.setState({ res }); };
+      return { hora, tipo, coach, occ: o + ' / ' + max, estado, btn, btnSt, act, gente, espera, hayEspera: esp.length > 0, nEspera: String(esp.length),
+        abierta, aria: 'Ver quién va a la clase de las ' + hora,
+        barSt: 'width:' + pct + '%;background:' + barCol + ';',
+        cardSt: 'background:' + P.surface + ';border:' + (abierta ? '2px solid ' + P.text : '1px solid ' + P.border) + ';',
+        toggle: () => this.setState({ abierta: abierta ? null : hora }) };
+    });
+    return { ...P, dias, clases };
+  }
+}
+</script>
+</body>
+</html>

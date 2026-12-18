@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Perfil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 20px 0 20px;display:flex;align-items:center;justify-content:space-between">
+    <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:24px">Perfil</h1>
+    <a href="Ajustes.dc.html" aria-label="Configuración" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}}">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="1.8"/></svg>
+    </a>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:18px 20px 20px 20px;display:flex;flex-direction:column;gap:20px">
+
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="position:relative;flex-shrink:0">
+        <div data-picture-slot style="width:84px;height:84px;border-radius:50%;background:{{surface2}};border:3px solid {{accent}};display:flex;align-items:center;justify-content:center;font-size:11px;color:{{textDim}};overflow:hidden">Tu foto</div>
+        <a href="Ajustes.dc.html" aria-label="Cambiar foto de perfil" style="position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;background:{{text}};color:{{bg}};border:3px solid {{bg}};display:flex;align-items:center;justify-content:center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+      </div>
+      <div style="flex:1;min-width:0">
+        <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Alex Martín</p>
+        <p style="margin:2px 0 0 0;font-size:13px;color:{{textDim}}">@alexmartin · Madrid</p>
+        <div style="display:flex;gap:14px;margin-top:8px;font-size:13px">
+          <span><strong>128</strong> <span style="color:{{textDim}}">seguidores</span></span>
+          <span><strong>96</strong> <span style="color:{{textDim}}">siguiendo</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+      <p style="margin:0;font-size:14px;line-height:1.5">Ingeniero de día, atleta híbrido de tarde. Preparando mi primer Hyrox en Madrid y buscando gente para rodar los sábados por el Retiro.</p>
+      <a href="Ajustes.dc.html" style="font-size:12px;color:{{accent2}};font-weight:700">Editar descripción</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px;text-align:center">
+        <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:20px">212</p>
+        <p style="margin:2px 0 0 0;font-size:11px;color:{{textDim}}">Actividades</p>
+      </div>
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px;text-align:center">
+        <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:20px">846 km</p>
+        <p style="margin:2px 0 0 0;font-size:11px;color:{{textDim}}">Corridos en 2026</p>
+      </div>
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px;text-align:center">
+        <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:20px">12</p>
+        <p style="margin:2px 0 0 0;font-size:11px;color:{{textDim}}">Récords</p>
+      </div>
+    </div>
+
+    <div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
+        <p style="margin:0;font-size:13px;color:{{textDim}};font-weight:600">Logros</p>
+        <a href="Logros.dc.html" style="font-size:13px;color:{{accent2}};font-weight:600">Ver todos</a>
+      </div>
+      <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:4px">
+        <sc-for list="{{logros}}" as="g" hint-placeholder-count="6">
+          <div style="flex-shrink:0;width:72px;display:flex;flex-direction:column;align-items:center;gap:6px">
+            <div style="{{g.badgeStyle}}width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center">
+              <sc-if value="{{g.earned}}" hint-placeholder-val="{{true}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="14" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 9.5L6 3h4l2 4 2-4h4l-2.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></sc-if>
+              <sc-if value="{{g.locked}}" hint-placeholder-val="{{false}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.8"/></svg></sc-if>
+            </div>
+            <p style="margin:0;font-size:11px;text-align:center;line-height:1.3;color:{{g.labelColor}}">{{g.label}}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600">Objetivo de entrenamiento</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{objetivos}}" as="o" hint-placeholder-count="4">
+          <button onClick="{{o.pick}}" style="{{o.chipStyle}}flex:1;min-width:80px;height:44px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer">{{o.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <p style="margin:0;font-size:14px;font-weight:700">Zapatillas de rodaje</p>
+        <span style="font-size:12px;color:{{textDim}}">412 / 700 km</span>
+      </div>
+      <div style="height:8px;border-radius:999px;background:{{surface2}};overflow:hidden"><div style="width:59%;height:100%;border-radius:999px;background:{{accent}}"></div></div>
+      <a href="Zapatillas.dc.html" style="font-size:12px;color:{{accent2}};font-weight:700">Gestionar mis zapatillas (3 pares)</a>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1px;background:{{border}};border:1px solid {{border}};border-radius:16px;overflow:hidden">
+      <a href="Logros.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Récords y logros<span style="color:{{textDim}}">›</span></a>
+      <a href="Progreso.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Progreso<span style="color:{{textDim}}">›</span></a>
+      <a href="Box.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Mi box: Box Vallecas<span style="color:{{textDim}}">›</span></a>
+      <a href="CargaFatiga.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Carga y fatiga<span style="color:{{textDim}}">×1,36 ›</span></a>
+      <a href="Nutricion.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Nutrición<span style="color:{{textDim}}">150 g de proteína hoy ›</span></a>
+      <a href="CoachHoy.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Modo coach<span style="color:{{textDim}}">3 clases hoy ›</span></a>
+      <a href="CalculadoraDiscos.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Calculadora de discos<span style="color:{{textDim}}">›</span></a>
+      <a href="PerfilHyrox.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Mi perfil Hyrox<span style="color:{{textDim}}">Predicción 1:27:40 ›</span></a>
+      <a href="EquipoCarrera.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Equipo de carrera del box<span style="color:{{textDim}}">98 días ›</span></a>
+      <a href="Calendario.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Mi calendario<span style="color:{{textDim}}">›</span></a>
+      <a href="Ajustes.dc.html" style="background:{{surface}};padding:15px 16px;font-size:14px;font-weight:500;display:flex;justify-content:space-between">Configuración<span style="color:{{textDim}}">›</span></a>
+    </div>
+  </div>
+
+  <dc-import name="NavBar" active="perfil" theme="{{themeName}}" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { objetivo: 'ambos' };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const activeChip = 'background:' + P.accent2 + ';color:' + P.textOnAccent2 + ';border:1px solid ' + P.accent2 + ';';
+    const inactiveChip = 'background:' + P.surface + ';color:' + P.text + ';border:1px solid ' + P.border + ';';
+    const earnedBadge = 'background:' + P.accent2 + ';color:' + P.textOnAccent2 + ';';
+    const lockedBadge = 'background:' + P.surface + ';border:1.5px dashed ' + P.borderDashed + ';color:' + P.textFaint + ';';
+    const logros = [
+      { label: 'Racha de 7 días', earned: true },
+      { label: 'PR en Fran', earned: true },
+      { label: 'Primer 10K', earned: true },
+      { label: 'Simulación Hyrox', earned: true },
+      { label: '100 km en un mes', earned: false },
+      { label: 'Racha de 30 días', earned: false }
+    ].map((g) => ({
+      label: g.label,
+      earned: g.earned,
+      locked: !g.earned,
+      badgeStyle: g.earned ? earnedBadge : lockedBadge,
+      labelColor: g.earned ? P.text : P.textFaint
+    }));
+    const objetivos = [
+      { id: 'crossfit', label: 'CrossFit' },
+      { id: 'hyrox', label: 'Hyrox' },
+      { id: 'fuerza', label: 'Fuerza' },
+      { id: 'ambos', label: 'Todo' }
+    ].map((o) => ({
+      label: o.label,
+      chipStyle: o.id === s.objetivo ? activeChip : inactiveChip,
+      pick: () => this.setState({ objetivo: o.id })
+    }));
+    return { ...P, themeName: this.props.theme || 'light', logros, objetivos };
+  }
+}
+</script>
+</body>
+</html>

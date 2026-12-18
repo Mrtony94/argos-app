@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Inicio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 20px 0 20px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:44px;height:44px;border-radius:50%;background:{{accent}};display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:600;font-size:17px;color:{{ink}}">A</div>
+      <div>
+        <p style="margin:0;font-size:12px;color:{{textDim}}">Miércoles, 9 dic</p>
+        <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:600;font-size:19px">Hola, Alex</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{text}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{true}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M3.5 12h3M17.5 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{false}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </sc-if>
+      </button>
+      <a href="Calendario.dc.html" aria-label="Calendario" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </a>
+      <button aria-label="Notificaciones, 3 nuevas" style="position:relative;width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{text}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.5c0 .8-.3 1.6-.9 2.2L4 16h16l-1.1-1.3a3 3 0 0 1-.9-2.2V9a6 6 0 0 0-6-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span style="position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:{{accent}}"></span>
+      </button>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:18px 20px 20px 20px;display:flex;flex-direction:column;gap:16px">
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between">
+        <p style="margin:0;font-size:12px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:1px">Últimos 7 días</p>
+        <span style="font-size:12px;color:{{accent2}};font-weight:600">Racha 7 días</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px">
+        <svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Objetivo semanal: 82 % de los kilómetros y 4 de 5 WODs" style="flex-shrink:0">
+          <circle cx="52" cy="52" r="44" fill="none" stroke="{{trackOff}}" stroke-width="10"/>
+          <circle cx="52" cy="52" r="44" fill="none" stroke="{{accent}}" stroke-width="10" stroke-linecap="round" stroke-dasharray="227 277" transform="rotate(-90 52 52)"/>
+          <circle cx="52" cy="52" r="30" fill="none" stroke="{{trackOff}}" stroke-width="10"/>
+          <circle cx="52" cy="52" r="30" fill="none" stroke="{{accent2}}" stroke-width="10" stroke-linecap="round" stroke-dasharray="151 189" transform="rotate(-90 52 52)"/>
+        </svg>
+        <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+          <div><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:24px;line-height:1">24,6<span style="font-size:13px;color:{{textDim}};font-weight:600"> / 30 km</span></p><p style="margin:3px 0 0 0;font-size:12px;color:{{textDim}};display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:{{accent}}"></span>Corridos</p></div>
+          <div><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:24px;line-height:1">4<span style="font-size:13px;color:{{textDim}};font-weight:600"> / 5 WODs</span></p><p style="margin:3px 0 0 0;font-size:12px;color:{{textDim}};display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:{{accent2}}"></span>Fuerza y WOD · 5h 10 en total</p></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:10px;height:76px">
+        <sc-for list="{{semana}}" as="d" hint-placeholder-count="7">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+            <div style="width:100%;display:flex;flex-direction:column;gap:2px;justify-content:flex-end;flex:1">
+              <div style="{{d.wodStyle}}width:100%;border-radius:5px"></div>
+              <div style="{{d.runStyle}}width:100%;border-radius:5px"></div>
+            </div>
+            <span style="{{d.labelStyle}}font-size:11px">{{d.letter}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:16px">
+        <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:{{textDim}}"><span style="width:10px;height:10px;border-radius:3px;background:{{accent}}"></span>Carrera</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:{{textDim}}"><span style="width:10px;height:10px;border-radius:3px;background:{{accent2}}"></span>WOD / Fuerza</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <a href="Carrera.dc.html" style="background:{{accent}};color:{{ink}};border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:18px;min-height:112px">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 20l3-5.5 3 2.5 1.5 4M12 14.5l1-5-3 1.5-2 3M13 9.5l3 2.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><p style="margin:0;font-size:15px;font-weight:700">Salir a correr</p><p style="margin:2px 0 0 0;font-size:12px;font-weight:500">GPS y mapa en vivo</p></div>
+      </a>
+      <a href="Generador.dc.html" style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:18px;min-height:112px;color:{{text}}">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <div><p style="margin:0;font-size:15px;font-weight:700">Generar WOD</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">CrossFit, Hyrox, fuerza</p></div>
+      </a>
+      <a href="RunnersCerca.dc.html" style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:18px;min-height:112px;color:{{text}}">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+        <div><p style="margin:0;font-size:15px;font-weight:700">Runners cerca</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">6 con tu ritmo</p></div>
+      </a>
+      <a href="PrepHyrox.dc.html" style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:18px;min-height:112px;color:{{text}}">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><p style="margin:0;font-size:15px;font-weight:700">Prep Hyrox</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">7 semanas</p></div>
+      </a>
+    </div>
+
+    <div style="background:{{highlightBg}};border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px">
+      <div style="flex:1">
+        <p style="margin:0;font-size:11px;color:{{highlightText}};font-weight:700;text-transform:uppercase;letter-spacing:1px">Hoy toca · Hyrox</p>
+        <p style="margin:4px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:19px">Simulación + piernas</p>
+        <p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">45 min · Piernas, cardio</p>
+      </div>
+      <a href="WODObjetivos.dc.html" style="height:44px;padding:0 18px;border-radius:12px;background:{{text}};color:{{bg}};display:flex;align-items:center;font-size:14px;font-weight:700">Empezar</a>
+    </div>
+
+    <a href="PlanCarrera.dc.html" style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px">
+      <div style="width:52px;height:52px;border-radius:14px;overflow:hidden;flex-shrink:0"><dc-import name="Ilustracion" alto="52px" tipo="run" tono="azul" theme="{{themeName}}" hint-size="52px,52px"></dc-import></div>
+      <div style="flex:1;min-width:0"><p style="margin:0;font-size:11px;color:{{textDim}};font-weight:700">PLAN 10K · SEMANA 3 DE 8</p><p style="margin:3px 0 0 0;font-size:15px;font-weight:700">Hoy: 6 × 800 m a 4:35</p></div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="{{textDim}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:600;font-size:16px;letter-spacing:0.5px">De tu comunidad</p>
+        <a href="Comunidad.dc.html" style="font-size:13px;color:{{accent2}};font-weight:600">Ver feed</a>
+      </div>
+      <a href="CarreraDetalle.dc.html" style="display:block;background:{{surface}};border:1px solid {{border}};border-radius:18px;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:10px;padding:14px 14px 10px 14px">
+          <div data-picture-slot style="width:34px;height:34px;border-radius:50%;overflow:hidden;background:{{surface2}};display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:600;font-size:13px">S</div>
+          <div style="flex:1"><p style="margin:0;font-size:13px;font-weight:600">Sara G. corrió 10,2 km</p><p style="margin:1px 0 0 0;font-size:11px;color:{{textDim}}">Hoy, 7:12 · Retiro, Madrid</p></div>
+          <span style="font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:15px">5:02<span style="font-size:11px;color:{{textDim}};font-weight:500"> /km</span></span>
+        </div>
+        <svg width="352" height="120" viewBox="0 0 352 120" aria-hidden="true" style="display:block">
+          <rect width="352" height="120" fill="{{mapBg}}"/>
+          <path d="M40 10h150c30 0 50 20 50 50v20c0 20-15 32-35 32H60c-20 0-30-12-30-30V30c0-12 6-20 10-20z" fill="{{mapPark}}"/>
+          <path d="M270 0c-10 30 10 60 0 120h40c8-40-12-80 0-120z" fill="{{mapWater}}"/>
+          <path d="M0 22h352M0 96h352M120 0v120M230 0v120" stroke="{{mapRoad}}" stroke-width="6"/>
+          <path d="M58 88c10-20 30-40 60-44s50 12 72 4 36-22 40-6-18 30-40 38-70 14-100 12-40-0-32-4z" fill="none" stroke="{{route}}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="58" cy="88" r="5" fill="{{accent2}}" stroke="{{mapBg}}" stroke-width="2"/>
+        </svg>
+        <div style="display:flex;align-items:center;gap:16px;padding:10px 14px 14px 14px;font-size:12px;color:{{textDim}}">
+          <span>18 kudos</span><span>4 comentarios</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <dc-import name="NavBar" active="inicio" theme="{{themeName}}" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: props.theme || 'light' };
+  }
+  componentDidUpdate(prev) {
+    if (prev.theme !== this.props.theme && this.props.theme) this.setState({ theme: this.props.theme });
+  }
+  renderVals() {
+    const theme = this.state.theme;
+    const P = palette(theme);
+    const dias = [
+      { letter: 'J', run: 30, wod: 18 },
+      { letter: 'V', run: 0, wod: 36 },
+      { letter: 'S', run: 52, wod: 0 },
+      { letter: 'D', run: 0, wod: 0 },
+      { letter: 'L', run: 0, wod: 34 },
+      { letter: 'M', run: 46, wod: 0 },
+      { letter: 'X', run: 0, wod: 40 }
+    ];
+    const semana = dias.map((d, i) => ({
+      letter: d.letter,
+      runStyle: 'height:' + d.run + 'px;background:' + P.accent + ';' + (d.run ? '' : 'display:none;'),
+      wodStyle: 'height:' + (d.run + d.wod === 0 ? 4 : d.wod) + 'px;background:' + (d.run + d.wod === 0 ? P.border : P.accent2) + ';' + (d.wod || d.run === 0 ? '' : 'display:none;'),
+      labelStyle: 'color:' + (i === 6 ? P.text : P.textFaint) + ';font-weight:' + (i === 6 ? 700 : 500) + ';'
+    }));
+    return {
+      ...P,
+      semana,
+      themeName: theme,
+      isDark: theme === 'dark',
+      isLight: theme === 'light',
+      themeLabel: theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro',
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Mi suscripción</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 20px 0 20px;display:flex;align-items:center;gap:14px">
+    <a href="Ajustes.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Mi suscripción</h1>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:16px 20px 20px 20px;display:flex;flex-direction:column;gap:14px">
+
+    <div style="background:{{ink}};color:#FFFFFF;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;font-weight:800;color:#C6FF3D">TU PLAN AHORA</span>
+        <span style="font-size:11px;opacity:0.7">Google Play</span>
+      </div>
+      <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:900;font-size:26px">{{actualNombre}}</p>
+      <p style="margin:0;font-size:13px;opacity:0.85;line-height:1.45">{{actualDetalle}}</p>
+    </div>
+
+    <sc-if value="{{hayAviso}}" hint-placeholder-val="{{false}}">
+      <div style="background:{{avisoBg}};border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+        <p style="margin:0;font-size:14px;font-weight:700">{{avisoTitulo}}</p>
+        <p style="margin:0;font-size:13px;line-height:1.5">{{avisoTexto}}</p>
+        <button onClick="{{deshacer}}" style="align-self:flex-start;height:34px;padding:0 12px;border-radius:10px;border:none;background:{{text}};color:{{bg}};font-size:12px;font-weight:700;cursor:pointer">Deshacer</button>
+      </div>
+    </sc-if>
+
+    <p style="margin:4px 0 0 4px;font-size:13px;color:{{textDim}};font-weight:600">Cambiar de plan</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{planes}}" as="p" hint-placeholder-count="3">
+        <div style="{{p.cardStyle}}border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+          <div style="flex:1;min-width:0">
+            <p style="margin:0;font-size:16px;font-weight:800">{{p.nombre}} <span style="font-size:13px;font-weight:600;opacity:0.7">· {{p.precio}}</span></p>
+            <p style="margin:3px 0 0 0;font-size:12px;opacity:0.75;line-height:1.4">{{p.resumen}}</p>
+          </div>
+          <button onClick="{{p.elegir}}" style="{{p.btnStyle}}height:36px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0">{{p.accion}}</button>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+      <p style="margin:0;font-size:13px;font-weight:700">Cómo funcionan los cambios</p>
+      <p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5"><b style="color:{{text}}">Pro es solo estético:</b> quita los anuncios y desbloquea temas, iconos y skins. Todas las funciones de entrenamiento son gratis con o sin Pro.</p>
+      <p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5"><b style="color:{{text}}">Si te das de baja:</b> sigues con Pro hasta el final del periodo pagado. Después vuelven los anuncios y el tema por defecto; no pierdes ningún dato ni función.</p>
+      <p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5"><b style="color:{{text}}">Si tu box usa Argos:</b> tienes Pro incluido mientras seas socio, sin pagar nada.</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1px;background:{{border}};border:1px solid {{border}};border-radius:16px;overflow:hidden">
+      <a href="#" style="background:{{surface}};padding:14px 16px;display:flex;justify-content:space-between;font-size:14px"><span>Método de pago</span><span style="color:{{textDim}}">Google Play ›</span></a>
+      <a href="#" style="background:{{surface}};padding:14px 16px;display:flex;justify-content:space-between;font-size:14px"><span>Historial de facturas</span><span style="color:{{textDim}}">›</span></a>
+      <a href="#" style="background:{{surface}};padding:14px 16px;display:flex;justify-content:space-between;font-size:14px"><span>Restaurar compras</span><span style="color:{{textDim}}">›</span></a>
+    </div>
+
+    <a href="MisDatos.dc.html" style="font-size:13px;color:{{textDim}};text-align:center">¿Quieres borrar también tus datos? Ve a Mis datos</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { actual: 'pro', cambio: null };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const nivel = { gratis: 0, pro: 1, anual: 2 };
+    const defs = {
+      gratis: { nombre: 'Gratis', precio: '0 €', resumen: 'Todas las funciones, con anuncios discretos en la comunidad.' },
+      pro: { nombre: 'Pro mensual', precio: '2,99 €/mes', resumen: 'Sin anuncios, temas de color, iconos y skins.' },
+      anual: { nombre: 'Pro anual', precio: '19,99 €/año', resumen: 'Lo mismo que Pro mensual: te ahorras 16 € al año.' }
+    };
+    const destino = s.cambio;
+    const planes = ['gratis', 'pro', 'anual'].map((id) => {
+      const d = defs[id];
+      const esActual = id === s.actual;
+      const esDestino = id === destino;
+      const sube = nivel[id] > nivel[s.actual];
+      let accion = sube ? 'Cambiar' : 'Cambiar';
+      if (id === 'gratis') accion = 'Darme de baja';
+      if (esActual) accion = 'Tu plan';
+      if (esDestino) accion = 'Programado';
+      return {
+        nombre: d.nombre, precio: d.precio, resumen: d.resumen, accion,
+        cardStyle: esActual ? 'background:' + P.surface + ';border:2px solid ' + P.accent + ';color:' + P.text + ';' : 'background:' + P.surface + ';border:1px solid ' + P.border + ';color:' + P.text + ';',
+        btnStyle: esActual || esDestino ? 'background:' + P.surface2 + ';color:' + P.textDim + ';border:none;' : (sube ? 'background:' + P.accent + ';color:' + P.ink + ';border:none;' : 'background:transparent;color:' + P.text + ';border:1px solid ' + P.border + ';'),
+        elegir: () => {
+          if (esActual || esDestino) return;
+          if (id === 'gratis') this.setState({ cambio: 'gratis' });
+          else this.setState({ actual: id, cambio: null });
+        }
+      };
+    });
+    const a = defs[s.actual];
+    let avisoTitulo = '';
+    let avisoTexto = '';
+    if (destino === 'gratis') { avisoTitulo = 'Baja programada'; avisoTexto = 'Sigues con ' + a.nombre + ' hasta el 9 de enero. Después vuelven los anuncios y el tema por defecto; todas las funciones siguen igual.'; }
+    else if (destino) { avisoTitulo = 'Cambio a ' + defs[destino].nombre + ' programado'; avisoTexto = 'Sigues con ' + a.nombre + ' hasta el 9 de enero. Desde ese día pagarás ' + defs[destino].precio + '.'; }
+    return {
+      ...P,
+      planes,
+      actualNombre: a.nombre,
+      actualDetalle: s.actual === 'gratis' ? 'Todas las funciones, con anuncios discretos.' : a.precio + ' · se renueva el 9 de enero. Sin anuncios y con todos los temas, iconos y skins.',
+      hayAviso: !!destino,
+      avisoTitulo, avisoTexto,
+      avisoBg: destino === 'gratis' ? P.highlightBg : P.successBg,
+      deshacer: () => this.setState({ cambio: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

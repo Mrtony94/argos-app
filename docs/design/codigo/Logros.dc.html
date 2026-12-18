@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Récords y logros</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 20px 0 20px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <a href="Perfil.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Récords y logros</h1>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      <div style="background:{{highlightBg}};border-radius:14px;padding:12px"><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:22px">12</p><p style="margin:2px 0 0 0;font-size:11px;color:{{highlightText}};font-weight:700">Récords en 2026</p></div>
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:12px"><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:22px">9</p><p style="margin:2px 0 0 0;font-size:11px;color:{{textDim}}">Insignias</p></div>
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:12px"><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:22px">2 d</p><p style="margin:2px 0 0 0;font-size:11px;color:{{textDim}}">Último récord</p></div>
+    </div>
+    <div style="display:flex;gap:4px;background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:4px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.segStyle}}flex:1;height:38px;border:none;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer">{{t.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:14px 20px 20px 20px;display:flex;flex-direction:column;gap:10px">
+    <sc-if value="{{isCarrera}}" hint-placeholder-val="{{true}}">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{carrera}}" as="r" hint-placeholder-count="5">
+          <a href="MarcaCarrera.dc.html" style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px">
+            <span style="width:52px;height:52px;border-radius:14px;background:{{highlightBg}};color:{{highlightText}};display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:14px;flex-shrink:0">{{r.dist}}</span>
+            <span style="flex:1;min-width:0">
+              <span style="display:block;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:20px">{{r.tiempo}}</span>
+              <span style="display:block;font-size:12px;color:{{textDim}};margin-top:2px">{{r.detalle}}</span>
+            </span>
+            <span style="{{r.mejoraStyle}}font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;flex-shrink:0">{{r.mejora}}</span>
+          </a>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isFuerza}}" hint-placeholder-val="{{false}}">
+      <div style="display:flex;flex-direction:column;gap:1px;background:{{border}};border:1px solid {{border}};border-radius:16px;overflow:hidden">
+        <sc-for list="{{fuerza}}" as="f" hint-placeholder-count="5">
+          <div style="background:{{surface}};padding:12px 14px;display:flex;align-items:center;gap:12px">
+            <div style="width:44px;height:44px;border-radius:12px;overflow:hidden;flex-shrink:0"><dc-import name="Ilustracion" alto="44px" tipo="{{f.ilus}}" tono="azul" theme="{{themeName}}" hint-size="44px,44px"></dc-import></div>
+            <div style="flex:1;min-width:0"><p style="margin:0;font-size:14px;font-weight:700">{{f.nombre}}</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">{{f.fecha}}</p></div>
+            <div style="text-align:right"><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:17px">{{f.valor}}</p><p style="margin:2px 0 0 0;font-size:11px;font-weight:700;color:{{accent2}}">{{f.mejora}}</p></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isInsignias}}" hint-placeholder-val="{{false}}">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+        <sc-for list="{{insignias}}" as="g" hint-placeholder-count="9">
+          <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+            <span style="{{g.badgeStyle}}width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="14" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 9.5L6 3h4l2 4 2-4h4l-2.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <span style="font-size:12px;font-weight:700;line-height:1.3">{{g.nombre}}</span>
+            <span style="font-size:10px;color:{{textDim}}">{{g.fecha}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'carrera' };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const tab = this.state.tab;
+    const segOn = 'background:' + P.text + ';color:' + P.bg + ';';
+    const segOff = 'background:transparent;color:' + P.textDim + ';';
+    const tabs = [{ id: 'carrera', label: 'Carrera' }, { id: 'fuerza', label: 'Fuerza' }, { id: 'insignias', label: 'Insignias' }]
+      .map((t) => ({ label: t.label, on: t.id === tab, segStyle: t.id === tab ? segOn : segOff, pick: () => this.setState({ tab: t.id }) }));
+    const mejora = 'background:' + P.successBg + ';color:' + P.accent2 + ';';
+    const neutro = 'background:' + P.surface2 + ';color:' + P.textDim + ';';
+    const carrera = [
+      { dist: '1 km', tiempo: '4:21', detalle: '12 nov · Retiro · en un rodaje', mejora: '−6 s', mejoraStyle: mejora },
+      { dist: '5K', tiempo: '23:48', detalle: '28 nov · Madrid Río · 4:46 /km', mejora: '−42 s', mejoraStyle: mejora },
+      { dist: '10K', tiempo: '50:12', detalle: '2 nov · Carrera popular', mejora: '−1:05', mejoraStyle: mejora },
+      { dist: '15K', tiempo: '1:19:40', detalle: '16 nov · tirada larga', mejora: 'Nuevo', mejoraStyle: mejora },
+      { dist: 'Media', tiempo: '—', detalle: 'Objetivo: 1:50 en marzo', mejora: 'Pendiente', mejoraStyle: neutro }
+    ];
+    const fuerza = [
+      { nombre: 'Back Squat · 1RM', fecha: '7 dic', valor: '100 kg', mejora: '+5 kg', ilus: 'squat' },
+      { nombre: 'Peso muerto · 1RM', fecha: '18 nov', valor: '140 kg', mejora: '+10 kg', ilus: 'hinge' },
+      { nombre: 'Press banca · 1RM', fecha: '25 nov', valor: '72,5 kg', mejora: '+2,5 kg', ilus: 'bench' },
+      { nombre: 'Press militar · 1RM', fecha: '30 oct', valor: '47,5 kg', mejora: '+2,5 kg', ilus: 'press' },
+      { nombre: 'Fran', fecha: '8 dic', valor: '7:42', mejora: '−18 s', ilus: 'press' },
+      { nombre: 'Dominadas seguidas', fecha: '1 dic', valor: '14', mejora: '+2', ilus: 'pull' }
+    ];
+    const on = 'background:' + P.accent2 + ';color:' + P.textOnAccent2 + ';';
+    const off = 'background:' + P.surface2 + ';color:' + P.textFaint + ';';
+    const insignias = [
+      { nombre: 'Primer 10K', fecha: '2 nov', ok: true }, { nombre: 'Racha de 7 días', fecha: '3 dic', ok: true },
+      { nombre: 'PR en Fran', fecha: '8 dic', ok: true }, { nombre: '100 kg en sentadilla', fecha: '7 dic', ok: true },
+      { nombre: 'Simulación Hyrox', fecha: '12 nov', ok: true }, { nombre: 'Madrugador', fecha: '10 carreras antes de las 8', ok: true },
+      { nombre: '100 km en un mes', fecha: 'Llevas 64 km', ok: false }, { nombre: 'Racha de 30 días', fecha: 'Llevas 7', ok: false },
+      { nombre: 'Primera media', fecha: 'Pendiente', ok: false }
+    ].map((g) => ({ ...g, badgeStyle: g.ok ? on : off }));
+    return {
+      ...P,
+      themeName: this.props.theme || 'light',
+      tabs, carrera, fuerza, insignias,
+      isCarrera: tab === 'carrera', isFuerza: tab === 'fuerza', isInsignias: tab === 'insignias'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — App del coach: clase</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#0C0D10;font-family:'Schibsted Grotesk',sans-serif;color:#FFFFFF;display:flex;flex-direction:column;overflow:hidden">
+  <div style="padding:20px 20px 12px 20px">
+    <p style="margin:0;font-size:12px;font-weight:800;color:#C6FF3D;letter-spacing:0.05em">APP DEL COACH · HOY</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:26px">19:00 CrossFit</h1><span style="font-size:13px;opacity:0.7">{{presentes}} de 14 aquí</span></div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <span style="padding:5px 10px;border-radius:999px;background:#3A1A14;color:#FF8A6B;font-size:12px;font-weight:800">3 avisos de salud</span>
+      <span style="padding:5px 10px;border-radius:999px;background:#2A2410;color:#FFC857;font-size:12px;font-weight:800">1 primera clase</span>
+      <span style="padding:5px 10px;border-radius:999px;background:#1F2228;font-size:12px;font-weight:800">3 en espera</span>
+    </div>
+  </div>
+  <div style="flex:1;overflow:auto;padding:4px 20px 16px 20px;display:flex;flex-direction:column;gap:8px">
+    <sc-for list="{{socios}}" as="s" hint-placeholder-count="7">
+      <button onClick="{{s.tap}}" aria-pressed="{{s.on}}" style="{{s.st}}flex-shrink:0;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer;color:#FFFFFF;font-family:inherit">
+        <span style="{{s.chk}}width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;flex-shrink:0">{{s.marca}}</span>
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:700">{{s.n}}</span><span style="{{s.notaSt}}display:block;margin-top:2px;font-size:12px;line-height:1.4">{{s.nota}}</span></span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="padding:12px 20px 22px 20px;border-top:1px solid #23262D;display:flex;gap:8px">
+    <a href="BoxClase.dc.html" style="flex:1;height:52px;border-radius:14px;border:1px solid #3A3F49;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">Ver WOD adaptado</a>
+    <a href="#" style="flex:1;height:52px;border-radius:14px;background:#FF5A1F;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">Empezar reloj</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { aqui: [true, true, true, false, true, false, false] }; }
+  renderVals() {
+    const S = [['Carmen R.', 'Hombro dcho.: sin overhead · wall balls → sentadilla con balón', 'red'], ['Elena C.', 'Embarazo 2.º trimestre · burpees → step-ups', 'amber'],
+      ['Alex', 'Gemelo 3/10 · si sube, remo en vez de carrera', 'amber'], ['Pablo D.', 'Cumple años hoy', 'none'], ['Lucía García', 'Sin avisos · a 1 rep de su récord en squat', 'none'],
+      ['Sara M.', 'Durmió poco · energía baja', 'none'], ['Jorge B. · prueba', 'Primera clase · sin ficha de salud: pídesela al llegar', 'amber']];
+    const socios = S.map(([n, nota, c], i) => {
+      const on = this.state.aqui[i];
+      return { n, nota, on: on ? 'true' : 'false', marca: on ? '✓' : '',
+        st: 'background:' + (c === 'red' ? '#2A1512' : '#16181D') + ';border:1px solid ' + (c === 'red' ? '#7A2A1C' : '#23262D') + ';',
+        chk: on ? 'background:#C6FF3D;color:#0C0D10;' : 'border:2px solid #3A3F49;',
+        notaSt: 'color:' + (c === 'red' ? '#FF8A6B' : c === 'amber' ? '#FFC857' : '#8A8F98') + ';',
+        tap: () => { const aqui = this.state.aqui.slice(); aqui[i] = !aqui[i]; this.setState({ aqui }); } };
+    });
+    return { socios, presentes: String(this.state.aqui.filter(Boolean).length) };
+  }
+}
+</script>
+</body>
+</html>

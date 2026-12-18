@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Escanear etiqueta o código de barras</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden"><div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px"><a href="NutricionRegistrar.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Escanear</h1><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Código de barras o tabla nutricional</p></div></div><div style="flex:1;overflow:auto;padding:6px 20px 20px 20px;display:flex;flex-direction:column;gap:12px"><div style="flex-shrink:0;height:250px;border-radius:20px;background:linear-gradient(160deg,#2B2E35,#15171C);position:relative;overflow:hidden"><div style="position:absolute;left:60px;top:22px;width:200px;height:206px;background:#FAFAF7;border-radius:6px;transform:rotate(-2deg);padding:10px 12px;color:#111;font-size:10px;line-height:1.5"><p style="margin:0;font-weight:800;font-size:11px;border-bottom:2px solid #111;padding-bottom:3px">Información nutricional</p><p style="margin:2px 0 0 0;display:flex;justify-content:space-between"><span>por 100 g</span><span></span></p><p style="margin:0;display:flex;justify-content:space-between;border-top:1px solid #CCC"><span>Valor energético</span><b>352 kcal</b></p><p style="margin:0;display:flex;justify-content:space-between;border-top:1px solid #CCC"><span>Grasas</span><b>2,5 g</b></p><p style="margin:0;display:flex;justify-content:space-between;border-top:1px solid #CCC"><span>Hidratos de carbono</span><b>64 g</b></p><p style="margin:0;display:flex;justify-content:space-between;border-top:1px solid #CCC"><span>de los cuales azúcares</span><b>3,2 g</b></p><p style="margin:0;display:flex;justify-content:space-between;border-top:1px solid #CCC"><span>Fibra</span><b>8 g</b></p><p style="margin:0;display:flex;justify-content:space-between;border-top:1px solid #CCC"><span>Proteínas</span><b>13 g</b></p><p style="margin:0;display:flex;justify-content:space-between;border-top:1px solid #CCC"><span>Sal</span><b>0,01 g</b></p><div style="margin-top:8px;height:26px;background:repeating-linear-gradient(90deg,#111 0 2px,#FAFAF7 2px 4px,#111 4px 5px,#FAFAF7 5px 8px)"></div></div><div style="position:absolute;left:52px;top:16px;width:216px;height:218px;border:3px solid #C6FF3D;border-radius:10px"></div><span style="position:absolute;right:12px;top:12px;padding:4px 10px;border-radius:999px;background:#0C0D10;color:#C6FF3D;font-size:11px;font-weight:800">Leído en el móvil</span><span style="position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:999px;background:#C6FF3D;color:#0C0D10;font-size:11px;font-weight:800">Código 8 480000 123456</span></div><div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;"><div style="display:flex;justify-content:space-between;align-items:center"><div><p style="margin:0;font-size:16px;font-weight:800">Espaguetis integrales</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Paquete de 500 g · encontrado por el código de barras</p></div><span style="background:{{successBg}};color:{{accent2}};display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">Coincide</span></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0 0 0;margin-top:10px;border-top:1px solid {{border}}"><span style="font-size:14px;font-weight:600">Cantidad (en seco)</span><span style="display:flex;align-items:center;gap:8px"><span style="width:32px;height:32px;border-radius:9px;border:1px solid {{border}};display:flex;align-items:center;justify-content:center">−</span><b style="min-width:60px;text-align:center">120 g</b><span style="width:32px;height:32px;border-radius:9px;border:1px solid {{border}};display:flex;align-items:center;justify-content:center">+</span></span></div></div><div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center"><div><p style="margin:0;font-size:11px;color:{{textDim}}">Kcal</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:20px">422</p></div><div><p style="margin:0;font-size:11px;color:{{textDim}}">Proteína</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:20px">16 g</p></div><div><p style="margin:0;font-size:11px;color:{{textDim}}">Hidratos</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:20px">77 g</p></div><div><p style="margin:0;font-size:11px;color:{{textDim}}">Grasa</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:20px">3 g</p></div></div><p style="margin:10px 0 0 0;font-size:12px;color:{{textDim}};line-height:1.45">Datos exactos de la etiqueta multiplicados por tu cantidad. Si el producto no está en la base de datos, la cámara lee la tabla y tú confirmas cada número.</p></div><p style="margin:6px 0 0 0;font-size:12px;font-weight:800;color:{{textDim}};letter-spacing:0.05em;text-transform:uppercase">Para la comida de casa</p><div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;"><p style="margin:0;font-size:14px;line-height:1.5">Guarda tus recetas una vez, escaneando cada ingrediente, y después añádelas con un toque. «Pasta con atún y tomate» ya está entre las que sueles comer.</p></div><p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5">Sin IA: el código se busca en Open Food Facts y la tabla se lee con el reconocimiento de texto del propio móvil. La imagen no sale de tu teléfono.</p></div><div style="padding:12px 20px 22px 20px;border-top:1px solid {{border}};background:{{bg}}"><a href="Nutricion.dc.html" style="background:{{accent}};color:{{ink}};height:54px;border-radius:16px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:0.02em">Añadir a la cena</a></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  renderVals() {
+    const P = palette(this.props.theme);
+    const dark = this.props.theme === 'dark';
+    return { ...P, danger: dark ? '#FF6B6B' : '#C62828', dangerBg: dark ? '#2A1515' : '#FDECEC', warnBg: dark ? '#2B2410' : '#FFF4D6', warnText: dark ? '#F2C94C' : '#8A5A00' };
+  }
+}
+</script>
+</body>
+</html>

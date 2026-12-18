@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Mis zapatillas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 20px 0 20px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:14px">
+      <a href="Perfil.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Mis zapatillas</h1>
+    </div>
+    <button aria-label="Añadir par" style="width:40px;height:40px;border-radius:12px;border:none;background:{{accent}};color:{{ink}};display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:16px 20px 20px 20px;display:flex;flex-direction:column;gap:12px">
+    <div style="background:{{highlightBg}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+      <p style="margin:0;font-size:12px;font-weight:800;color:{{highlightText}}">TUS RODADORAS LLEGAN A 680 KM</p>
+      <p style="margin:0;font-size:14px;line-height:1.45;color:{{text}}">A partir de 700 km la amortiguación cae. Estas son de tu mismo tipo, con el precio de hoy en tiendas de Madrid.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span style="height:32px;padding:0 12px;border-radius:999px;background:{{surface}};font-size:12px;font-weight:700;display:flex;align-items:center;color:{{text}}">Mismo modelo · 119 €</span><span style="height:32px;padding:0 12px;border-radius:999px;background:{{surface}};font-size:12px;font-weight:700;display:flex;align-items:center;color:{{text}}">Alternativa · 99 €</span></div>
+      <p style="margin:0;font-size:11px;color:{{textDim}}">Enlaces de afiliado: si compras, Argos recibe una pequeña comisión. No cambia tu precio.</p>
+    </div>
+    <sc-for list="{{pares}}" as="z" hint-placeholder-count="3">
+      <button onClick="{{z.pick}}" aria-pressed="{{z.on}}" style="{{z.cardStyle}}border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;font-family:'Schibsted Grotesk',sans-serif">
+        <span style="display:flex;align-items:center;gap:12px;width:100%">
+          <span style="{{z.iconStyle}}width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 16.5c0-1.5.8-2.5 2.2-2.7l3.3-.5 2-4.3c.3-.6 1-.8 1.5-.4l1 .7c.5.4 1.1.5 1.7.4l1-.2c.6 3.7 2.6 5 4.3 5.6.6.2 1 .8 1 1.4v.5c0 .6-.4 1-1 1H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 18.5h18" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <span style="flex:1;min-width:0">
+            <span style="display:block;font-size:15px;font-weight:700">{{z.nombre}}</span>
+            <span style="display:block;font-size:12px;opacity:0.75;margin-top:2px">{{z.uso}}</span>
+          </span>
+          <span style="{{z.estadoStyle}}font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;flex-shrink:0">{{z.estado}}</span>
+        </span>
+        <span style="display:block;width:100%;height:8px;border-radius:999px;background:{{surface2}};overflow:hidden"><span style="{{z.barStyle}}display:block;height:100%;border-radius:999px"></span></span>
+        <span style="display:flex;justify-content:space-between;width:100%;font-size:12px"><span style="font-weight:700">{{z.km}} km</span><span style="opacity:0.75">límite {{z.limite}} km</span></span>
+      </button>
+    </sc-for>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px">
+      <p style="margin:0;font-size:12px;font-weight:700;color:{{textDim}}">AJUSTES DE {{selNombre}}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:14px;font-weight:600">Avisarme al llegar a</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button onClick="{{menos}}" aria-label="Bajar límite" style="width:36px;height:36px;border-radius:10px;border:1px solid {{border}};background:{{bg}};color:{{text}};font-size:18px;font-weight:700;cursor:pointer">−</button>
+          <span style="min-width:70px;text-align:center;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:16px">{{selLimite}} km</span>
+          <button onClick="{{mas}}" aria-label="Subir límite" style="width:36px;height:36px;border-radius:10px;border:1px solid {{border}};background:{{bg}};color:{{text}};font-size:18px;font-weight:700;cursor:pointer">+</button>
+        </div>
+      </div>
+      <div>
+        <p style="margin:0 0 8px 0;font-size:13px;font-weight:600">Usar por defecto en</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{usos}}" as="u" hint-placeholder-count="4">
+            <button onClick="{{u.pick}}" aria-pressed="{{u.on}}" style="{{u.chipStyle}}height:36px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer">{{u.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5">Cada carrera suma sus km al par que tenga ese uso. Puedes cambiar el par desde el resumen de la carrera.</p>
+      <button style="height:44px;border-radius:12px;border:1px solid {{border}};background:transparent;color:{{text}};font-size:13px;font-weight:700;cursor:pointer">Retirar este par</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'rodaje', limites: { rodaje: 700, rapidas: 500, trail: 600 }, usos: { rodaje: ['rodaje', 'larga'], rapidas: ['series'], trail: ['trail'] } };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const defs = [
+      { id: 'rodaje', nombre: 'Zapatillas de rodaje', km: 412 },
+      { id: 'rapidas', nombre: 'Zapatillas rápidas', km: 468 },
+      { id: 'trail', nombre: 'Zapatillas de trail', km: 96 }
+    ];
+    const nombresUso = { rodaje: 'Rodaje', series: 'Series', larga: 'Tirada larga', trail: 'Montaña' };
+    const pares = defs.map((z) => {
+      const lim = s.limites[z.id];
+      const pct = Math.min(100, Math.round(z.km / lim * 100));
+      const alerta = pct >= 90;
+      const on = z.id === s.sel;
+      return {
+        nombre: z.nombre, km: z.km, limite: lim, on,
+        uso: s.usos[z.id].map((u) => nombresUso[u]).join(' · ') || 'Sin uso por defecto',
+        estado: alerta ? 'Cambiar pronto' : pct + ' %',
+        estadoStyle: alerta ? 'background:' + P.highlightBg + ';color:' + P.highlightText + ';' : 'background:' + P.surface2 + ';color:' + P.textDim + ';',
+        barStyle: 'width:' + pct + '%;background:' + (alerta ? P.accent : P.accent2) + ';',
+        iconStyle: 'background:' + (on ? P.highlightBg : P.surface2) + ';color:' + (on ? P.accent : P.text) + ';',
+        cardStyle: 'color:' + P.text + ';background:' + P.surface + ';border:2px solid ' + (on ? P.accent : P.border) + ';',
+        pick: () => this.setState({ sel: z.id })
+      };
+    });
+    const sel = defs.find((z) => z.id === s.sel);
+    const lim = s.limites[s.sel];
+    const setLim = (v) => this.setState({ limites: { ...s.limites, [s.sel]: Math.max(100, Math.min(1500, v)) } });
+    const usosSel = s.usos[s.sel];
+    const usos = Object.keys(nombresUso).map((u) => ({
+      label: nombresUso[u], on: usosSel.includes(u),
+      chipStyle: usosSel.includes(u) ? 'background:' + P.text + ';color:' + P.bg + ';border:1px solid ' + P.text + ';' : 'background:' + P.surface + ';color:' + P.text + ';border:1px solid ' + P.border + ';',
+      pick: () => this.setState({ usos: { ...s.usos, [s.sel]: usosSel.includes(u) ? usosSel.filter((x) => x !== u) : [...usosSel, u] } })
+    }));
+    return {
+      ...P,
+      pares, usos,
+      selNombre: sel.nombre.toUpperCase(),
+      selLimite: lim,
+      menos: () => setLim(lim - 50),
+      mas: () => setLim(lim + 50)
+    };
+  }
+}
+</script>
+</body>
+</html>

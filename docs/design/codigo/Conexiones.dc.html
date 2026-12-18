@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Conectar reloj y apps</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 20px 0 20px;display:flex;align-items:center;gap:14px">
+    <a href="Ajustes.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Reloj y apps</h1>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:16px 20px 20px 20px;display:flex;flex-direction:column;gap:18px">
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600">¿Qué reloj llevas?</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <sc-for list="{{relojes}}" as="r" hint-placeholder-count="9">
+          <button onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="{{r.boxStyle}}height:58px;border-radius:14px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;padding:0 6px">{{r.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background:{{highlightBg}};border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <p style="margin:0;font-size:12px;font-weight:700;color:{{highlightText}}">CÓMO LLEGAN TUS ENTRENOS</p>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="height:34px;padding:0 12px;border-radius:10px;background:{{surface}};font-size:13px;font-weight:700;display:flex;align-items:center">{{rutaReloj}}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="height:34px;padding:0 12px;border-radius:10px;background:{{surface}};font-size:13px;font-weight:700;display:flex;align-items:center">{{rutaApp}}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="height:34px;padding:0 12px;border-radius:10px;background:{{accent}};color:{{ink}};font-size:13px;font-weight:800;display:flex;align-items:center">Argos</span>
+      </div>
+      <p style="margin:0;font-size:13px;line-height:1.5">{{rutaTexto}}</p>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600">Apps de salud y deporte</p>
+      <div style="display:flex;flex-direction:column;gap:1px;background:{{border}};border:1px solid {{border}};border-radius:16px;overflow:hidden">
+        <sc-for list="{{apps}}" as="a" hint-placeholder-count="7">
+          <div style="background:{{surface}};padding:12px 14px;display:flex;align-items:center;gap:12px">
+            <span style="{{a.badgeStyle}}width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0">{{a.inicial}}</span>
+            <div style="flex:1;min-width:0"><p style="margin:0;font-size:14px;font-weight:600">{{a.nombre}}</p><p style="margin:2px 0 0 0;font-size:11px;color:{{textDim}}">{{a.detalle}}</p></div>
+            <button onClick="{{a.toggle}}" aria-pressed="{{a.on}}" style="{{a.btnStyle}}height:34px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0">{{a.btnLabel}}</button>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin:10px 0 0 0;font-size:12px;color:{{textDim}};line-height:1.5">Google Fit deja de funcionar para apps externas en 2026: en Android conectamos con Health Connect, que reúne Google Fit, Samsung Health y la mayoría de relojes.</p>
+    </div>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px">
+      <p style="margin:0;font-size:14px;font-weight:700">Qué importamos</p>
+      <p style="margin:0;font-size:13px;color:{{textDim}};line-height:1.5">Carreras con ruta GPS, ritmo y pulso, entrenos de fuerza, pasos, sueño y, si nos dejas, las comidas que apuntas en MyFitnessPal, Yazio o MacroFactor. Si una actividad llega por dos sitios, nos quedamos con la del reloj y no la duplicamos.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { reloj: 'galaxy', conectadas: ['hc', 'samsung'] };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const relojes = [
+      { id: 'galaxy', label: 'Galaxy Watch', ruta: ['Galaxy Watch', 'Samsung Health'], texto: 'Tu Galaxy Watch guarda los entrenos en Samsung Health y de ahí pasan a Argos. En Android también llegan por Health Connect.' },
+      { id: 'apple', label: 'Apple Watch', ruta: ['Apple Watch', 'Apple Salud'], texto: 'En iPhone leemos y escribimos en Apple Salud, donde el Apple Watch guarda cada carrera.' },
+      { id: 'garmin', label: 'Garmin', ruta: ['Garmin', 'Garmin Connect'], texto: 'Conectamos directamente con Garmin Connect: tus carreras llegan con ruta, pulso y parciales, y los planes se envían al reloj.' },
+      { id: 'pixel', label: 'Pixel / Fitbit', ruta: ['Pixel Watch', 'Health Connect'], texto: 'Los relojes de Google y Fitbit comparten sus datos en Health Connect, y Argos los lee desde ahí.' },
+      { id: 'polar', label: 'Polar', ruta: ['Polar', 'Polar Flow'], texto: 'Conexión directa con Polar Flow para importar carreras y entrenos.' },
+      { id: 'coros', label: 'Coros', ruta: ['Coros', 'App Coros'], texto: 'Conexión directa con la app de Coros.' },
+      { id: 'huawei', label: 'Huawei', ruta: ['Huawei Watch', 'Huawei Salud'], texto: 'Los datos llegan desde Huawei Salud. Revisar disponibilidad en cada región.' },
+      { id: 'amazfit', label: 'Amazfit', ruta: ['Amazfit', 'Zepp'], texto: 'Zepp comparte tus actividades con Health Connect y Apple Salud, y de ahí las leemos.' },
+      { id: 'ninguno', label: 'Sin reloj', ruta: ['Tu móvil', 'GPS'], texto: 'No pasa nada: grabas la carrera con el GPS del móvil desde la pestaña Correr.' }
+    ];
+    const r = relojes.find((x) => x.id === s.reloj);
+    const rel = relojes.map((x) => ({
+      label: x.label, on: x.id === s.reloj,
+      boxStyle: x.id === s.reloj ? 'background:' + P.text + ';color:' + P.bg + ';border:2px solid ' + P.text + ';' : 'background:' + P.surface + ';color:' + P.text + ';border:2px solid ' + P.border + ';',
+      pick: () => this.setState({ reloj: x.id })
+    }));
+    const tones = [P.highlightBg, P.successBg, P.surface2];
+    const apps = [
+      { id: 'hc', nombre: 'Health Connect', detalle: 'Android · sustituye a Google Fit' },
+      { id: 'samsung', nombre: 'Samsung Health', detalle: 'Galaxy Watch y móviles Samsung' },
+      { id: 'apple', nombre: 'Apple Salud', detalle: 'iPhone y Apple Watch' },
+      { id: 'garmin', nombre: 'Garmin Connect', detalle: 'Importa carreras y envía planes al reloj' },
+      { id: 'polar', nombre: 'Polar Flow', detalle: 'Carreras y entrenos' },
+      { id: 'coros', nombre: 'Coros', detalle: 'Carreras y entrenos' },
+      { id: 'strava', nombre: 'Strava', detalle: 'Publica tus actividades también allí' }
+    ].map((a, i) => {
+      const on = s.conectadas.includes(a.id);
+      return {
+        nombre: a.nombre, detalle: a.detalle, on, inicial: a.nombre.charAt(0),
+        badgeStyle: 'background:' + tones[i % 3] + ';color:' + P.text + ';',
+        btnLabel: on ? 'Conectado' : 'Conectar',
+        btnStyle: on ? 'background:' + P.accent2 + ';color:' + P.textOnAccent2 + ';border:none;' : 'background:transparent;color:' + P.text + ';border:1px solid ' + P.border + ';',
+        toggle: () => this.setState({ conectadas: on ? s.conectadas.filter((x) => x !== a.id) : [...s.conectadas, a.id] })
+      };
+    });
+    return { ...P, relojes: rel, apps, rutaReloj: r.ruta[0], rutaApp: r.ruta[1], rutaTexto: r.texto };
+  }
+}
+</script>
+</body>
+</html>

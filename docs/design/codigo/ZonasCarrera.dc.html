@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Zonas para correr sugeridas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+  <div style="position:relative;height:330px;flex-shrink:0">
+    <svg width="390" height="330" viewBox="0 0 390 330" role="img" aria-label="Mapa con las zonas para correr que te sugiere Argos" style="display:block">
+      <rect width="390" height="330" fill="{{mapBg}}"/>
+      <path d="M210 52h120c18 0 28 10 28 28v74c0 18-10 28-28 28H210c-18 0-28-10-28-28V80c0-18 10-28 28-28z" fill="{{mapPark}}"/>
+      <path d="M10 34c34-16 80-12 104 8s24 68 6 94-62 34-92 20S0 116 2 86s0-46 8-52z" fill="{{mapPark}}"/>
+      <path d="M0 262c50-8 90-34 130-32s60 26 100 24 80-32 160-28v20c-70-2-100 28-150 30s-70-22-110-20S40 274 0 282z" fill="{{mapWater}}"/>
+      <path d="M0 190h390M150 0v330M0 20h390M260 190v140" stroke="{{mapRoad}}" stroke-width="8"/>
+      <path d="M150 190l-90 140M260 190l110-60" stroke="{{mapRoad}}" stroke-width="5"/>
+      <g fill="none" stroke="{{route}}" stroke-linecap="round" stroke-opacity="0.22" stroke-width="5">
+        <path d="M30 250c40-10 70-30 100-28s60 24 100 22 70-30 120-26"/>
+        <path d="M215 70h100c10 0 16 6 16 16v56c0 10-6 16-16 16H215c-10 0-16-6-16-16V86c0-10 6-16 16-16z"/>
+        <path d="M30 60c26-10 60-6 76 10s14 50 0 70-46 22-66 12"/>
+        <path d="M310 215c20 10 40 10 55 20"/>
+      </g>
+      <path d="M20 250c40-10 70-30 100-28s60 24 100 22 70-30 120-26l10 26c-50 0-80 30-125 32s-70-22-105-22-60 20-95 26z" fill="{{zf.rio}}" fill-opacity="{{zo.rio}}" stroke="{{zs.rio}}" stroke-width="{{zw.rio}}" stroke-dasharray="6 4"/><path d="M230 60h90c14 0 22 8 22 22v62c0 14-8 22-22 22h-90c-14 0-22-8-22-22V82c0-14 8-22 22-22z" fill="{{zf.retiro}}" fill-opacity="{{zo.retiro}}" stroke="{{zs.retiro}}" stroke-width="{{zw.retiro}}" stroke-dasharray="6 4"/><path d="M18 40c30-14 70-10 92 8s20 60 4 84-56 30-82 18-30-40-28-66 2-38 14-44z" fill="{{zf.casa}}" fill-opacity="{{zo.casa}}" stroke="{{zs.casa}}" stroke-width="{{zw.casa}}" stroke-dasharray="6 4"/><path d="M300 200c20 10 52 6 70 20v90c-30 0-60-8-80-24s-14-60 10-86z" fill="{{zf.anillo}}" fill-opacity="{{zo.anillo}}" stroke="{{zs.anillo}}" stroke-width="{{zw.anillo}}" stroke-dasharray="6 4"/>
+      <circle cx="160" cy="170" r="7" fill="{{text}}" stroke="#FFFFFF" stroke-width="3"/>
+      <rect x="168" y="150" width="70" height="20" rx="10" fill="{{surface}}" stroke="{{border}}"/>
+      <text x="203" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="{{text}}" font-family="Schibsted Grotesk,sans-serif">Box Vallecas</text>
+    </svg>
+    <span style="position:absolute;left:176px;top:248px;width:28px;height:28px;border-radius:50%;border:2.5px solid #FFFFFF;background:{{pf.rio}};color:{{pt.rio}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,0.25)">{{pn.rio}}</span><span style="position:absolute;left:261px;top:99px;width:28px;height:28px;border-radius:50%;border:2.5px solid #FFFFFF;background:{{pf.retiro}};color:{{pt.retiro}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,0.25)">{{pn.retiro}}</span><span style="position:absolute;left:48px;top:108px;width:28px;height:28px;border-radius:50%;border:2.5px solid #FFFFFF;background:{{pf.casa}};color:{{pt.casa}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,0.25)">{{pn.casa}}</span><span style="position:absolute;left:321px;top:246px;width:28px;height:28px;border-radius:50%;border:2.5px solid #FFFFFF;background:{{pf.anillo}};color:{{pt.anillo}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,0.25)">{{pn.anillo}}</span>
+    <div style="position:absolute;top:20px;left:20px;right:20px;display:flex;align-items:center;gap:10px">
+      <a href="Rutas.dc.html" aria-label="Volver" style="width:44px;height:44px;border-radius:14px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div style="flex:1;height:44px;border-radius:14px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;padding:0 14px;gap:8px">
+        <span style="font-size:14px;font-weight:700">Zonas para correr</span><span style="font-size:12px;color:{{textDim}}">· sugeridas para ti</span>
+      </div>
+    </div>
+    <div style="position:absolute;left:20px;top:72px;display:flex;gap:10px;padding:6px 10px;border-radius:10px;background:{{surface}};border:1px solid {{border}};font-size:11px;font-weight:600">
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:{{accent}}"></span>Muy de tu estilo</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:{{accent2}}"></span>Te puede encajar</span>
+    </div>
+  </div>
+
+  <div style="flex:1;margin-top:-20px;position:relative;background:{{bg}};border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden">
+    <div style="padding:14px 20px 0 20px">
+      <div style="display:flex;gap:6px;overflow:auto">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+          <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.st}}height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex:1;overflow:auto;padding:12px 20px 16px 20px;display:flex;flex-direction:column;gap:10px">
+      <div style="background:#0C0D10;color:#FFFFFF;border-radius:18px;padding:14px 16px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+          <div><p style="margin:0;font-size:11px;font-weight:800;color:#C6FF3D;letter-spacing:0.05em">{{sel.tag}}</p><p style="margin:3px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:22px;line-height:1.1">{{sel.nombre}}</p></div>
+          <span style="padding:6px 10px;border-radius:10px;background:#C6FF3D;color:#0C0D10;font-size:14px;font-weight:900;white-space:nowrap">{{sel.encaje}}</span>
+        </div>
+        <p style="margin:8px 0 0 0;font-size:13px;line-height:1.5;opacity:0.85">{{sel.porque}}</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">
+          <div style="padding:8px 10px;border-radius:10px;background:#1F2228"><p style="margin:0;font-size:10.5px;opacity:0.6">Bucle</p><p style="margin:2px 0 0 0;font-size:14px;font-weight:800">{{sel.bucle}}</p></div>
+          <div style="padding:8px 10px;border-radius:10px;background:#1F2228"><p style="margin:0;font-size:10.5px;opacity:0.6">Desnivel</p><p style="margin:2px 0 0 0;font-size:14px;font-weight:800">{{sel.desnivel}}</p></div>
+          <div style="padding:8px 10px;border-radius:10px;background:#1F2228"><p style="margin:0;font-size:10.5px;opacity:0.6">Desde ti</p><p style="margin:2px 0 0 0;font-size:14px;font-weight:800">{{sel.dist}}</p></div>
+        </div>
+        <p style="margin:10px 0 0 0;font-size:12px;opacity:0.7">{{sel.extra}}</p>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <a href="#" style="flex:1;height:42px;border-radius:12px;background:#FF5A1F;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">Cómo llegar</a>
+          <a href="#" style="flex:1;height:42px;border-radius:12px;border:1px solid #3A3F49;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">Enviar al reloj</a>
+        </div>
+      </div>
+      <sc-for list="{{zonas}}" as="z" hint-placeholder-count="3">
+        <button onClick="{{z.pick}}" aria-pressed="{{z.on}}" style="{{z.st}}border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;color:{{text}};font-family:inherit">
+          <span style="{{z.numSt}}width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0">{{z.n}}</span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:700">{{z.nombre}}</span><span style="display:block;margin-top:2px;font-size:12px;color:{{textDim}}">{{z.resumen}}</span></span>
+          <span style="font-size:13px;font-weight:800;color:{{z.col}}">{{z.encaje}}</span>
+        </button>
+      </sc-for>
+      <p style="margin:2px 0 0 0;font-size:11.5px;color:{{textFaint}};line-height:1.5">Sale de las carreras de la comunidad de Argos (propias e importadas de Strava, Apple Salud, Health Connect o Garmin), siempre agregadas y anónimas: una zona solo aparece si la usan al menos 20 personas, y se quitan los primeros y últimos 300 m de cada carrera para no revelar dónde vive nadie.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'ti', zona: null };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const Z = {
+      rio: { nombre: 'Madrid Río', bucle: '6,2 km', desnivel: '+12 m', dist: '1,8 km', extra: 'Fuentes cada 1,5 km · bien iluminado · más gente de 19:00 a 21:00', resumen: 'Llano, asfalto, con luz y fuentes' },
+      retiro: { nombre: 'El Retiro', bucle: '4,1 km', desnivel: '+28 m', dist: '4,6 km', extra: 'Tierra compacta · cierra de noche · más gente los domingos por la mañana', resumen: 'Tierra, sombra, bucle conocido' },
+      casa: { nombre: 'Casa de Campo', bucle: '10–21 km', desnivel: '+140 m', dist: '7,3 km', extra: 'Pistas de tierra y cuestas largas · poca luz · lleva agua', resumen: 'Cuestas y pistas para tiradas largas' },
+      anillo: { nombre: 'Parque Lineal de Vallecas', bucle: '1,0 km', desnivel: '+3 m', dist: '0,6 km', extra: 'Bucle de 1 km medido por la comunidad · a 6 min andando del box', resumen: 'Bucle llano de 1 km junto al box' }
+    };
+    const TABS = {
+      ti: { label: 'Para ti', tag: 'MÁS PARECIDO A LO QUE CORRES', orden: [['rio', 94], ['retiro', 81], ['anillo', 72], ['casa', 48]],
+            porque: { rio: 'Sueles hacer 8–10 km llanos a 5:00 /km entre semana por la tarde. Aquí corren 312 personas de Argos con ese mismo perfil.', retiro: 'Te gustan los bucles cortos para repetir; 186 corredores con tu ritmo lo usan para rodar suave.', anillo: 'Perfecto para los días que vienes del box y solo te quedan 20 minutos.', casa: 'Tiene más desnivel del que sueles hacer; úsalo cuando quieras subir kilómetros.' } },
+      series: { label: 'Series', tag: 'PARA SERIES Y CAMBIOS DE RITMO', orden: [['anillo', 96], ['rio', 88], ['retiro', 70], ['casa', 30]],
+            porque: { anillo: 'Bucle de 1 km casi plano y sin cruces: el sitio donde más series hacen los corredores de la zona.', rio: 'Tramos rectos de 400 m y 1 km marcados por la comunidad, con poca gente antes de las 19:00.', retiro: 'Bucle de tierra con alguna cuesta suave; vale para fartlek.', casa: 'Demasiadas cuestas para series en llano.' } },
+      larga: { label: 'Tirada larga', tag: 'PARA TU TIRADA LARGA', orden: [['casa', 92], ['rio', 85], ['retiro', 55], ['anillo', 20]],
+            porque: { casa: 'Tus tiradas de domingo van de 14 a 18 km; aquí puedes enlazar pistas sin repetir y meter algo de cuesta para Hyrox.', rio: 'Puedes alargar por el Manzanares hasta 21 km casi sin semáforos.', retiro: 'Bucle corto: tendrías que dar 4 vueltas.', anillo: 'Demasiado corto para una tirada larga.' } },
+      box: { label: 'Cerca del box', tag: 'PARA LOS KM DEL WOD DEL BOX', orden: [['anillo', 98], ['rio', 64], ['retiro', 22], ['casa', 10]],
+            porque: { anillo: 'El 1 km del WOD de hoy: sales del box, das la vuelta y vuelves a la estación. Medido con las carreras de 41 socios.', rio: 'A 1,8 km: buena para calentar antes de la clase.', retiro: 'Lejos del box para un WOD.', casa: 'Lejos del box para un WOD.' } }
+    };
+    const t = TABS[this.state.tab];
+    const sel = this.state.zona && t.orden.some(o => o[0] === this.state.zona) ? this.state.zona : t.orden[0][0];
+    const rank = {}; t.orden.forEach((o, i) => { rank[o[0]] = { n: i + 1, e: o[1] }; });
+    const col = e => e >= 85 ? P.accent : e >= 60 ? P.accent2 : P.textFaint;
+    const zf = {}, zo = {}, zs = {}, zw = {}, pf = {}, pt = {}, pn = {};
+    for (const k of Object.keys(Z)) {
+      const e = rank[k].e, on = k === sel;
+      zf[k] = col(e); zo[k] = e >= 60 ? (on ? 0.5 : 0.28) : 0.08;
+      zs[k] = on ? P.text : col(e); zw[k] = on ? 2.5 : 1.2;
+      pf[k] = on ? P.text : col(e); pt[k] = on ? P.bg : (e >= 60 && e < 85 ? '#FFFFFF' : '#0C0D10'); pn[k] = String(rank[k].n);
+    }
+    const tabs = Object.keys(TABS).map(k => ({ label: TABS[k].label, on: k === this.state.tab ? 'true' : 'false',
+      st: k === this.state.tab ? 'background:' + P.text + ';color:' + P.bg + ';border:none;' : 'background:' + P.surface + ';color:' + P.text + ';border:1px solid ' + P.border + ';',
+      pick: () => this.setState({ tab: k, zona: null }) }));
+    const zonas = t.orden.map(([k, e], i) => ({ n: String(i + 1), nombre: Z[k].nombre, resumen: Z[k].resumen, encaje: e + ' %', col: col(e), on: k === sel ? 'true' : 'false',
+      st: k === sel ? 'background:' + P.highlightBg + ';border:2px solid ' + P.accent + ';' : 'background:' + P.surface + ';border:1px solid ' + P.border + ';',
+      numSt: 'background:' + col(e) + ';color:#0C0D10;',
+      pick: () => this.setState({ zona: k }) }));
+    return { ...P, tabs, zonas, zf, zo, zs, zw, pf, pt, pn,
+      sel: { ...Z[sel], tag: t.tag, encaje: rank[sel].e + ' % encaje', porque: t.porque[sel] } };
+  }
+}
+</script>
+</body>
+</html>

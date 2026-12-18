@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Clase de las 19:00</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+  <div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px">
+    <a href="Comunidad.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div style="flex:1"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Clase de las 19:00</h1><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Martes 15 dic · Coach Marta · 16 apuntados</p></div>
+  </div>
+  <div style="flex:1;overflow:auto;padding:4px 20px 20px 20px;display:flex;flex-direction:column;gap:12px">
+    <div style="background:#1E2A22;color:#EAF2E4;border-radius:16px;padding:14px 16px;border:6px solid #8A6A45;flex-shrink:0">
+      <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px">FRAN</p>
+      <p style="margin:4px 0 0 0;font-size:14px;line-height:1.6">21-15-9 por tiempo<br>Thruster 43 / 30 kg<br>Dominadas<br><span style="opacity:0.7">Cap 10:00 · escalado: 30 / 20 kg y anillas</span></p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0">
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:10px;text-align:center"><p style="margin:0;font-size:11px;color:{{textDim}}">Resultados</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:20px">14/16</p></div>
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:10px;text-align:center"><p style="margin:0;font-size:11px;color:{{textDim}}">RX</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:20px">8</p></div>
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:10px;text-align:center"><p style="margin:0;font-size:11px;color:{{textDim}}">Récords</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:20px;color:{{accent}}">3</p></div>
+    </div>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:12px 14px;display:flex;gap:10px;flex-shrink:0">
+      <span style="width:36px;height:36px;border-radius:50%;background:#0C0D10;color:#C6FF3D;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">M</span>
+      <div><p style="margin:0;font-size:13px;font-weight:800">Nota de Coach Marta</p><p style="margin:2px 0 0 0;font-size:13px;line-height:1.5;color:{{textDim}}">Clase brutal. Tres récords y todo el mundo por debajo del cap. Los que escalasteis: el jueves probamos con más peso.</p></div>
+    </div>
+
+    <div style="display:flex;gap:4px;padding:4px;border-radius:14px;background:{{surface2}};flex-shrink:0"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for></div>
+    <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+      <sc-for list="{{ranking}}" as="r" hint-placeholder-count="6">
+        <div style="{{r.rowStyle}}">
+          <span style="{{r.posStyle}}">{{r.pos}}</span>
+          <span style="{{r.avStyle}}">{{r.ini}}</span>
+          <span style="{{r.midStyle}}"><b>{{r.nombre}}</b><span style="{{r.detStyle}}">{{r.det}}</span></span>
+          <span style="{{r.tagStyle}}">{{r.tag}}</span>
+          <b style="{{r.timeStyle}}">{{r.tiempo}}</b>
+        </div>
+      </sc-for>
+    </div>
+
+    <p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Fotos de la clase</p>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <div style="flex:1;height:90px;border-radius:12px;background:linear-gradient(150deg,#3A3F49,#1B1E24)"></div>
+      <div style="flex:1;height:90px;border-radius:12px;background:linear-gradient(150deg,#FF5A1F,#7A2A0C)"></div>
+      <div style="flex:1;height:90px;border-radius:12px;background:linear-gradient(150deg,#4D6B00,#1A2412);display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:800">+5</div>
+    </div>
+
+    <p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Comentarios</p>
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:4px 14px;flex-shrink:0">
+      <div style="padding:10px 0;display:flex;flex-direction:column;gap:2px"><b style="font-size:13px">Sara G.</b><span style="font-size:13px;line-height:1.45">Marcos sub 7, esto hay que celebrarlo el viernes.</span></div>
+      <div style="padding:10px 0;border-top:1px solid {{border}};display:flex;flex-direction:column;gap:2px"><b style="font-size:13px">Diego L.</b><span style="font-size:13px;line-height:1.45">Mis antebrazos no van a volver a ser los mismos.</span></div>
+    </div>
+  </div>
+  <div style="padding:12px 20px 22px 20px;border-top:1px solid {{border}};background:{{bg}};display:flex;gap:8px">
+    <span style="flex:1;height:52px;border-radius:16px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;padding:0 14px;font-size:14px;color:{{textDim}}">Escribe a la clase…</span>
+    <button onClick="{{chocar}}" style="{{chocarStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.9-2.5L4.3 14a1.5 1.5 0 0 1 2.4-1.8L7 12.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{chocarLabel}}</span></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'rx', chocado: false };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const tabs = [['rx', 'RX · 8'], ['esc', 'Escalado · 6']].map(([id, label]) => ({ label, style: 'flex:1;height:36px;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;' + (s.tab === id ? 'background:' + P.surface + ';color:' + P.text + ';' : 'background:transparent;color:' + P.textDim + ';'), pick: () => this.setState({ tab: id }) }));
+    const rx = [['1', 'M', 'Marcos R.', '43 kg · sin romper la de 21', 'PR', '6:58'], ['2', 'A', 'Alex (tú)', '43 kg · 3 series en dominadas', '', '7:42'], ['3', 'S', 'Sara G.', '30 kg · primera vez RX', 'PR', '8:10'], ['4', 'D', 'Diego L.', '43 kg', '', '8:31'], ['5', 'L', 'Lucía G.', '30 kg', 'PR', '8:55'], ['6', 'I', 'Iván C.', '43 kg', '', '9:40']];
+    const esc = [['1', 'P', 'Paula N.', '20 kg · anillas', '', '7:05'], ['2', 'J', 'Javier T.', '30 kg · banda', '', '8:12'], ['3', 'C', 'Carmen R.', '20 kg · anillas', '', '8:48'], ['4', 'H', 'Hugo T.', '20 kg · saltadas', '', '9:30']];
+    const lista = s.tab === 'rx' ? rx : esc;
+    const colors = ['#C6FF3D', '#FF5A1F', '#7AB8FF', '#E8B021', '#FF4F8B', '#18C29C'];
+    const ranking = lista.map(([pos, ini, nombre, det, tag, tiempo], i) => {
+      const yo = nombre.includes('tú');
+      return {
+        pos, ini, nombre, det, tag, tiempo,
+        rowStyle: 'display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:' + P.surface + ';' + (yo ? 'border:2px solid ' + P.accent + ';' : 'border:1px solid ' + P.border + ';'),
+        posStyle: 'width:16px;font-weight:900;color:' + P.textDim + ';',
+        avStyle: 'width:32px;height:32px;border-radius:50%;background:' + colors[i % colors.length] + ';color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;',
+        midStyle: 'flex:1;display:flex;flex-direction:column;gap:1px;font-size:14px;min-width:0;',
+        detStyle: 'font-size:12px;color:' + P.textDim + ';',
+        tagStyle: tag ? 'height:20px;padding:0 7px;border-radius:999px;font-size:10px;font-weight:800;display:flex;align-items:center;background:' + P.highlightBg + ';color:' + P.highlightText + ';' : 'display:none;',
+        timeStyle: "font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:900;font-size:17px;min-width:44px;text-align:right;"
+      };
+    });
+    return {
+      ...P, tabs, ranking,
+      chocarLabel: s.chocado ? '14 chocados' : 'Chocar a todos',
+      chocarStyle: 'height:52px;padding:0 16px;border-radius:16px;border:none;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;' + (s.chocado ? 'background:' + P.successBg + ';color:' + P.accent2 + ';' : 'background:' + P.accent + ';color:' + P.ink + ';'),
+      chocar: () => this.setState({ chocado: !s.chocado })
+    };
+  }
+}
+</script>
+</body>
+</html>

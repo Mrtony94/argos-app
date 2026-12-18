@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Barra de navegación</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<nav aria-label="Navegación principal" style="width:390px;height:80px;background:{{navBg}};border-top:1px solid {{navBorder}};display:flex;align-items:center;justify-content:space-around;padding:0 8px 8px 8px;font-family:'Schibsted Grotesk',sans-serif">
+  <a href="Home.dc.html" style="{{inicioColor}}display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;padding-top:6px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span style="font-size:11px;font-weight:600">Inicio</span>
+  </a>
+  <a href="Generador.dc.html" style="{{entrenarColor}}display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;padding-top:6px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span style="font-size:11px;font-weight:600">Entrenar</span>
+  </a>
+  <a href="Carrera.dc.html" aria-label="Correr" style="display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px">
+    <span style="width:52px;height:52px;border-radius:50%;background:{{accent}};display:flex;align-items:center;justify-content:center;{{correrRing}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2" stroke="{{ink}}" stroke-width="1.8"/><path d="M9 20l3-5.5 3 2.5 1.5 4M12 14.5l1-5-3 1.5-2 3M13 9.5l3 2.5h3" stroke="{{ink}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span style="{{correrColor}}font-size:11px;font-weight:700">Correr</span>
+  </a>
+  <a href="Comunidad.dc.html" style="{{comunidadColor}}display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;padding-top:6px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="9.5" r="2.3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M15 14.6c2.6-.3 4.6 1 5.4 3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span style="font-size:11px;font-weight:600">Comunidad</span>
+  </a>
+  <a href="Perfil.dc.html" style="{{perfilColor}}display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;padding-top:6px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span style="font-size:11px;font-weight:600">Perfil</span>
+  </a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","default":"inicio","options":["inicio","entrenar","correr","comunidad","perfil","ninguno"]},"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"},"$preview":{"width":390,"height":80}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  renderVals() {
+    const P = palette(this.props.theme);
+    const active = this.props.active ?? 'inicio';
+    const on = 'color:' + P.accent2 + ';';
+    const off = 'color:' + P.textFaint + ';';
+    return {
+      ...P,
+      inicioColor: active === 'inicio' ? on : off,
+      entrenarColor: active === 'entrenar' ? on : off,
+      comunidadColor: active === 'comunidad' ? on : off,
+      perfilColor: active === 'perfil' ? on : off,
+      correrColor: active === 'correr' ? 'color:' + P.accent + ';' : 'color:' + P.text + ';',
+      correrRing: active === 'correr' ? 'box-shadow:0 0 0 4px ' + P.highlightBg + ';' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Boxes cerca</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+  <div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px">
+    <a href="Comunidad.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div style="flex:1"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Boxes cerca</h1><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Boxes que usan Argos · Madrid centro</p></div>
+  </div>
+  <div style="flex:1;overflow:auto;padding:4px 20px 20px 20px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;gap:4px;padding:4px;border-radius:14px;background:{{surface2}};flex-shrink:0"><sc-for list="{{modos}}" as="m" hint-placeholder-count="2"><button onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button></sc-for></div>
+    <p style="margin:0;font-size:13px;color:{{textDim}};line-height:1.45">{{explica}}</p>
+    <div style="position:relative;height:150px;border-radius:18px;overflow:hidden;background:{{mapBg}};flex-shrink:0">
+  <div style="position:absolute;left:-20px;top:60px;width:440px;height:14px;background:{{mapRoad}};transform:rotate(-8deg)"></div>
+  <div style="position:absolute;left:150px;top:-20px;width:14px;height:200px;background:{{mapRoad}};transform:rotate(12deg)"></div>
+  <div style="position:absolute;left:220px;top:80px;width:110px;height:60px;border-radius:30px;background:{{mapPark}}"></div>
+  <span style="position:absolute;left:168px;top:66px;width:18px;height:18px;border-radius:50%;background:#2F7DFF;border:3px solid #FFFFFF"></span>
+  <span style="position:absolute;left:96px;top:30px;padding:3px 8px;border-radius:8px;background:#FF5A1F;color:#0C0D10;font-size:11px;font-weight:800">Retiro</span>
+  <span style="position:absolute;left:240px;top:40px;padding:3px 8px;border-radius:8px;background:#0C0D10;color:#C6FF3D;font-size:11px;font-weight:800">Vallecas</span>
+  <span style="position:absolute;left:60px;top:104px;padding:3px 8px;border-radius:8px;background:#0C0D10;color:#FFFFFF;font-size:11px;font-weight:800">Arganzuela</span>
+  <span style="position:absolute;left:270px;top:112px;padding:3px 8px;border-radius:8px;background:#0C0D10;color:#FFFFFF;font-size:11px;font-weight:800">Moratalaz</span>
+</div>
+    <sc-for list="{{boxes}}" as="b" hint-placeholder-count="4">
+      <div style="{{b.cardStyle}}">
+        <div style="{{b.topStyle}}"><span style="{{b.logoStyle}}">{{b.ini}}</span><span style="{{b.midStyle}}"><b style="{{b.nameStyle}}">{{b.nombre}}</b><span style="{{b.detStyle}}">{{b.det}}</span></span><span style="{{b.distStyle}}">{{b.dist}}</span></div>
+        <span style="{{b.clasesStyle}}">{{b.clases}}</span>
+        <button onClick="{{b.pick}}" style="{{b.btnStyle}}">{{b.btn}}</button>
+      </div>
+    </sc-for>
+    <p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5">{{pie}}</p>
+    <sc-if value="{{esViaje}}" hint-placeholder-val="{{false}}"><a href="DropInPago.dc.html" style="font-size:13px;font-weight:700;color:{{accent}}">Así se paga una clase suelta ›</a></sc-if>
+  </div>
+  <dc-import name="NavBar" active="comunidad" theme="{{themeName}}" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { modo: 'prueba', reservado: null };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const prueba = s.modo === 'prueba';
+    const modos = [['prueba', 'Busco box'], ['viaje', 'Estoy de viaje']].map(([id, label]) => ({ label, style: 'flex:1;height:36px;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;' + (s.modo === id ? 'background:' + P.surface + ';color:' + P.text + ';' : 'background:transparent;color:' + P.textDim + ';'), pick: () => this.setState({ modo: id, reservado: null }) }));
+    const def = [
+      ['retiro', 'CR', 'CrossFit Retiro', 'CrossFit · Hyrox · 142 socios', '0,8 km', 'Hoy: 19:00 WOD · 20:30 Hyrox', 15, '#FF5A1F'],
+      ['arganzuela', 'AR', 'Arganzuela Training', 'CrossFit · halterofilia', '1,9 km', 'Hoy: 18:00 Fuerza · 19:30 WOD', 18, '#7AB8FF'],
+      ['moratalaz', 'MO', 'Box Moratalaz', 'Hyrox · running · 60 socios', '2,6 km', 'Mañana: 07:00 Hyrox · 09:00 WOD', 12, '#C6FF3D'],
+      ['lavapies', 'LV', 'Lavapiés Strength', 'Fuerza · open box', '2,9 km', 'Hoy: 20:00 Open box', 14, '#E8B021']
+    ];
+    const boxes = def.map(([id, ini, nombre, det, dist, clases, precio, color]) => {
+      const res = s.reservado === id;
+      return {
+        ini, nombre, det, dist, clases,
+        btn: res ? (prueba ? 'Clase de prueba reservada · hoy 19:00' : 'Drop-in pagado · hoy 19:00') : (prueba ? 'Reservar clase de prueba gratis' : 'Reservar clase suelta · ' + precio + ' €'),
+        cardStyle: 'background:' + P.surface + ';border:1px solid ' + P.border + ';border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;',
+        topStyle: 'display:flex;align-items:center;gap:12px;',
+        logoStyle: 'width:44px;height:44px;border-radius:12px;background:' + color + ';color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;',
+        midStyle: 'flex:1;display:flex;flex-direction:column;gap:1px;min-width:0;',
+        nameStyle: 'font-size:15px;', detStyle: 'font-size:12px;color:' + P.textDim + ';',
+        distStyle: 'font-size:12px;font-weight:800;color:' + P.textDim + ';',
+        clasesStyle: 'font-size:13px;padding:8px 10px;border-radius:10px;background:' + P.surface2 + ';',
+        btnStyle: 'height:42px;border-radius:12px;border:none;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;' + (res ? 'background:' + P.successBg + ';color:' + P.accent2 + ';' : (prueba ? 'background:' + P.accent + ';color:' + P.ink + ';' : 'background:' + P.text + ';color:' + P.bg + ';')),
+        pick: () => this.setState({ reservado: res ? null : id })
+      };
+    });
+    return {
+      ...P, themeName: this.props.theme || 'light', modos, boxes, esViaje: !prueba,
+      explica: prueba ? 'Prueba una clase gratis en cualquier box que use Argos. El box te recibe sabiendo tu nivel y tus marcas, si tú quieres compartirlas.' : 'Entrena en otro box mientras viajas. Pagas la clase aquí y tus resultados se guardan en tu perfil y en el ranking de esa clase.',
+      pie: prueba ? 'Si te apuntas al box después de la prueba, tus entrenos, récords y nutrición siguen contigo.' : 'El precio lo pone cada box. Puedes cancelar gratis hasta 2 horas antes.'
+    };
+  }
+}
+</script>
+</body>
+</html>

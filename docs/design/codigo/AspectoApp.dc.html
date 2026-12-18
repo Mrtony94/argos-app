@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Aspecto de la app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+  <div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px">
+    <a href="Ajustes.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div style="flex:1"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Aspecto de la app</h1><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Temas, iconos y marcos · no cambia ninguna función</p></div>
+  </div>
+  <div style="flex:1;overflow:auto;padding:6px 20px 20px 20px;display:flex;flex-direction:column;gap:14px">
+
+    <div style="{{previewStyle}}border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;font-weight:800;opacity:0.7">VISTA PREVIA</span>
+        <span style="{{chipStyle}}height:24px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:800;display:flex;align-items:center">{{temaNombre}}</span>
+      </div>
+      <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:900;font-size:24px">WOD de hoy</p>
+      <p style="margin:0;font-size:13px;opacity:0.75">AMRAP 14 · wall balls 9 kg · 200 m</p>
+      <div style="height:8px;border-radius:99px;background:rgba(127,127,127,0.25)"><div style="{{barStyle}}width:64%;height:100%;border-radius:99px"></div></div>
+      <span style="{{btnPrevStyle}}height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">Empezar</span>
+    </div>
+
+    <p style="margin:4px 0 0 2px;font-size:13px;font-weight:700;color:{{textDim}}">Temas de color</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex-shrink:0">
+      <sc-for list="{{temas}}" as="t" hint-placeholder-count="12">
+        <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" aria-label="{{t.nombre}}" style="{{t.cellStyle}}">
+          <span style="{{t.dotStyle}}"></span>
+          <span style="{{t.labelStyle}}">{{t.nombre}}</span>
+          <span style="{{t.lockStyle}}">{{t.lock}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <p style="margin:4px 0 0 2px;font-size:13px;font-weight:700;color:{{textDim}}">Icono de la app</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex-shrink:0">
+      <sc-for list="{{iconos}}" as="i" hint-placeholder-count="8">
+        <button onClick="{{i.pick}}" aria-pressed="{{i.on}}" aria-label="{{i.nombre}}" style="{{i.cellStyle}}">
+          <span style="{{i.iconStyle}}">{{i.glifo}}</span>
+          <span style="{{i.labelStyle}}">{{i.nombre}}</span>
+          <span style="{{i.lockStyle}}">{{i.lock}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <p style="margin:4px 0 0 2px;font-size:13px;font-weight:700;color:{{textDim}}">Marco de tus tarjetas al compartir</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex-shrink:0">
+      <sc-for list="{{marcos}}" as="m" hint-placeholder-count="4">
+        <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" aria-label="{{m.nombre}}" style="{{m.cellStyle}}">
+          <span style="{{m.frameStyle}}"></span>
+          <span style="{{m.labelStyle}}">{{m.nombre}}</span>
+          <span style="{{m.lockStyle}}">{{m.lock}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <a href="Personalizar.dc.html" style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;color:{{text}}"><div><p style="margin:0;font-size:14px;font-weight:700">Skins de tu avatar</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Piezas por logros y piezas Pro</p></div><span style="color:{{textDim}}">›</span></a>
+
+    <p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5">Puedes probar cualquier tema aquí. Los marcados con Pro se aplican con Argos Pro (2,99 €/mes) o si tu box usa Argos.</p>
+  </div>
+  <div style="padding:12px 20px 22px 20px;border-top:1px solid {{border}};background:{{bg}}">
+    <a href="{{ctaHref}}" style="{{ctaStyle}}height:54px;border-radius:16px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center">{{cta}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tema: 'oceano', icono: 'clasico', marco: 'liso' };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const temasDef = [
+      ['argos', 'Argos', '#FF5A1F', false], ['lima', 'Lima', '#8BD100', true], ['oceano', 'Océano', '#2F7DFF', true], ['violeta', 'Violeta', '#7B5CFF', true],
+      ['rosa', 'Rosa', '#FF4F8B', true], ['menta', 'Menta', '#18C29C', true], ['oro', 'Oro', '#E8B021', true], ['rojo', 'Rojo box', '#E53935', true],
+      ['grafito', 'Grafito', '#5B6170', true], ['arena', 'Arena', '#C8A97E', true], ['hielo', 'Hielo', '#36A9E1', true], ['noche', 'Noche', '#9D7BFF', true]
+    ];
+    const iconosDef = [
+      ['clasico', 'Clásico', 'A', '#FF5A1F', '#0C0D10', false], ['oscuro', 'Oscuro', 'A', '#0C0D10', '#FF5A1F', true], ['lima', 'Lima', 'A', '#C6FF3D', '#0C0D10', true], ['kettle', 'Kettlebell', 'K', '#0C0D10', '#C6FF3D', true],
+      ['barra', 'Barra', 'B', '#2F7DFF', '#FFFFFF', true], ['zapa', 'Zapatilla', 'Z', '#FF4F8B', '#FFFFFF', true], ['medalla', 'Medalla', 'M', '#E8B021', '#0C0D10', true], ['minimo', 'Mínimo', 'a', '#FFFFFF', '#0C0D10', true]
+    ];
+    const marcosDef = [['liso', 'Liso', 'none', false], ['podio', 'Podio', '#E8B021', true], ['neon', 'Neón', '#C6FF3D', true], ['box', 'Tu box', '#FF5A1F', true]];
+    const cell = (on) => 'background:' + P.surface + ';border:' + (on ? '2px solid ' + P.text : '1px solid ' + P.border) + ';border-radius:14px;padding:10px 4px 8px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;position:relative;color:' + P.text + ';font-family:inherit;';
+    const label = 'font-size:11px;font-weight:700;color:' + P.text + ';';
+    const lock = (pro) => pro ? 'position:absolute;top:4px;right:4px;height:16px;padding:0 5px;border-radius:6px;background:#0C0D10;color:#C6FF3D;font-size:9px;font-weight:800;display:flex;align-items:center;' : 'display:none;';
+    const temas = temasDef.map(([id, nombre, c, pro]) => ({
+      nombre, on: s.tema === id, lock: pro ? 'Pro' : '', lockStyle: lock(pro), labelStyle: label, cellStyle: cell(s.tema === id),
+      dotStyle: 'width:30px;height:30px;border-radius:50%;background:' + c + ';',
+      pick: () => this.setState({ tema: id })
+    }));
+    const iconos = iconosDef.map(([id, nombre, g, bgc, fg, pro]) => ({
+      nombre, glifo: g, on: s.icono === id, lock: pro ? 'Pro' : '', lockStyle: lock(pro), labelStyle: label, cellStyle: cell(s.icono === id),
+      iconStyle: 'width:40px;height:40px;border-radius:11px;background:' + bgc + ';color:' + fg + ';border:1px solid ' + P.border + ';display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:900;font-size:20px;',
+      pick: () => this.setState({ icono: id })
+    }));
+    const marcos = marcosDef.map(([id, nombre, c, pro]) => ({
+      nombre, on: s.marco === id, lock: pro ? 'Pro' : '', lockStyle: lock(pro), labelStyle: label, cellStyle: cell(s.marco === id),
+      frameStyle: 'width:30px;height:40px;border-radius:6px;background:' + P.surface2 + ';border:' + (c === 'none' ? '1px solid ' + P.border : '3px solid ' + c) + ';',
+      pick: () => this.setState({ marco: id })
+    }));
+    const t = temasDef.find((x) => x[0] === s.tema);
+    const i = iconosDef.find((x) => x[0] === s.icono);
+    const m = marcosDef.find((x) => x[0] === s.marco);
+    const necesitaPro = t[3] || i[5] || m[3];
+    return {
+      ...P,
+      temas, iconos, marcos,
+      temaNombre: t[1],
+      previewStyle: 'background:' + P.surface + ';border:2px solid ' + t[2] + ';color:' + P.text + ';',
+      chipStyle: 'background:' + t[2] + ';color:#FFFFFF;',
+      barStyle: 'background:' + t[2] + ';',
+      btnPrevStyle: 'background:' + t[2] + ';color:#FFFFFF;',
+      cta: necesitaPro ? 'Aplicar con Pro · 2,99 €/mes' : 'Aplicar',
+      ctaHref: necesitaPro ? 'Premium.dc.html' : 'Ajustes.dc.html',
+      ctaStyle: necesitaPro ? 'background:#0C0D10;color:#C6FF3D;' : 'background:' + P.accent + ';color:' + P.ink + ';'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Progreso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 24px 0 24px">
+    <h1 style="margin:0 0 14px 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:24px">Tu progreso</h1>
+    <div style="display:flex;gap:6px;background:{{surface}};border-radius:14px;padding:4px">
+      <button onClick="{{toResumen}}" style="{{resumenStyle}}flex:1;height:40px;border:none;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer">Resumen</button>
+      <button onClick="{{toHistorial}}" style="{{historialStyle}}flex:1;height:40px;border:none;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer">Historial</button>
+      <button onClick="{{toRecords}}" style="{{recordsStyle}}flex:1;height:40px;border:none;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer">Récords</button>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:18px 24px 16px 24px">
+
+    <sc-if value="{{isResumen}}" hint-placeholder-val="{{true}}">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;gap:10px">
+          <div style="flex:1;background:{{surface}};border-radius:14px;padding:14px;text-align:center">
+            <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:20px">16</p>
+            <p style="margin:2px 0 0 0;font-size:11px;color:{{textDim}}">WODs este mes</p>
+          </div>
+          <div style="flex:1;background:{{surface}};border-radius:14px;padding:14px;text-align:center">
+            <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:20px">11h 20m</p>
+            <p style="margin:2px 0 0 0;font-size:11px;color:{{textDim}}">Tiempo entrenado</p>
+          </div>
+          <div style="flex:1;background:{{surface}};border-radius:14px;padding:14px;text-align:center">
+            <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:20px;color:{{accent2}}">7</p>
+            <p style="margin:2px 0 0 0;font-size:11px;color:{{textDim}}">Racha actual</p>
+          </div>
+        </div>
+
+        <div style="background:{{surface}};border-radius:16px;padding:18px">
+          <p style="margin:0 0 16px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Volumen semanal</p>
+          <div style="display:flex;align-items:flex-end;gap:8px;height:90px">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="width:100%;height:36px;background:{{barMuted}};border-radius:6px"></div><span style="font-size:10px;color:{{textFaint}}">L</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="width:100%;height:58px;background:{{accent}};border-radius:6px"></div><span style="font-size:10px;color:{{textFaint}}">M</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="width:100%;height:28px;background:{{barMuted}};border-radius:6px"></div><span style="font-size:10px;color:{{textFaint}}">X</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="width:100%;height:70px;background:{{accent}};border-radius:6px"></div><span style="font-size:10px;color:{{textFaint}}">J</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="width:100%;height:50px;background:{{barMuted}};border-radius:6px"></div><span style="font-size:10px;color:{{textFaint}}">V</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="width:100%;height:80px;background:{{accent2}};border-radius:6px"></div><span style="font-size:10px;color:{{textFaint}}">S</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="width:100%;height:4px;background:{{border}};border-radius:6px"></div><span style="font-size:10px;color:{{textFaint}}">D</span></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isHistorial}}" hint-placeholder-val="{{false}}">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;background:{{surface}};border-radius:12px;padding:12px 14px">
+          <div><p style="margin:0;font-size:14px;font-weight:600">Fran</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Ayer · CrossFit · 7:42</p></div>
+          <span style="font-size:11px;background:{{accent2}};color:{{textOnAccent2}};font-weight:700;padding:3px 8px;border-radius:999px">PR</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;background:{{surface}};border-radius:12px;padding:12px 14px">
+          <div><p style="margin:0;font-size:14px;font-weight:600">Carrera 5K + burpees</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Hace 2 días · Hyrox · 32 min</p></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;background:{{surface}};border-radius:12px;padding:12px 14px">
+          <div><p style="margin:0;font-size:14px;font-weight:600">Espalda &amp; Core</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Hace 3 días · CrossFit · 28 min</p></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;background:{{surface}};border-radius:12px;padding:12px 14px">
+          <div><p style="margin:0;font-size:14px;font-weight:600">Simulación Hyrox completa</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Hace 5 días · Hyrox · 58 min</p></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;background:{{surface}};border-radius:12px;padding:12px 14px">
+          <div><p style="margin:0;font-size:14px;font-weight:600">Piernas &amp; glúteos</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Hace 6 días · CrossFit · 35 min</p></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isRecords}}" hint-placeholder-val="{{false}}">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{records}}" as="r" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:12px;justify-content:space-between;background:{{surface}};border-radius:12px;padding:12px 14px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:48px;height:48px;flex-shrink:0;border-radius:12px;overflow:hidden"><dc-import name="Ilustracion" alto="48px" tipo="{{r.ilus}}" tono="{{r.tono}}" theme="{{themeName}}" hint-size="48px,48px"></dc-import></div>
+              <div><p style="margin:0;font-size:14px;font-weight:600">{{r.name}}</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">{{r.sub}}</p></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+              <span style="font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:18px">{{r.value}}</span>
+              <sc-if value="{{r.isNew}}" hint-placeholder-val="{{false}}"><span style="font-size:10px;background:{{accent2}};color:{{textOnAccent2}};font-weight:700;padding:3px 7px;border-radius:999px">NUEVO</span></sc-if>
+            </div>
+          </div>
+        </sc-for>
+        <a href="Ejercicios.dc.html" style="font-size:13px;color:{{accent2}};text-align:center;padding:6px 0">Ver biblioteca completa</a>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <dc-import name="NavBar" active="perfil" theme="{{themeName}}" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'resumen' };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const tab = this.state.tab;
+    const active = 'background:' + P.accent + ';color:' + P.ink + ';';
+    const inactive = 'background:transparent;color:' + P.textDim + ';';
+    const records = [
+      { name: 'Back Squat', ilus: 'squat', tono: 'azul', sub: '1 RM · hace 1 día', value: '100 kg', isNew: true },
+      { name: 'Deadlift', ilus: 'hinge', tono: 'azul', sub: '1 RM · hace 3 semanas', value: '140 kg', isNew: false },
+      { name: 'Row 1000 m', ilus: 'erg', tono: 'lima', sub: 'Mejor tiempo · hace 2 semanas', value: '3:28', isNew: false },
+      { name: 'Fran', ilus: 'press', tono: 'naranja', sub: 'Mejor tiempo · ayer', value: '7:42', isNew: false }
+    ];
+    return {
+      ...P,
+      themeName: this.props.theme || 'light',
+      isResumen: tab === 'resumen',
+      isHistorial: tab === 'historial',
+      isRecords: tab === 'records',
+      resumenStyle: tab === 'resumen' ? active : inactive,
+      historialStyle: tab === 'historial' ? active : inactive,
+      recordsStyle: tab === 'records' ? active : inactive,
+      toResumen: () => this.setState({ tab: 'resumen' }),
+      toHistorial: () => this.setState({ tab: 'historial' }),
+      toRecords: () => this.setState({ tab: 'records' }),
+      records
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Plan de carrera</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 20px 0 20px;display:flex;align-items:center;justify-content:space-between">
+    <a href="Home.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <span style="font-size:15px;font-weight:700">Plan de carrera</span>
+    <span style="width:40px"></span>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:16px 20px 20px 20px;display:flex;flex-direction:column;gap:18px">
+
+    <a href="PlanPrincipiante.dc.html" style="flex-shrink:0;background:{{highlightBg}};border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px">
+      <div style="flex:1"><p style="margin:0;font-size:14px;font-weight:700">¿Empiezas de cero?</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Plan andar-correr que se adapta a lo que ya aguantas</p></div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="{{text}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <div style="display:flex;gap:8px">
+      <sc-for list="{{planes}}" as="p" hint-placeholder-count="4">
+        <button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.chipStyle}}flex:1;height:40px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer">{{p.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="flex-shrink:0;border-radius:22px;overflow:hidden;position:relative;height:190px">
+      <dc-import name="Ilustracion" alto="190px" tipo="run" tono="azul" theme="{{themeName}}" hint-size="100%,190px"></dc-import>
+      <div style="position:absolute;left:18px;top:16px;right:18px;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.65)">SEMANA 3 DE 8</span>
+        <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:24px;color:#FFFFFF">{{objetivo}}</p>
+      </div>
+      <div style="position:absolute;left:18px;right:18px;bottom:16px;display:flex;gap:5px">
+        <sc-for list="{{semanas}}" as="w" hint-placeholder-count="8">
+          <span style="{{w.style}}flex:1;height:8px;border-radius:999px"></span>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <p style="margin:0;font-size:12px;font-weight:700;color:{{accent}}">HOY · MIÉRCOLES</p>
+        <span style="font-size:12px;color:{{textDim}}">52 min · 8,6 km</span>
+      </div>
+      <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:22px">Series 6 × 800 m</p>
+      <div>
+        <div style="display:flex;align-items:flex-end;gap:3px;height:56px">
+          <span style="flex:3;height:22px;border-radius:5px;background:{{barMuted}}"></span>
+          <span style="flex:1.2;height:52px;border-radius:5px;background:{{accent}}"></span><span style="flex:0.6;height:16px;border-radius:5px;background:{{barMuted}}"></span>
+          <span style="flex:1.2;height:52px;border-radius:5px;background:{{accent}}"></span><span style="flex:0.6;height:16px;border-radius:5px;background:{{barMuted}}"></span>
+          <span style="flex:1.2;height:52px;border-radius:5px;background:{{accent}}"></span><span style="flex:0.6;height:16px;border-radius:5px;background:{{barMuted}}"></span>
+          <span style="flex:1.2;height:52px;border-radius:5px;background:{{accent}}"></span><span style="flex:0.6;height:16px;border-radius:5px;background:{{barMuted}}"></span>
+          <span style="flex:1.2;height:52px;border-radius:5px;background:{{accent}}"></span><span style="flex:0.6;height:16px;border-radius:5px;background:{{barMuted}}"></span>
+          <span style="flex:1.2;height:52px;border-radius:5px;background:{{accent}}"></span>
+          <span style="flex:2.4;height:22px;border-radius:5px;background:{{barMuted}}"></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:{{textDim}}"><span>15 min suave</span><span>800 m a 4:35 · 2 min trote</span><span>10 min</span></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;background:{{surface2}};border-radius:14px;padding:10px 12px">
+        <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Entrenador por voz
+        </span>
+        <button onClick="{{toggleVoz}}" aria-label="Entrenador por voz" aria-pressed="{{voz}}" style="{{vozTrack}}width:48px;height:28px;border:none;border-radius:999px;position:relative;cursor:pointer">
+          <span style="{{vozThumb}}position:absolute;top:3px;width:22px;height:22px;border-radius:50%;background:{{thumb}}"></span>
+        </button>
+      </div>
+      <a href="Carrera.dc.html" style="display:flex;align-items:center;justify-content:center;height:52px;background:{{accent}};color:{{ink}};font-weight:700;font-size:15px;border-radius:14px">Empezar sesión guiada</a>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600">Esta semana</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{sesiones}}" as="s" hint-placeholder-count="4">
+          <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px">
+            <span style="{{s.dayStyle}}width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0">{{s.dia}}</span>
+            <div style="flex:1;min-width:0"><p style="margin:0;font-size:14px;font-weight:600">{{s.titulo}}</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">{{s.detalle}}</p></div>
+            <span style="{{s.estadoStyle}}font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;flex-shrink:0">{{s.estado}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { plan: '10k', voz: true };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const chipOn = 'background:' + P.text + ';color:' + P.bg + ';border:1px solid ' + P.text + ';';
+    const chipOff = 'background:' + P.surface + ';color:' + P.text + ';border:1px solid ' + P.border + ';';
+    const objetivos = { '5k': '5K por debajo de 23:00', '10k': '10K en 47:30', media: 'Media en 1:50', maraton: 'Maratón en 4:00' };
+    const planes = [{ id: '5k', label: '5K' }, { id: '10k', label: '10K' }, { id: 'media', label: 'Media' }, { id: 'maraton', label: 'Maratón' }]
+      .map((p) => ({ label: p.label, on: p.id === s.plan, chipStyle: p.id === s.plan ? chipOn : chipOff, pick: () => this.setState({ plan: p.id }) }));
+    const semanas = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({
+      style: 'background:' + (i < 2 ? P.accent2 : i === 2 ? P.accent : P.trackOff) + ';'
+    }));
+    const done = 'background:' + P.successBg + ';color:' + P.accent2 + ';';
+    const hoy = 'background:' + P.highlightBg + ';color:' + P.highlightText + ';';
+    const pend = 'background:' + P.surface2 + ';color:' + P.textDim + ';';
+    const sesiones = [
+      { dia: 'L', titulo: 'Rodaje suave', detalle: '6 km a 5:40', estado: 'Hecho', e: done },
+      { dia: 'X', titulo: 'Series 6 × 800 m', detalle: '8,6 km en total', estado: 'Hoy', e: hoy },
+      { dia: 'V', titulo: 'Rodaje + técnica', detalle: '5 km + 6 progresivos', estado: 'Pendiente', e: pend },
+      { dia: 'D', titulo: 'Tirada larga', detalle: '12 km a 5:50', estado: 'Pendiente', e: pend }
+    ].map((x) => ({ ...x, estadoStyle: x.e, dayStyle: x.e === hoy ? 'background:' + P.accent + ';color:' + P.ink + ';' : 'background:' + P.surface2 + ';color:' + P.text + ';' }));
+    return {
+      ...P,
+      themeName: this.props.theme || 'light',
+      planes, semanas, sesiones,
+      objetivo: objetivos[s.plan],
+      voz: s.voz,
+      vozTrack: 'background:' + (s.voz ? P.accent2 : P.trackOff) + ';',
+      vozThumb: s.voz ? 'left:23px;' : 'left:3px;',
+      toggleVoz: () => this.setState({ voz: !s.voz })
+    };
+  }
+}
+</script>
+</body>
+</html>

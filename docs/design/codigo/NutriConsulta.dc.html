@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Mi nutricionista</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden"><div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px"><a href="Nutricion.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div style="flex:1;min-width:0"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Mi nutricionista</h1><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Consulta con Elena · seguimiento mensual</p></div></div><div style="flex:1;overflow:auto;padding:4px 20px 20px 20px;display:flex;flex-direction:column;gap:12px"><div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;"><div style="display:flex;gap:12px;align-items:center"><span style="width:48px;height:48px;border-radius:50%;background:#18C29C;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex-shrink:0">ER</span><div style="flex:1"><p style="margin:0;font-size:16px;font-weight:800">Elena Ruiz</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Dietista-nutricionista · colegiada · Box Vallecas</p></div><span style="background:{{successBg}};color:{{accent2}};display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">Seguimiento</span></div></div><div style="background:#0C0D10;color:#FFFFFF;border-radius:20px;padding:16px;flex-shrink:0"><p style="margin:0;font-size:12px;font-weight:800;color:#C6FF3D">TU PLAN DE HOY · DÍA DE ENTRENO</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px"><div><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px">4<span style="font-size:13px;opacity:0.6"> / 6</span></p><p style="margin:0;font-size:12px;opacity:0.7">Hidratos</p></div><div><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px">3<span style="font-size:13px;opacity:0.6"> / 5</span></p><p style="margin:0;font-size:12px;opacity:0.7">Proteína</p></div><div><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px">2<span style="font-size:13px;opacity:0.6"> / 3</span></p><p style="margin:0;font-size:12px;opacity:0.7">Grasa</p></div></div><p style="margin:10px 0 0 0;font-size:12px;opacity:0.7">Intercambios que te quedan: se descuentan al apuntar comida</p></div><div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;"><div><p style="margin:0;font-size:14px;font-weight:600">Próxima cita</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Revisión en el box · pagada</p></div><span style="font-size:14px;font-weight:800;text-align:right;">Hoy 9:00</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid {{border}};"><div><p style="margin:0;font-size:14px;font-weight:600">Revisión semanal</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Te lleva 2 minutos</p></div><span style="font-size:14px;font-weight:800;text-align:right;color:{{warnText}}">Pendiente</span></div></div><p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Tu consulta</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;"><p style="margin:0;font-size:14px;font-weight:800">Mensajes</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">1 nuevo de Elena</p></div><div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;"><a href="RevisionSemanal.dc.html"><p style="margin:0;font-size:14px;font-weight:800">Revisión</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Domingo 20 dic</p></a></div><div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;"><p style="margin:0;font-size:14px;font-weight:800">Documentos</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Plan de diciembre · analítica</p></div><div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;"><a href="PedirCita.dc.html"><p style="margin:0;font-size:14px;font-weight:800">Pedir cita</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Huecos desde mañana</p></a></div></div><p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Qué ve Elena</p><div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;"><div><p style="margin:0;font-size:14px;font-weight:600">Comidas y peso</p></div><span style="font-size:14px;font-weight:800;text-align:right;color:{{accent2}}">Sí</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid {{border}};"><div><p style="margin:0;font-size:14px;font-weight:600">Entrenos y carga</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Para ajustar el plan a lo que haces</p></div><span style="font-size:14px;font-weight:800;text-align:right;color:{{accent2}}">Sí</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid {{border}};"><div><p style="margin:0;font-size:14px;font-weight:600">Fotos de progreso</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Puedes activarlo cuando quieras</p></div><span style="font-size:14px;font-weight:800;text-align:right;color:{{textDim}}">No</span></div></div><p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5">Puedes dejar de compartir en cualquier momento. Tus documentos van cifrados y cada vez que alguien los abre queda registrado.</p></div><div style="padding:12px 20px 22px 20px;border-top:1px solid {{border}};background:{{bg}}"><a href="RevisionSemanal.dc.html" style="background:{{accent}};color:{{ink}};height:54px;border-radius:16px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:0.02em">Hacer la revisión semanal</a></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+
+
+
+
+class Component extends DCLogic {
+  renderVals() {
+    const P = palette(this.props.theme);
+    const dark = this.props.theme === 'dark';
+    return { ...P, themeName: this.props.theme || 'light', danger: dark ? '#FF6B6B' : '#C62828', dangerBg: dark ? '#2A1515' : '#FDECEC', warnBg: dark ? '#2B2410' : '#FFF4D6', warnText: dark ? '#F2C94C' : '#8A5A00' };
+  }
+}
+</script>
+</body>
+</html>

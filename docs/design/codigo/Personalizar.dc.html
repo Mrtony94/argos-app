@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Crea tu avatar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 20px 0 20px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:14px">
+      <a href="Ajustes.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Crea tu avatar</h1>
+    </div>
+    <button onClick="{{aleatorio}}" aria-label="Avatar aleatorio" style="height:36px;padding:0 12px;border-radius:10px;border:1px solid {{border}};background:{{surface}};color:{{text}};font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+      Aleatorio
+    </button>
+  </div>
+
+  <div style="flex-shrink:0;margin:14px 20px 0 20px;height:250px;border-radius:24px;background:{{escenario}};position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center">
+    <svg width="350" height="250" viewBox="0 0 350 250" aria-hidden="true" style="position:absolute;inset:0">
+      <circle cx="290" cy="56" r="26" fill="#FFFFFF" opacity="0.35"/>
+      <path d="M0 210 Q90 180 175 200 T350 196 V250 H0Z" fill="#000000" opacity="0.10"/>
+      <ellipse cx="175" cy="232" rx="58" ry="9" fill="#000000" opacity="0.18"/>
+    </svg>
+    <div style="position:relative;width:160px;height:230px">
+      <sc-if value="{{conCapa}}" hint-placeholder-val="{{false}}">
+        <svg width="160" height="230" viewBox="0 0 160 230" aria-hidden="true" style="position:absolute;inset:0"><path d="M54 92 L18 182 Q50 172 62 184 L72 100z" fill="{{accesorio}}"/><path d="M106 92 L142 182 Q110 172 98 184 L88 100z" fill="{{accesorio}}"/></svg>
+      </sc-if>
+      <svg width="160" height="230" viewBox="0 0 160 230" role="img" aria-label="Tu avatar" style="position:absolute;inset:0">
+        <rect x="56" y="150" width="18" height="52" rx="8" fill="{{piel}}"/>
+        <rect x="86" y="150" width="18" height="52" rx="8" fill="{{piel}}"/>
+        <path d="M48 198 h30 a8 8 0 0 1 8 8 v4 h-38z" fill="{{zapas}}"/>
+        <path d="M82 198 h30 a8 8 0 0 1 8 8 v4 h-38z" fill="{{zapas}}"/>
+        <rect x="48" y="206" width="38" height="5" rx="2" fill="#FFFFFF"/>
+        <rect x="82" y="206" width="38" height="5" rx="2" fill="#FFFFFF"/>
+        <rect x="30" y="96" width="16" height="50" rx="8" fill="{{piel}}" transform="rotate(14 38 100)"/>
+        <rect x="114" y="96" width="16" height="50" rx="8" fill="{{piel}}" transform="rotate(-14 122 100)"/>
+        <path d="M50 140 h60 v20 a6 6 0 0 1 -6 6 h-18 l-6 -8 l-6 8 h-18 a6 6 0 0 1 -6 -6z" fill="{{pantalon}}"/>
+        <path d="M46 98 a16 16 0 0 1 16 -12 h36 a16 16 0 0 1 16 12 l2 44 h-72z" fill="{{camiseta}}"/>
+        <text x="80" y="128" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF" opacity="0.9">12</text>
+        <rect x="72" y="74" width="16" height="16" rx="5" fill="{{piel}}"/>
+        <circle cx="80" cy="50" r="32" fill="{{piel}}"/>
+        <circle cx="69" cy="54" r="4" fill="#1A1A1A"/><circle cx="91" cy="54" r="4" fill="#1A1A1A"/>
+        <circle cx="70.5" cy="52.5" r="1.3" fill="#FFFFFF"/><circle cx="92.5" cy="52.5" r="1.3" fill="#FFFFFF"/>
+        <ellipse cx="62" cy="64" rx="5" ry="3" fill="#FF7A7A" opacity="0.45"/><ellipse cx="98" cy="64" rx="5" ry="3" fill="#FF7A7A" opacity="0.45"/>
+        <path d="M72 66 Q80 73 88 66" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <sc-if value="{{peloCorto}}" hint-placeholder-val="{{true}}">
+        <svg width="160" height="230" viewBox="0 0 160 230" aria-hidden="true" style="position:absolute;inset:0"><path d="M48 50 a32 32 0 0 1 64 0 q-8 -10 -20 -8 q-6 -8 -16 -4 q-12 -4 -20 6 q-6 2 -8 6z" fill="{{pelo}}"/></svg>
+      </sc-if>
+      <sc-if value="{{peloColeta}}" hint-placeholder-val="{{false}}">
+        <svg width="160" height="230" viewBox="0 0 160 230" aria-hidden="true" style="position:absolute;inset:0"><path d="M48 52 a32 32 0 0 1 64 0 q-14 -14 -32 -12 q-18 -2 -32 12z" fill="{{pelo}}"/><path d="M108 34 q26 4 22 40 q-4 16 -12 20 q6 -22 -6 -34z" fill="{{pelo}}"/><circle cx="111" cy="36" r="5" fill="{{camiseta}}"/></svg>
+      </sc-if>
+      <sc-if value="{{peloMono}}" hint-placeholder-val="{{false}}">
+        <svg width="160" height="230" viewBox="0 0 160 230" aria-hidden="true" style="position:absolute;inset:0"><circle cx="80" cy="14" r="13" fill="{{pelo}}"/><path d="M48 52 a32 32 0 0 1 64 0 q-14 -12 -32 -12 q-18 0 -32 12z" fill="{{pelo}}"/></svg>
+      </sc-if>
+      <sc-if value="{{peloRizos}}" hint-placeholder-val="{{false}}">
+        <svg width="160" height="230" viewBox="0 0 160 230" aria-hidden="true" style="position:absolute;inset:0"><g fill="{{pelo}}"><circle cx="54" cy="40" r="11"/><circle cx="66" cy="26" r="12"/><circle cx="82" cy="21" r="12"/><circle cx="98" cy="27" r="12"/><circle cx="108" cy="41" r="11"/><circle cx="50" cy="56" r="8"/><circle cx="111" cy="57" r="8"/></g></svg>
+      </sc-if>
+      <sc-if value="{{peloLargo}}" hint-placeholder-val="{{false}}">
+        <svg width="160" height="230" viewBox="0 0 160 230" aria-hidden="true" style="position:absolute;inset:0"><path d="M46 54 a34 34 0 0 1 68 0 v40 q-8 6 -12 0 v-36 q-10 -14 -22 -14 q-12 0 -22 14 v36 q-4 6 -12 0z" fill="{{pelo}}"/></svg>
+      </sc-if>
+      <sc-if value="{{conGorra}}" hint-placeholder-val="{{false}}">
+        <svg width="160" height="230" viewBox="0 0 160 230" aria-hidden="true" style="position:absolute;inset:0"><path d="M48 42 a32 30 0 0 1 64 0z" fill="{{accesorio}}"/><path d="M104 40 h28 a4 4 0 0 1 0 8 h-28z" fill="{{accesorio}}"/><circle cx="80" cy="14" r="3" fill="#FFFFFF"/></svg>
+      </sc-if>
+      <sc-if value="{{conCinta}}" hint-placeholder-val="{{true}}">
+        <svg width="160" height="230" viewBox="0 0 160 230" aria-hidden="true" style="position:absolute;inset:0"><rect x="48" y="34" width="64" height="9" rx="4" fill="{{accesorio}}"/><path d="M48 38 l-12 -6 l4 14z" fill="{{accesorio}}"/></svg>
+      </sc-if>
+      <sc-if value="{{conGafas}}" hint-placeholder-val="{{false}}">
+        <svg width="160" height="230" viewBox="0 0 160 230" aria-hidden="true" style="position:absolute;inset:0"><path d="M56 48 h48 q2 12 -10 12 h-8 l-6 -5 l-6 5 h-8 q-12 0 -10 -12z" fill="{{accesorio}}"/></svg>
+      </sc-if>
+      <sc-if value="{{conCascos}}" hint-placeholder-val="{{false}}">
+        <svg width="160" height="230" viewBox="0 0 160 230" aria-hidden="true" style="position:absolute;inset:0"><path d="M46 52 a34 34 0 0 1 68 0" fill="none" stroke="{{accesorio}}" stroke-width="6"/><rect x="38" y="46" width="14" height="22" rx="6" fill="{{accesorio}}"/><rect x="108" y="46" width="14" height="22" rx="6" fill="{{accesorio}}"/></svg>
+      </sc-if>
+    </div>
+    <span style="position:absolute;top:12px;left:12px;height:28px;padding:0 10px;border-radius:999px;background:rgba(0,0,0,0.45);color:#FFFFFF;font-size:11px;font-weight:800;display:flex;align-items:center">NIVEL 12 · 3.420 XP</span>
+  </div>
+
+  <div style="flex-shrink:0;display:flex;gap:6px;padding:14px 20px 0 20px;overflow:auto">
+    <sc-for list="{{categorias}}" as="c" hint-placeholder-count="8">
+      <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.chipStyle}}height:34px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0">{{c.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:12px 20px 16px 20px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+      <sc-for list="{{opciones}}" as="o" hint-placeholder-count="8">
+        <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" aria-label="{{o.nombre}}" style="{{o.btnStyle}}position:relative;aspect-ratio:1 / 1;border-radius:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px">
+          <span style="{{o.swStyle}}width:30px;height:30px;border-radius:50%"></span>
+          <span style="font-size:10px;font-weight:700;line-height:1.1;text-align:center">{{o.nombre}}</span>
+          <sc-if value="{{o.bloqueado}}" hint-placeholder-val="{{false}}">
+            <span style="position:absolute;top:4px;right:4px;height:18px;padding:0 5px;border-radius:6px;background:#0C0D10;color:#C6FF3D;font-size:9px;font-weight:800;display:flex;align-items:center">{{o.candado}}</span>
+          </sc-if>
+        </button>
+      </sc-for>
+    </div>
+    <p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.45">Las piezas con etiqueta se desbloquean con logros (tu primer 10K, una racha de 30 días…) o con Argos Pro, que solo cambia el aspecto: nunca funciones.</p>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px">
+      <div style="flex:1">
+        <p style="margin:0;font-size:14px;font-weight:600">Colores de la app según mi avatar</p>
+        <p style="margin:3px 0 0 0;font-size:12px;color:{{textDim}}">Usa el color de su camiseta. Si lo apagas, eliges tú el color o dejas el original.</p>
+      </div>
+      <button onClick="{{toggleAuto}}" aria-label="Colores según mi avatar" aria-pressed="{{auto}}" style="{{autoTrack}}flex-shrink:0;width:48px;height:28px;border:none;border-radius:999px;position:relative;cursor:pointer">
+        <span style="{{autoThumb}}position:absolute;top:3px;width:22px;height:22px;border-radius:50%"></span>
+      </button>
+    </div>
+    <sc-if value="{{manual}}" hint-placeholder-val="{{false}}">
+      <div>
+        <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600">Color de la app</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <sc-for list="{{colores}}" as="c" hint-placeholder-count="7">
+            <button onClick="{{c.pick}}" aria-label="{{c.nombre}}" aria-pressed="{{c.on}}" style="{{c.swStyle}}width:40px;height:40px;border-radius:50%;cursor:pointer"></button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="flex-shrink:0;padding:12px 20px 22px 20px;border-top:1px solid {{border}}">
+    <a href="Perfil.dc.html" style="display:flex;align-items:center;justify-content:center;height:54px;background:{{acento}};color:#0C0D10;font-weight:800;font-size:16px;border-radius:16px">Guardar avatar</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cat: 'pelo', piel: 'p3', pelo: 'corto', peloColor: 'castano', camiseta: 'naranja', pantalon: 'negro', zapas: 'lima', extra: 'cinta', extraColor: 'blanco', auto: true, color: 'naranja' };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const pieles = { p1: ['Muy clara', '#FBE0CF'], p2: ['Clara', '#F1C6A6'], p3: ['Media', '#D9A27A'], p4: ['Morena', '#B07A50'], p5: ['Oscura', '#7E5232'], p6: ['Muy oscura', '#4F3220'] };
+    const coloresPelo = { negro: ['Negro', '#1E1B18'], castano: ['Castaño', '#5A3A22'], rubio: ['Rubio', '#E2B85C'], pelirrojo: ['Pelirrojo', '#B5482A'], canoso: ['Canoso', '#C9C9C9'], azul: ['Azul', '#3D6BFF', 'Pro'], rosa: ['Rosa', '#FF6FA8', '10K'], verde: ['Verde ácido', '#8BD100', 'Pro'] };
+    const peinados = { corto: ['Corto'], coleta: ['Coleta'], mono: ['Moño'], rizos: ['Rizos'], largo: ['Melena'], rapado: ['Rapado'] };
+    const ropa = { naranja: ['Naranja', '#FF5A1F'], lima: ['Lima', '#8BD100'], azul: ['Azul', '#3D6BFF'], negro: ['Negro', '#22252B'], blanco: ['Blanco', '#E9EBEF'], lila: ['Lila', '#9B7BFF'], rojo: ['Rojo', '#E5332A'], dorado: ['Dorado', '#D9A400', 'Racha 30'] };
+    const extras = { ninguno: ['Nada'], cinta: ['Cinta'], gorra: ['Gorra'], gafas: ['Gafas de sol'], cascos: ['Cascos'], capa: ['Capa', 'Pro'] };
+    const cats = [
+      { id: 'piel', label: 'Piel' }, { id: 'pelo', label: 'Peinado' }, { id: 'peloColor', label: 'Color de pelo' },
+      { id: 'camiseta', label: 'Camiseta' }, { id: 'pantalon', label: 'Pantalón' }, { id: 'zapas', label: 'Zapatillas' }, { id: 'extra', label: 'Extras' }, { id: 'extraColor', label: 'Color del extra' }
+    ];
+    const fuente = { piel: pieles, pelo: peinados, peloColor: coloresPelo, camiseta: ropa, pantalon: ropa, zapas: ropa, extra: extras, extraColor: ropa };
+    const sel = 'background:' + P.surface + ';border:3px solid ' + P.accent + ';color:' + P.text + ';';
+    const unsel = 'background:' + P.surface + ';border:1px solid ' + P.border + ';color:' + P.text + ';';
+    const actual = fuente[s.cat];
+    const opciones = Object.keys(actual).map((k) => {
+      const v = actual[k];
+      const color = v[1] && v[1].charAt(0) === '#' ? v[1] : null;
+      const lock = color ? v[2] : v[1];
+      return {
+        nombre: v[0], on: s[s.cat] === k, bloqueado: !!lock, candado: lock || '',
+        btnStyle: s[s.cat] === k ? sel : unsel,
+        swStyle: color ? 'background:' + color + ';border:2px solid ' + P.border + ';' : 'background:' + P.surface2 + ';border:2px dashed ' + P.borderDashed + ';',
+        pick: () => this.setState({ [s.cat]: k })
+      };
+    });
+    const categorias = cats.map((c) => ({
+      label: c.label, on: c.id === s.cat,
+      chipStyle: c.id === s.cat ? 'background:' + P.text + ';color:' + P.bg + ';border:1px solid ' + P.text + ';' : 'background:' + P.surface + ';color:' + P.text + ';border:1px solid ' + P.border + ';',
+      pick: () => this.setState({ cat: c.id })
+    }));
+    const camiseta = ropa[s.camiseta][1];
+    const paleta = { naranja: ['Naranja original', '#FF5A1F'], azul: ['Azul', '#3D6BFF'], verde: ['Verde', '#6BA318'], amarillo: ['Amarillo', '#F2B705'], lila: ['Lila', '#9B7BFF'], coral: ['Coral', '#FF6F91'], gris: ['Gris', '#8A909B'] };
+    const acento = s.auto ? camiseta : paleta[s.color][1];
+    const colores = Object.keys(paleta).map((k) => ({
+      nombre: paleta[k][0], on: k === s.color,
+      swStyle: 'background:' + paleta[k][1] + ';border:3px solid ' + (k === s.color ? P.text : P.surface) + ';box-shadow:0 0 0 1px ' + P.border + ';',
+      pick: () => this.setState({ color: k })
+    }));
+    const azar = (o) => { const k = Object.keys(o); return k[Math.floor(Math.random() * k.length)]; };
+    return {
+      ...P,
+      categorias, opciones,
+      piel: pieles[s.piel][1],
+      pelo: coloresPelo[s.peloColor][1],
+      camiseta, pantalon: ropa[s.pantalon][1], zapas: ropa[s.zapas][1],
+      accesorio: ropa[s.extraColor][1],
+      peloCorto: s.pelo === 'corto', peloColeta: s.pelo === 'coleta', peloMono: s.pelo === 'mono', peloRizos: s.pelo === 'rizos', peloLargo: s.pelo === 'largo',
+      conGorra: s.extra === 'gorra', conCinta: s.extra === 'cinta', conGafas: s.extra === 'gafas', conCascos: s.extra === 'cascos', conCapa: s.extra === 'capa',
+      escenario: 'linear-gradient(180deg,' + camiseta + '33 0%,' + camiseta + '99 100%)',
+      acento,
+      auto: s.auto,
+      manual: !s.auto,
+      colores,
+      autoTrack: 'background:' + (s.auto ? acento : P.trackOff) + ';',
+      autoThumb: (s.auto ? 'left:23px;' : 'left:3px;') + 'background:' + P.thumb + ';',
+      toggleAuto: () => this.setState({ auto: !s.auto }),
+      aleatorio: () => this.setState({ piel: azar(pieles), pelo: azar(peinados), peloColor: azar(coloresPelo), camiseta: azar(ropa), pantalon: azar(ropa), zapas: azar(ropa), extra: azar(extras), extraColor: azar(ropa) })
+    };
+  }
+}
+</script>
+</body>
+</html>

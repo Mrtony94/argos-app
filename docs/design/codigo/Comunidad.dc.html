@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Comunidad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+  <div style="padding:20px 20px 0 20px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:26px">Comunidad</h1>
+      <div style="display:flex;gap:8px">
+        <a href="Competir.dc.html" style="height:40px;padding:0 12px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;font-size:13px;font-weight:800;color:{{text}}">Competir</a>
+        <button aria-label="Buscar personas y boxes" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <a href="Notificaciones.dc.html" aria-label="Notificaciones" style="position:relative;width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:{{accent}};color:{{ink}};font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center">5</span></a>
+      </div>
+    </div>
+    <div style="display:flex;gap:4px;padding:4px;border-radius:14px;background:{{surface2}}">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:12px 20px 20px 20px;display:flex;flex-direction:column;gap:12px">
+
+    <a href="CompartirEntreno.dc.html" style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;gap:10px;color:{{text}}">
+      <div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#FF5A1F;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">A</span><span style="flex:1;height:40px;border-radius:12px;background:{{surface2}};display:flex;align-items:center;padding:0 12px;font-size:14px;color:{{textDim}}">¿Qué tal la clase de las 19:00?</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span style="height:30px;padding:0 10px;border-radius:999px;background:#0C0D10;color:#C6FF3D;font-size:12px;font-weight:800;display:inline-flex;align-items:center">Publicar mi Fran · 7:42 RX</span>
+        <span style="height:30px;padding:0 10px;border-radius:999px;border:1px solid {{border}};font-size:12px;font-weight:700;display:inline-flex;align-items:center">+ Foto</span>
+        <span style="height:30px;padding:0 10px;border-radius:999px;border:1px solid {{border}};font-size:12px;font-weight:700;display:inline-flex;align-items:center">+ Compañeros</span>
+      </div>
+    </a>
+
+    <sc-if value="{{esBox}}" hint-placeholder-val="{{true}}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><p style="margin:0;font-size:13px;font-weight:800">Hoy en Box Vallecas</p><a href="ReservarClase.dc.html" style="font-size:12px;font-weight:700;color:{{accent}}">Horario ›</a></div>
+        <div style="display:flex;gap:8px;overflow:auto;margin:0 -20px;padding:0 20px">
+          <sc-for list="{{clases}}" as="c" hint-placeholder-count="5">
+            <a href="{{c.href}}" style="{{c.style}}">
+              <span style="{{c.horaStyle}}">{{c.hora}}</span>
+              <span style="{{c.tipoStyle}}">{{c.tipo}}</span>
+              <span style="{{c.estadoStyle}}">{{c.estado}}</span>
+            </a>
+          </sc-for>
+        </div>
+
+        <div style="background:#0C0D10;color:#FFFFFF;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;flex-shrink:0">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+            <div><p style="margin:0;font-size:12px;font-weight:800;color:#C6FF3D">CLASE DE LAS 19:00 · COACH MARTA</p><p style="margin:4px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:24px">Fran</p><p style="margin:2px 0 0 0;font-size:12px;opacity:0.7">21-15-9 · thrusters y dominadas · 14 de 16 ya han apuntado</p></div>
+            <span style="height:26px;padding:0 10px;border-radius:999px;background:#C6FF3D;color:#0C0D10;font-size:11px;font-weight:800;display:flex;align-items:center;white-space:nowrap">3 PR</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <sc-for list="{{podio}}" as="p" hint-placeholder-count="3">
+              <div style="{{p.rowStyle}}"><span style="width:20px;font-weight:900;opacity:0.7">{{p.pos}}</span><span style="flex:1;font-weight:700">{{p.nombre}}</span><span style="{{p.tagStyle}}">{{p.tag}}</span><b style="min-width:44px;text-align:right">{{p.tiempo}}</b></div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button onClick="{{chocarClase}}" style="{{claseBtn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.9-2.5L4.3 14a1.5 1.5 0 0 1 2.4-1.8L7 12.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{claseLabel}}</span></button>
+            <a href="ClaseHilo.dc.html" style="flex:1;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">Ver la clase</a>
+          </div>
+        </div>
+
+        <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+          <a href="PerfilAtleta.dc.html" style="color:{{text}}"><div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#C6FF3D;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">M</span><div style="flex:1;min-width:0"><p style="margin:0;font-size:14px;font-weight:800">Marcos R.</p><p style="margin:1px 0 0 0;font-size:12px;color:{{textDim}}">Hace 40 min · Clase de las 19:00</p></div></div></a>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:{{surface2}};color:{{textDim}};height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap">Fran</span><span style="background:{{successBg}};color:{{accent2}};height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap">RX</span><span style="background:{{highlightBg}};color:{{highlightText}};height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap">Récord personal</span></div>
+          <p style="margin:0;font-size:14px;line-height:1.5">Por fin bajo de 7. Los thrusters sin soltar la barra en la de 21, eso lo cambió todo. Gracias <b>@Sara</b> por gritarme en las dominadas.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:{{surface2}};border-radius:14px;padding:12px;text-align:center">
+            <div><p style="margin:0;font-size:11px;color:{{textDim}}">Tiempo</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px">6:58</p></div>
+            <div><p style="margin:0;font-size:11px;color:{{textDim}}">Thrusters</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px">43 kg</p></div>
+            <div><p style="margin:0;font-size:11px;color:{{textDim}}">Antes</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px">7:21</p></div>
+          </div>
+          <p style="margin:0;font-size:12px;color:{{textDim}}">Con Sara G., Diego L. y 11 más · pizarra de Coach Marta</p>
+          <div style="display:flex;gap:8px;align-items:center;border-top:1px solid {{border}};padding-top:10px">
+            <button onClick="{{chocarMarcos}}" style="{{marcosBtn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.9-2.5L4.3 14a1.5 1.5 0 0 1 2.4-1.8L7 12.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{marcosCount}}</span></button>
+            <span style="display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:{{textDim}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>6</span></span>
+            <a href="Generador.dc.html" style="margin-left:auto;font-size:13px;font-weight:700;color:{{accent}}">Hacer este WOD ›</a>
+          </div>
+        </div>
+
+        <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;flex-direction:row;align-items:center;gap:12px">
+          <span style="width:46px;height:46px;border-radius:14px;background:{{highlightBg}};color:{{highlightText}};display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:15px;flex-shrink:0">100</span>
+          <div style="flex:1"><p style="margin:0;font-size:14px;font-weight:800">Paula N. llega a 100 clases</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">En Box Vallecas desde marzo · 3 por semana</p></div>
+          <button onClick="{{felicitar}}" style="{{felicitarBtn}}">{{felicitarLabel}}</button>
+        </div>
+
+        <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;border:1px solid {{border}}">
+          <div style="display:flex;justify-content:space-between;align-items:center"><a href="RetoPatrocinado.dc.html" style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:{{textDim}}">RETO PATROCINADO · KINETIK ›</a><a href="Premium.dc.html" style="font-size:11px;color:{{textDim}}">Sin anuncios con Pro</a></div>
+          <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:20px">10.000 wall balls entre todos los boxes</p>
+          <p style="margin:0;font-size:13px;color:{{textDim}};line-height:1.45">Se suman solos de los WODs que apuntas. Si llegamos antes del 31, sorteo de 20 balones entre los boxes participantes.</p>
+          <div style="height:10px;border-radius:99px;background:{{surface2}}"><div style="width:74%;height:100%;border-radius:99px;background:{{accent}}"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span><b>7.420</b> de 10.000 · tú llevas 180</span><span style="color:{{textDim}}">Box Vallecas, 2.º</span></div>
+        </div>
+
+        <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+          <div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#0C0D10;color:#C6FF3D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">M</span><div style="flex:1;min-width:0"><p style="margin:0;font-size:14px;font-weight:800">Coach Marta</p><p style="margin:1px 0 0 0;font-size:12px;color:{{textDim}}">Hace 2 h · para todo el box</p></div></div>
+          <p style="margin:0;font-size:14px;line-height:1.5">Mañana EMOM de gimnásticos y trabajo de ring muscle-up. Traed muñequeras. Los de la de 7:00, la barra de 15 kg está reservada para el calentamiento.</p>
+          <a href="WODObjetivos.dc.html" style="height:38px;border-radius:10px;background:{{surface2}};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">Ver el WOD de mañana con tus números</a>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{esSiguiendo}}" hint-placeholder-val="{{false}}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+          <a href="PerfilAtleta.dc.html" style="color:{{text}}"><div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#7AB8FF;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">S</span><div style="flex:1;min-width:0"><p style="margin:0;font-size:14px;font-weight:800">Sara G.</p><p style="margin:1px 0 0 0;font-size:12px;color:{{textDim}}">Hoy, 7:12 · Carrera · Retiro</p></div></div></a>
+          <p style="margin:0;font-size:14px;line-height:1.5">10K antes del curro y luego Fran por la tarde. Hoy no me levanto del sofá.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:{{surface2}};border-radius:14px;padding:12px;text-align:center">
+            <div><p style="margin:0;font-size:11px;color:{{textDim}}">Distancia</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:20px">10,2 km</p></div>
+            <div><p style="margin:0;font-size:11px;color:{{textDim}}">Ritmo</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:20px">5:02</p></div>
+            <div><p style="margin:0;font-size:11px;color:{{textDim}}">Tiempo</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:20px">51:24</p></div>
+          </div>
+          <div style="display:flex;gap:8px;border-top:1px solid {{border}};padding-top:10px"><span style="display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:{{textDim}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.9-2.5L4.3 14a1.5 1.5 0 0 1 2.4-1.8L7 12.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>18</span></span><span style="display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:{{textDim}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>4</span></span></div>
+        </div>
+        <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+          <div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#E8B021;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">I</span><div style="flex:1;min-width:0"><p style="margin:0;font-size:14px;font-weight:800">Iván C. · CrossFit Getafe</p><p style="margin:1px 0 0 0;font-size:12px;color:{{textDim}}">Ayer · Simulacro Hyrox del box</p></div></div>
+          <div style="display:flex;gap:6px"><span style="background:#0C0D10;color:#C6FF3D;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap">Simulacro</span><span style="background:{{surface2}};color:{{textDim}};height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap">1:04:12</span></div>
+          <p style="margin:0;font-size:14px;line-height:1.5">Primer simulacro completo. La Roxzone me comió 6 minutos, a por ello en marzo.</p>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{esCerca}}" hint-placeholder-val="{{false}}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a href="BoxesCerca.dc.html" style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;color:{{text}}"><p style="margin:0;font-size:12px;font-weight:800;color:{{accent}}">BOXES CERCA DE TI</p><p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:20px">4 boxes a menos de 3 km</p><p style="margin:0;font-size:13px;color:{{textDim}}">Clase de prueba gratis o clase suelta si estás de viaje.</p></a>
+        <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+          <div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#FF5A1F;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">B</span><div style="flex:1;min-width:0"><p style="margin:0;font-size:14px;font-weight:800">Box Retiro abre su simulacro</p><p style="margin:1px 0 0 0;font-size:12px;color:{{textDim}}">Sáb 19 dic · 9:00 · abierto a todos</p></div></div>
+          <p style="margin:0;font-size:13px;color:{{textDim}}">Simulacro Hyrox con jueces y tarjeta de carrera. 12 € la inscripción, 18 plazas libres.</p>
+          <a href="InscripcionEvento.dc.html" style="height:38px;border-radius:10px;background:{{text}};color:{{bg}};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">Inscribirme</a>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  <dc-import name="NavBar" active="comunidad" theme="{{themeName}}" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'box', clase: false, marcos: false, paula: false };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const tabs = [['box', 'Mi box'], ['siguiendo', 'Siguiendo'], ['cerca', 'Cerca']].map(([id, label]) => ({
+      label,
+      style: 'flex:1;height:36px;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;' + (s.tab === id ? 'background:' + P.surface + ';color:' + P.text + ';box-shadow:0 1px 2px rgba(0,0,0,0.08);' : 'background:transparent;color:' + P.textDim + ';'),
+      pick: () => this.setState({ tab: id })
+    }));
+    const clasesDef = [
+      ['07:00', 'Hyrox', '9 resultados', false, 'ClaseHilo.dc.html'],
+      ['09:30', 'Fuerza', '6 resultados', false, 'ClaseHilo.dc.html'],
+      ['19:00', 'Fran', 'Fuiste · 14', true, 'ClaseHilo.dc.html'],
+      ['20:30', 'Open box', 'En 1 h', false, 'ReservarClase.dc.html'],
+      ['21:30', 'Movilidad', '4 plazas', false, 'ReservarClase.dc.html']
+    ];
+    const clases = clasesDef.map(([hora, tipo, estado, mia, href]) => ({
+      hora, tipo, estado, href,
+      style: 'flex-shrink:0;width:92px;border-radius:16px;padding:10px 10px;display:flex;flex-direction:column;gap:2px;color:' + (mia ? '#FFFFFF' : P.text) + ';' + (mia ? 'background:' + P.accent + ';' : 'background:' + P.surface + ';border:1px solid ' + P.border + ';'),
+      horaStyle: "font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:900;font-size:18px;",
+      tipoStyle: 'font-size:12px;font-weight:700;',
+      estadoStyle: 'font-size:11px;opacity:' + (mia ? '0.9' : '0.7') + ';'
+    }));
+    const podio = [['1', 'Marcos R.', 'PR', '6:58'], ['2', 'Alex (tú)', 'RX', '7:42'], ['3', 'Sara G.', 'PR', '8:10']].map(([pos, nombre, tag, tiempo]) => ({
+      pos, nombre, tag, tiempo,
+      rowStyle: 'display:flex;align-items:center;gap:8px;font-size:14px;padding:8px 10px;border-radius:10px;background:' + (nombre.includes('tú') ? 'rgba(198,255,61,0.16)' : 'rgba(255,255,255,0.06)') + ';',
+      tagStyle: 'height:20px;padding:0 7px;border-radius:999px;font-size:10px;font-weight:800;display:flex;align-items:center;' + (tag === 'PR' ? 'background:#FF5A1F;color:#0C0D10;' : 'background:rgba(255,255,255,0.14);color:#FFFFFF;')
+    }));
+    const act = (on) => 'display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;border:none;' + (on ? 'background:' + P.highlightBg + ';color:' + P.accent + ';' : 'background:transparent;color:' + P.textDim + ';');
+    return {
+      ...P,
+      themeName: this.props.theme || 'light',
+      tabs, clases, podio,
+      esBox: s.tab === 'box', esSiguiendo: s.tab === 'siguiendo', esCerca: s.tab === 'cerca',
+      claseLabel: s.clase ? 'Has chocado a 14' : 'Chocar a la clase',
+      claseBtn: 'flex:1;height:40px;border-radius:12px;border:none;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;' + (s.clase ? 'background:#C6FF3D;color:#0C0D10;' : 'background:#FF5A1F;color:#0C0D10;'),
+      chocarClase: () => this.setState({ clase: !s.clase }),
+      marcosBtn: act(s.marcos), marcosCount: s.marcos ? 25 : 24, chocarMarcos: () => this.setState({ marcos: !s.marcos }),
+      felicitarLabel: s.paula ? 'Hecho' : 'Felicitar',
+      felicitarBtn: 'height:36px;padding:0 14px;border-radius:10px;border:none;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;' + (s.paula ? 'background:' + P.successBg + ';color:' + P.accent2 + ';' : 'background:' + P.text + ';color:' + P.bg + ';'),
+      felicitar: () => this.setState({ paula: !s.paula })
+    };
+  }
+}
+</script>
+</body>
+</html>

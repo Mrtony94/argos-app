@@ -1,0 +1,46 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+build/
+.next/
+out/
+.turbo/
+.expo/
+*.tsbuildinfo
+
+# Entorno y secretos (NUNCA en el repo)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p8
+*.keystore
+*.jks
+
+# Datos locales de contenedores
+docker/volumes/
+*.local
+
+# Tests
+coverage/
+playwright-report/
+.playwright/
+test-results/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/

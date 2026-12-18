@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Récord 5K</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 20px 0 20px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:14px">
+      <a href="Logros.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Tu mejor 5K</h1>
+    </div>
+    <a href="CarreraCompartir.dc.html" style="height:36px;padding:0 12px;border-radius:10px;border:1px solid {{border}};display:flex;align-items:center;font-size:13px;font-weight:700;color:{{text}}">Compartir</a>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:16px 20px 24px 20px;display:flex;flex-direction:column;gap:14px">
+
+    <div style="background:{{ink}};color:#FFFFFF;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;font-weight:800;color:#C6FF3D">RÉCORD PERSONAL</span>
+        <span style="font-size:12px;opacity:0.7">28 nov 2026 · Madrid Río</span>
+      </div>
+      <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:118%;font-weight:900;font-size:52px;line-height:1">23:48</p>
+      <div style="display:flex;gap:18px;font-size:13px">
+        <span><b>4:46</b> /km</span><span><b>162</b> ppm medias</span><span><b>−42 s</b> vs anterior</span>
+      </div>
+      <svg width="100%" height="90" viewBox="0 0 320 90" role="img" aria-label="Ruta del récord" style="border-radius:12px;background:#1C1F25">
+        <path d="M20 70 C50 20 90 80 130 45 S200 10 240 40 S290 75 300 30" fill="none" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="20" cy="70" r="5" fill="#C6FF3D"/><circle cx="300" cy="30" r="5" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:16px">
+      <p style="margin:0 0 12px 0;font-size:12px;font-weight:700;color:{{textDim}}">PARCIALES</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{parciales}}" as="p" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+            <span style="width:34px;color:{{textDim}}">{{p.km}}</span>
+            <span style="flex:1;height:10px;border-radius:999px;background:{{surface2}};overflow:hidden"><span style="{{p.barStyle}}display:block;height:100%;border-radius:999px"></span></span>
+            <span style="width:44px;text-align:right;font-weight:800">{{p.ritmo}}</span>
+            <span style="width:40px;text-align:right;color:{{textDim}}">{{p.fc}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin:12px 0 0 0;font-size:12px;color:{{textDim}}">Parcial negativo: el último km fue el más rápido.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <sc-for list="{{datos}}" as="d" hint-placeholder-count="6">
+        <div style="background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:12px">
+          <p style="margin:0;font-size:11px;color:{{textDim}}">{{d.label}}</p>
+          <p style="margin:3px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:18px">{{d.valor}}</p>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:16px">
+      <p style="margin:0 0 4px 0;font-size:12px;font-weight:700;color:{{textDim}}">CÓMO HA EVOLUCIONADO TU 5K</p>
+      <svg width="100%" height="120" viewBox="0 0 320 120" role="img" aria-label="Evolución del 5K: de 27:10 en marzo a 23:48 en noviembre">
+        <line x1="0" y1="100" x2="320" y2="100" stroke="{{border}}"/>
+        <polyline points="10,20 70,34 130,48 190,62 250,74 310,96" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="310" cy="96" r="5" fill="{{accent}}"/>
+        <text x="10" y="14" font-size="10" fill="{{textDim}}">27:10 · mar</text>
+        <text x="245" y="116" font-size="10" fill="{{textDim}}">23:48 · nov</text>
+      </svg>
+    </div>
+
+    <div style="background:{{highlightBg}};border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px">
+      <p style="margin:0;font-size:12px;font-weight:800;color:{{highlightText}}">LO QUE TE HIZO LLEGAR</p>
+      <p style="margin:0;font-size:14px;line-height:1.5">Llegaste con 3 semanas de series de 1 km y un descanso de 2 días. Con tu ritmo actual, la app estima que puedes bajar de <b>23:15</b> en 8 semanas.</p>
+      <a href="AnalisisCarrera.dc.html" style="font-size:13px;font-weight:800;color:{{highlightText}}">Ver análisis completo de la carrera ›</a>
+    </div>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px">
+      <p style="margin:0 0 8px 0;font-size:12px;font-weight:700;color:{{textDim}}">EN TU ZONA (CORREDORES DE 30-39 AÑOS)</p>
+      <p style="margin:0;font-size:14px">Mejor que el <b>68 %</b> de los corredores de Argos en Madrid.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  renderVals() {
+    const P = palette(this.props.theme);
+    const parciales = [
+      { km: 'km 1', ritmo: '4:51', fc: '151', pct: 80 },
+      { km: 'km 2', ritmo: '4:49', fc: '158', pct: 83 },
+      { km: 'km 3', ritmo: '4:48', fc: '163', pct: 85 },
+      { km: 'km 4', ritmo: '4:44', fc: '166', pct: 90 },
+      { km: 'km 5', ritmo: '4:36', fc: '174', pct: 100 }
+    ].map((p) => ({ ...p, barStyle: 'width:' + p.pct + '%;background:' + (p.pct === 100 ? P.accent : P.accent2) + ';' }));
+    const datos = [
+      { label: 'Cadencia media', valor: '172 ppm' },
+      { label: 'Frecuencia máxima', valor: '181 ppm' },
+      { label: 'Desnivel', valor: '+14 m' },
+      { label: 'Zapatillas', valor: 'Rápidas · 468 km' },
+      { label: 'Temperatura', valor: '9 °C' },
+      { label: 'Reloj', valor: 'Galaxy Watch' }
+    ];
+    return { ...P, parciales, datos };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Técnica con vídeo comentado</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden"><div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px"><a href="Perfil.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Técnica con vídeo</h1></div></div><div style="flex:1;overflow:auto;padding:6px 20px 20px 20px;display:flex;flex-direction:column;gap:12px">
+  <div style="flex-shrink:0;display:flex;gap:4px;background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:4px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.st}}flex:1;height:36px;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">{{t.label}}</button></sc-for>
+  </div>
+  <div style="flex-shrink:0;position:relative;height:300px;border-radius:18px;overflow:hidden;background:#1A1C21">
+    <svg width="350" height="300" viewBox="0 0 350 300" role="img" aria-label="Fotograma del vídeo de una sentadilla con las marcas del coach" style="display:block;width:100%;height:100%">
+      <rect width="350" height="300" fill="#22252B"/><rect y="250" width="350" height="50" fill="#2E3138"/>
+      <g fill="#8C8680"><circle cx="175" cy="70" r="16"/><path d="M150 92h50l8 70h-66z"/><path d="M142 160l-22 46 16 44h14l-10-42 22-40z"/><path d="M208 160l22 46-16 44h-14l10-42-22-40z"/></g>
+      <rect x="95" y="86" width="160" height="8" rx="4" fill="#5A5F69"/><circle cx="92" cy="90" r="16" fill="#3A3F49"/><circle cx="258" cy="90" r="16" fill="#3A3F49"/>
+      <g stroke="#FF5A1F" stroke-width="3" fill="none" stroke-linecap="round" opacity="{{marcas}}"><path d="M175 90v160" stroke-dasharray="6 6"/><path d="M128 206l-20 4"/><path d="M150 120c-14 20-14 40 0 52"/></g>
+      <g opacity="{{marcas}}"><rect x="196" y="190" width="120" height="26" rx="8" fill="#FF5A1F"/><text x="256" y="207" text-anchor="middle" font-size="12" font-weight="800" fill="#0C0D10" font-family="Schibsted Grotesk,sans-serif">Rodillas hacia fuera</text></g>
+    </svg>
+    <span style="position:absolute;left:12px;bottom:12px;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,0.6);color:#FFFFFF;font-size:12px;font-weight:700">0:07 / 0:15 · cámara lenta</span>
+  </div>
+  <sc-if value="{{vSocio}}" hint-placeholder-val="{{true}}">
+    <div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;">
+      <p style="margin:0;font-size:14px;font-weight:700">Sentadilla trasera · 84 kg</p>
+      <p style="margin:4px 0 0 0;font-size:13px;color:{{textDim}}">Enviado a Dani el martes · «Noto que se me van las rodillas hacia dentro al subir»</p>
+    </div>
+    <div style="flex-shrink:0;padding:14px 16px;border-radius:16px;background:{{highlightBg}};color:{{highlightText}}">
+      <p style="margin:0;font-size:13px;font-weight:800">Respuesta de Dani · nota de voz 0:42</p>
+      <p style="margin:4px 0 0 0;font-size:13px;line-height:1.5">«Bien la profundidad. Al subir empuja las rodillas hacia fuera y mantén el pecho alto. Esta semana: 3 × 5 de sentadilla con pausa a 60 kg.»</p>
+    </div>
+    <a href="#" style="flex-shrink:0;height:48px;border-radius:14px;background:{{accent}};color:{{ink}};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">Grabar otro vídeo</a>
+  </sc-if>
+  <sc-if value="{{vCoach}}" hint-placeholder-val="{{false}}">
+    <div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;display:flex;gap:8px;justify-content:space-between">
+      <sc-for list="{{herr}}" as="h" hint-placeholder-count="5"><span style="{{h.st}}flex:1;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">{{h.t}}</span></sc-for>
+    </div>
+    <div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.5"><b>Pendientes de revisar:</b> 4 vídeos · el más antiguo de hace 1 día. Tu tiempo de respuesta medio: 9 h.</div>
+    <a href="#" style="flex-shrink:0;height:48px;border-radius:14px;background:{{text}};color:{{bg}};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">Grabar nota de voz y enviar</a>
+  </sc-if>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'socio' }; }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const tabs = [['socio', 'Mis vídeos'], ['coach', 'Vista del coach']].map(([k, l]) => ({ label: l, on: k === this.state.tab ? 'true' : 'false',
+      st: k === this.state.tab ? 'background:' + P.text + ';color:' + P.bg + ';' : 'background:transparent;color:' + P.textDim + ';', pick: () => this.setState({ tab: k }) }));
+    const herr = ['Línea', 'Ángulo', 'Círculo', 'Texto', 'Pausa'].map((t, i) => ({ t, st: i === 1 ? 'background:' + P.accent + ';color:' + P.ink + ';' : 'background:' + P.surface2 + ';color:' + P.text + ';' }));
+    return { ...P, tabs, herr, vSocio: this.state.tab === 'socio', vCoach: this.state.tab === 'coach', marcas: '1' };
+  }
+}
+</script>
+</body>
+</html>

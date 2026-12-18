@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Apuntar resultado del WOD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden"><div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px"><a href="WODObjetivos.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Apuntar resultado</h1></div></div><div style="flex:1;overflow:auto;padding:6px 20px 20px 20px;display:flex;flex-direction:column;gap:12px">
+  <div style="flex-shrink:0;display:flex;gap:4px;background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:4px">
+    <sc-for list="{{escalas}}" as="e" hint-placeholder-count="3"><button onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="{{e.st}}flex:1;height:38px;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">{{e.t}}</button></sc-for>
+  </div>
+  <sc-for list="{{bloques}}" as="b" hint-placeholder-count="2">
+    <div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center"><p style="margin:0;font-size:12px;font-weight:800;color:{{accent}}">{{b.titulo}}</p><button onClick="{{b.quitar}}" aria-label="Quitar bloque" style="border:none;background:none;color:{{textDim}};font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Quitar</button></div>
+      <p style="margin:4px 0 8px 0;font-size:14px;font-weight:700">{{b.mov}}</p>
+      <sc-for list="{{b.series}}" as="s" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid {{border}}">
+          <span style="width:56px;font-size:12px;color:{{textDim}};font-weight:700">Serie {{s.n}}</span>
+          <button onClick="{{s.menos}}" aria-label="Menos peso" style="width:32px;height:32px;border-radius:8px;border:1px solid {{border}};background:{{bg}};color:{{text}};font-size:16px;font-weight:800;cursor:pointer">−</button>
+          <span style="flex:1;text-align:center;font-size:15px;font-weight:900">{{s.kg}}</span>
+          <button onClick="{{s.mas}}" aria-label="Más peso" style="width:32px;height:32px;border-radius:8px;border:1px solid {{border}};background:{{bg}};color:{{text}};font-size:16px;font-weight:800;cursor:pointer">+</button>
+          <span style="width:44px;text-align:right;font-size:12px;color:{{textDim}}">× {{s.reps}}</span>
+          <button onClick="{{s.borrar}}" aria-label="Quitar serie" style="width:28px;height:28px;border:none;background:none;color:{{textFaint}};font-size:16px;cursor:pointer">×</button>
+        </div>
+      </sc-for>
+      <button onClick="{{b.add}}" style="margin-top:8px;height:34px;width:100%;border-radius:10px;border:1px dashed {{border}};background:transparent;color:{{text}};font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">+ Añadir serie</button>
+    </div>
+  </sc-for>
+  <div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;">
+    <p style="margin:0;font-size:12px;font-weight:800;color:{{accent}}">METCON · AMRAP 14 MIN</p>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <div style="flex:1;text-align:center;padding:10px;border-radius:12px;background:{{surface2}}"><p style="margin:0;font-size:11px;color:{{textDim}}">Rondas</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:26px">8</p></div>
+      <div style="flex:1;text-align:center;padding:10px;border-radius:12px;background:{{surface2}}"><p style="margin:0;font-size:11px;color:{{textDim}}">Reps</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:26px">20</p></div>
+    </div>
+    <p style="margin:8px 0 0 0;font-size:12px;color:{{textDim}}">{{escalaTxt}}</p>
+  </div>
+  <button onClick="{{addBloque}}" style="flex-shrink:0;height:44px;border-radius:12px;border:1px dashed {{border}};background:transparent;color:{{text}};font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">+ Añadir trabajo extra (accesorios, carrera, movilidad…)</button>
+  <sc-if value="{{publicado}}" hint-placeholder-val="{{false}}">
+    <div style="flex-shrink:0;padding:14px 16px;border-radius:16px;background:{{highlightBg}};color:{{highlightText}}">
+      <p style="margin:0;font-size:14px;font-weight:800">Publicado en la pizarra del box</p>
+      <p style="margin:4px 0 10px 0;font-size:13px">¿Qué tal la clase de las 19:00 con Iván?</p>
+      <div style="display:flex;gap:6px"><sc-for list="{{notas}}" as="n" hint-placeholder-count="5"><button onClick="{{n.pick}}" aria-pressed="{{n.on}}" style="{{n.st}}flex:1;height:40px;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit">{{n.t}}</button></sc-for></div>
+      <p style="margin:8px 0 0 0;font-size:12px">{{gracias}}</p>
+    </div>
+  </sc-if>
+</div><div style="padding:12px 20px 22px 20px;border-top:1px solid {{border}};background:{{bg}}"><button onClick="{{publicar}}" style="width:100%;height:54px;border:none;border-radius:16px;background:{{accent}};color:{{ink}};font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;text-transform:uppercase">{{btnPub}}</button></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { escala: 'RX', pub: false, nota: 0,
+      bloques: [{ titulo: 'FUERZA', mov: 'Sentadilla trasera · 5 × 3 al 80 %', series: [[80, 3], [80, 3], [84, 3], [84, 3], [84, 3]] }] };
+  }
+  upd(bi, fn) { const bloques = this.state.bloques.map((b, i) => i === bi ? fn({ ...b, series: b.series.map(s => s.slice()) }) : b); this.setState({ bloques }); }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const escalas = ['RX', 'Escalado', 'Adaptado'].map(t => ({ t, on: t === this.state.escala ? 'true' : 'false',
+      st: t === this.state.escala ? 'background:' + P.text + ';color:' + P.bg + ';' : 'background:transparent;color:' + P.textDim + ';', pick: () => this.setState({ escala: t }) }));
+    const bloques = this.state.bloques.map((b, bi) => ({ titulo: b.titulo, mov: b.mov,
+      quitar: () => this.setState({ bloques: this.state.bloques.filter((_, i) => i !== bi) }),
+      add: () => this.upd(bi, nb => { const last = nb.series[nb.series.length - 1] || [20, 5]; nb.series.push(last.slice()); return nb; }),
+      series: b.series.map((s, si) => ({ n: String(si + 1), kg: s[0] + ' kg', reps: String(s[1]),
+        menos: () => this.upd(bi, nb => { nb.series[si][0] = Math.max(0, nb.series[si][0] - 2.5); return nb; }),
+        mas: () => this.upd(bi, nb => { nb.series[si][0] = nb.series[si][0] + 2.5; return nb; }),
+        borrar: () => this.upd(bi, nb => { nb.series.splice(si, 1); return nb; }) })) }));
+    const notas = [1, 2, 3, 4, 5].map(n => ({ t: String(n), on: n === this.state.nota ? 'true' : 'false',
+      st: n <= this.state.nota ? 'background:' + P.accent + ';color:' + P.ink + ';border:none;' : 'background:' + P.bg + ';color:' + P.text + ';border:1px solid ' + P.border + ';',
+      pick: () => this.setState({ nota: n }) }));
+    const esc = this.state.escala;
+    return { ...P, escalas, bloques, notas, publicado: this.state.pub,
+      escalaTxt: esc === 'RX' ? 'RX: wall balls 9 kg · KB 24 kg · 200 m' : esc === 'Escalado' ? 'Escalado: wall balls 6 kg · KB 16 kg · 150 m' : 'Adaptado por tu hombro: sentadilla con balón al pecho en vez de wall balls',
+      btnPub: this.state.pub ? 'Actualizar resultado' : 'Publicar en la pizarra',
+      gracias: this.state.nota ? 'Gracias. Solo lo ven el coach y el dueño del box.' : 'Tu respuesta es anónima para el resto de socios.',
+      publicar: () => this.setState({ pub: true }),
+      addBloque: () => this.setState({ bloques: this.state.bloques.concat([{ titulo: 'EXTRA', mov: 'Remo con barra · 3 × 10', series: [[40, 10], [40, 10], [40, 10]] }]) }) };
+  }
+}
+</script>
+</body>
+</html>

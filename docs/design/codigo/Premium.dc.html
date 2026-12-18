@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Planes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="position:relative;height:130px;flex-shrink:0">
+    <dc-import name="Ilustracion" alto="130px" tipo="carry" tono="naranja" theme="{{themeName}}" hint-size="100%,130px"></dc-import>
+    <a href="Ajustes.dc.html" aria-label="Cerrar" style="position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </a>
+    <span style="position:absolute;left:20px;bottom:14px;height:30px;padding:0 12px;border-radius:999px;background:{{ink}};color:#C6FF3D;font-size:12px;font-weight:800;display:flex;align-items:center">ENTRENAR ES GRATIS. SIEMPRE.</span>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:16px 20px 16px 20px;display:flex;flex-direction:column;gap:14px">
+    <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:25px;line-height:1.1">Todo Argos es gratis</h1>
+    <p style="margin:-6px 0 0 0;font-size:14px;color:{{textDim}};line-height:1.5">Pro no desbloquea ninguna función: quita los anuncios y te da temas, iconos y piezas para personalizar la app.</p>
+
+    <div style="display:flex;gap:4px;background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:4px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.segStyle}}flex:1;height:40px;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="{{cardStyle}}border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <p style="margin:0;font-size:12px;font-weight:800;letter-spacing:0.08em;opacity:0.75">PLAN {{nombreMayus}}</p>
+        <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:900;font-size:30px;line-height:1.05">{{precio}}</p>
+        <p style="margin:2px 0 0 0;font-size:12px;opacity:0.75">{{periodo}}</p>
+      </div>
+      <p style="margin:-6px 0 0 0;font-size:13px;opacity:0.8">{{lema}}</p>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <sc-for list="{{items}}" as="v" hint-placeholder-count="6">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <span style="{{v.checkStyle}}width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <p style="margin:1px 0 0 0;font-size:13px;line-height:1.4"><strong>{{v.titulo}}</strong> <span style="opacity:0.75">{{v.detalle}}</span></p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px">
+      <p style="margin:0 0 4px 0;font-size:14px;font-weight:700">¿Dónde salen los anuncios?</p>
+      <p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5">Solo en la comunidad y entre publicaciones del feed, marcados como patrocinados. Nunca mientras entrenas, corres o apuntas un resultado, y nunca usan tus datos de salud.</p>
+    </div>
+
+    <a href="Box.dc.html" style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+      <div style="flex:1">
+        <p style="margin:0;font-size:12px;font-weight:700;color:{{accent2}}">PARA BOXES Y GIMNASIOS</p>
+        <p style="margin:2px 0 0 0;font-size:15px;font-weight:700">Box Starter 49,99 € · Box Hyrox 79 € al mes</p>
+        <p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">El box paga Argos y sus socios tienen Pro incluido: sin anuncios y con todos los temas.</p>
+      </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="{{textDim}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <div style="flex-shrink:0;padding:12px 20px 22px 20px;border-top:1px solid {{border}};display:flex;flex-direction:column;gap:6px">
+    <a href="Home.dc.html" style="display:flex;align-items:center;justify-content:center;height:54px;background:{{accent}};color:{{ink}};font-weight:800;font-size:16px;border-radius:16px">{{cta}}</a>
+    <p style="margin:0;font-size:11px;color:{{textFaint}};text-align:center">{{nota}}</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { plan: 'pro' };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const plan = this.state.plan;
+    const segOn = 'background:' + P.text + ';color:' + P.bg + ';';
+    const segOff = 'background:transparent;color:' + P.textDim + ';';
+    const tabs = [{ id: 'gratis', label: 'Gratis' }, { id: 'pro', label: 'Pro' }]
+      .map((t) => ({ label: t.label, on: t.id === plan, segStyle: t.id === plan ? segOn : segOff, pick: () => this.setState({ plan: t.id }) }));
+    const okClaro = 'background:' + P.successBg + ';color:' + P.accent2 + ';';
+    const okOscuro = 'background:#C6FF3D;color:#0C0D10;';
+    const planes = {
+      gratis: {
+        nombre: 'Gratis', precio: '0 €', periodo: 'para siempre · sin límites ni pruebas', lema: 'Todas las funciones de entrenamiento, para todo el mundo.',
+        cardStyle: 'background:' + P.surface + ';border:1px solid ' + P.border + ';color:' + P.text + ';', check: okClaro,
+        items: [
+          { titulo: 'WODs, generador y biblioteca', detalle: 'sin límite, con tus pesos y RX o escalado' },
+          { titulo: 'Carreras con GPS y planes', detalle: 'de 0 a 10K, maratón y Hyrox que se ajustan cada semana' },
+          { titulo: 'Análisis con tu reloj', detalle: 'cada sesión, carga y fatiga, predicción de marcas' },
+          { titulo: 'Nutrición', detalle: 'macros según tu carga, escáner y plan para competir' },
+          { titulo: 'Récords, zapatillas y logros', detalle: 'con historial completo' },
+          { titulo: 'Comunidad, retos y ligas', detalle: 'con amigos y entre boxes' },
+          { titulo: 'Con anuncios discretos', detalle: 'solo en la comunidad, nunca mientras entrenas' }
+        ]
+      },
+      pro: {
+        nombre: 'Pro', precio: '2,99 €/mes', periodo: 'o 19,99 €/año · cancela cuando quieras', lema: 'Lo mismo que Gratis, sin anuncios y a tu gusto.',
+        cardStyle: 'background:' + P.ink + ';border:2px solid #C6FF3D;color:#FFFFFF;', check: okOscuro,
+        items: [
+          { titulo: 'Sin anuncios', detalle: 'en ningún sitio de la app' },
+          { titulo: 'Temas de color', detalle: '12 combinaciones, más claro y oscuro' },
+          { titulo: 'Iconos de la app', detalle: '8 iconos para tu pantalla de inicio' },
+          { titulo: 'Skins de avatar', detalle: 'piezas, colores y equipaciones exclusivas' },
+          { titulo: 'Marcos para tus tarjetas', detalle: 'de carrera y de récord al compartir' },
+          { titulo: 'Insignia Pro', detalle: 'en tu perfil y en la comunidad' }
+        ]
+      }
+    };
+    const p = planes[plan];
+    return {
+      ...P,
+      themeName: this.props.theme || 'light',
+      tabs,
+      nombre: p.nombre, nombreMayus: p.nombre.toUpperCase(), precio: p.precio, periodo: p.periodo, lema: p.lema, cardStyle: p.cardStyle,
+      items: p.items.map((i) => ({ ...i, checkStyle: p.check })),
+      cta: plan === 'pro' ? 'Hazte Pro · 2,99 €/mes' : 'Seguir con Gratis',
+      nota: plan === 'pro' ? 'Pro es solo estético: si lo cancelas no pierdes ninguna función ni ningún dato.' : 'Sin tarjeta y sin periodos de prueba. Si tu box usa Argos, tienes Pro incluido.'
+    };
+  }
+}
+</script>
+</body>
+</html>

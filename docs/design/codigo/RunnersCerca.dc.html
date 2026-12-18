@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Runners cerca</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="position:relative;height:330px;flex-shrink:0">
+    <svg width="390" height="330" viewBox="0 0 390 330" role="img" aria-label="Mapa de tu zona con 6 runners de tu ritmo en un radio de 3 km" style="display:block">
+      <rect width="390" height="330" fill="{{mapBg}}"/>
+      <path d="M150 60h170c25 0 40 15 40 40v120c0 25-15 40-40 40H170c-25 0-40-15-40-40V80c0-12 8-20 20-20z" fill="{{mapPark}}"/>
+      <path d="M0 250c60-10 100 30 150 20s80-40 130-20v80H0z" fill="{{mapWater}}"/>
+      <path d="M0 40h390M0 290h390M110 0v330M370 0v330M0 150h110" stroke="{{mapRoad}}" stroke-width="10"/>
+      <path d="M40 0v240M250 0v60M110 200h40" stroke="{{mapRoad}}" stroke-width="6"/>
+      <circle cx="200" cy="170" r="120" fill="{{accent}}" fill-opacity="0.07" stroke="{{accent}}" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="200" cy="170" r="16" fill="{{accent2}}" fill-opacity="0.25"/>
+      <circle cx="200" cy="170" r="8" fill="{{accent2}}" stroke="{{mapBg}}" stroke-width="3"/>
+    </svg>
+    <sc-for list="{{runners}}" as="r" hint-placeholder-count="5">
+      <button onClick="{{r.pick}}" aria-label="{{r.nombre}}" style="{{r.pinStyle}}position:absolute;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:600;font-size:14px;cursor:pointer;padding:0">{{r.inicial}}</button>
+    </sc-for>
+    <div style="position:absolute;top:20px;left:20px;right:20px;display:flex;align-items:center;gap:10px">
+      <a href="Comunidad.dc.html" aria-label="Volver" style="width:44px;height:44px;border-radius:14px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div style="flex:1;height:44px;border-radius:14px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;padding:0 14px;gap:8px">
+        <span style="font-size:14px;font-weight:700">Runners cerca</span>
+        <span style="font-size:12px;color:{{textDim}}">· radio 3 km</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex:1;margin-top:-20px;position:relative;background:{{bg}};border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden">
+    <div style="padding:16px 20px 0 20px">
+      <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">
+        <sc-for list="{{filtros}}" as="f" hint-placeholder-count="4">
+          <button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.chipStyle}}flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">{{f.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="flex:1;overflow:auto;padding:12px 20px 16px 20px;display:flex;flex-direction:column;gap:10px">
+      <sc-if value="{{creando}}" hint-placeholder-val="{{false}}">
+        <div style="background:{{surface}};border:2px solid {{accent}};border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:18px">Nueva quedada</p>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <div style="background:{{surface2}};border-radius:12px;padding:10px 12px"><p style="margin:0;font-size:11px;color:{{textDim}}">Cuándo</p><p style="margin:2px 0 0 0;font-size:14px;font-weight:600">Sáb 12 dic · 8:30</p></div>
+            <div style="background:{{surface2}};border-radius:12px;padding:10px 12px"><p style="margin:0;font-size:11px;color:{{textDim}}">Dónde</p><p style="margin:2px 0 0 0;font-size:14px;font-weight:600">Puerta de Alcalá</p></div>
+            <div style="background:{{surface2}};border-radius:12px;padding:10px 12px"><p style="margin:0;font-size:11px;color:{{textDim}}">Distancia</p><p style="margin:2px 0 0 0;font-size:14px;font-weight:600">8 km</p></div>
+            <div style="background:{{surface2}};border-radius:12px;padding:10px 12px"><p style="margin:0;font-size:11px;color:{{textDim}}">Ritmo</p><p style="margin:2px 0 0 0;font-size:14px;font-weight:600">5:15 /km</p></div>
+          </div>
+          <button onClick="{{enviar}}" style="height:48px;border-radius:14px;border:none;background:{{accent}};color:{{ink}};font-size:14px;font-weight:700;cursor:pointer">{{enviarLabel}}</button>
+        </div>
+      </sc-if>
+
+      <sc-for list="{{lista}}" as="r" hint-placeholder-count="4">
+        <div style="{{r.rowStyle}}display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 14px">
+          <div style="width:44px;height:44px;border-radius:50%;background:{{surface2}};display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:600;font-size:16px;flex-shrink:0">{{r.inicial}}</div>
+          <div style="flex:1;min-width:0">
+            <p style="margin:0;font-size:14px;font-weight:600">{{r.nombre}}</p>
+            <p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">{{r.metricas}}</p>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:16px;color:{{accent2}}">{{r.match}}</p>
+            <p style="margin:1px 0 0 0;font-size:11px;color:{{textDim}}">afinidad</p>
+          </div>
+          <button onClick="{{r.invitar}}" aria-pressed="{{r.invitado}}" style="{{r.btnStyle}}height:36px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0">{{r.btnLabel}}</button>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="flex-shrink:0;padding:10px 20px 20px 20px;border-top:1px solid {{border}}">
+      <button onClick="{{toggleCrear}}" style="width:100%;height:54px;border-radius:16px;border:none;background:{{text}};color:{{bg}};font-size:15px;font-weight:700;cursor:pointer">{{crearLabel}}</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'sara', filtros: ['ritmo', 'manana'], invitados: [], creando: false, enviada: false };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const toggle = (arr, v) => arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v];
+    const datos = [
+      { id: 'sara', nombre: 'Sara G.', metricas: '5:08 /km · 30 km/sem · a 0,8 km', match: '94%', x: 252, y: 112 },
+      { id: 'diego', nombre: 'Diego L.', metricas: '5:15 /km · 22 km/sem · a 1,4 km', match: '91%', x: 128, y: 92 },
+      { id: 'paula', nombre: 'Paula N.', metricas: '5:20 /km · 18 km/sem · a 2,1 km', match: '86%', x: 290, y: 214 },
+      { id: 'ivan', nombre: 'Iván C.', metricas: '5:02 /km · 35 km/sem · a 2,6 km', match: '80%', x: 96, y: 214 },
+      { id: 'lucia', nombre: 'Lucía M.', metricas: '5:25 /km · 15 km/sem · a 2,9 km', match: '77%', x: 206, y: 262 }
+    ];
+    const runners = datos.map((r) => {
+      const on = r.id === s.sel;
+      return {
+        nombre: r.nombre,
+        inicial: r.nombre.charAt(0),
+        pinStyle: 'left:' + (r.x - 18) + 'px;top:' + (r.y - 18) + 'px;' + (on
+          ? 'background:' + P.accent + ';color:' + P.ink + ';border:3px solid ' + P.thumb + ';'
+          : 'background:' + P.surface + ';color:' + P.text + ';border:2px solid ' + P.accent + ';'),
+        pick: () => this.setState({ sel: r.id })
+      };
+    });
+    const lista = datos.map((r) => {
+      const inv = s.invitados.includes(r.id);
+      return {
+        nombre: r.nombre, inicial: r.nombre.charAt(0), metricas: r.metricas, match: r.match, invitado: inv,
+        rowStyle: r.id === s.sel ? 'background:' + P.surface + ';border:1.5px solid ' + P.accent + ';' : 'background:' + P.surface + ';border:1.5px solid ' + P.border + ';',
+        btnLabel: inv ? 'Invitado' : 'Invitar',
+        btnStyle: inv ? 'background:' + P.accent2 + ';color:' + P.textOnAccent2 + ';border:none;' : 'background:transparent;color:' + P.text + ';border:1px solid ' + P.border + ';',
+        invitar: () => this.setState({ invitados: toggle(s.invitados, r.id), sel: r.id })
+      };
+    });
+    const chipOn = 'background:' + P.text + ';color:' + P.bg + ';border:1px solid ' + P.text + ';';
+    const chipOff = 'background:' + P.surface + ';color:' + P.textDim + ';border:1px solid ' + P.border + ';';
+    const filtros = [
+      { id: 'ritmo', label: 'Ritmo ±15 s' }, { id: 'manana', label: 'Mañanas' },
+      { id: 'nivel', label: 'Mi nivel' }, { id: 'hyrox', label: 'Preparan Hyrox' }
+    ].map((f) => ({ label: f.label, on: s.filtros.includes(f.id), chipStyle: s.filtros.includes(f.id) ? chipOn : chipOff, pick: () => this.setState({ filtros: toggle(s.filtros, f.id) }) }));
+    const n = s.invitados.length;
+    return {
+      ...P,
+      runners, lista, filtros,
+      creando: s.creando,
+      crearLabel: s.creando ? 'Cerrar' : 'Proponer una quedada',
+      toggleCrear: () => this.setState({ creando: !s.creando, enviada: false }),
+      enviarLabel: s.enviada ? 'Enviada' : (n ? 'Enviar a ' + n + (n === 1 ? ' runner' : ' runners') : 'Publicar en Comunidad'),
+      enviar: () => this.setState({ enviada: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

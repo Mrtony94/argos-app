@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — WOD en el reloj y pantalla de bloqueo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:linear-gradient(180deg,#1B2A3A 0%,#0C0D10 70%);font-family:'Schibsted Grotesk',sans-serif;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;padding:56px 16px 24px 16px;gap:14px;overflow:hidden"><p style="margin:0;font-size:16px;font-weight:600;opacity:0.85">jueves 17 de diciembre</p><p style="margin:-6px 0 0 0;font-size:82px;font-weight:300;letter-spacing:-0.02em">19:24</p><div style="width:100%;border-radius:22px;background:rgba(30,32,38,0.86);padding:14px 16px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800"><span style="width:22px;height:22px;border-radius:6px;background:#FF5A1F;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-size:11px">A</span>AMRAP 14 · Ronda 6</span><span style="font-size:13px;font-weight:800;color:#C6FF3D">objetivo 8 rondas</span></div><div style="display:flex;justify-content:space-between;align-items:flex-end"><span style="font-size:42px;font-weight:800;font-variant-numeric:tabular-nums">09:12</span><span style="text-align:right;font-size:14px;line-height:1.4">Ahora: <b>10 KB swings</b><br><span style="opacity:0.6">Siguiente: 200 m carrera</span></span></div><div style="height:6px;border-radius:99px;background:rgba(255,255,255,0.15)"><div style="width:66%;height:100%;border-radius:99px;background:#FF5A1F"></div></div></div><p style="margin:4px 0 0 0;font-size:12px;opacity:0.6">Actividad en directo (iPhone) · notificación fija (Android)</p><div style="display:flex;gap:14px;margin-top:auto;align-items:flex-end"><div style="width:170px;height:200px;border-radius:46px;background:#000;border:6px solid #2A2C31;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><span style="font-size:12px;font-weight:800;color:#C6FF3D">RONDA 6</span><span style="font-size:40px;font-weight:800;font-variant-numeric:tabular-nums">09:12</span><span style="font-size:13px;font-weight:700">10 KB swings</span><span style="font-size:11px;opacity:0.6">♥ 162 · zona 4</span></div><div style="display:flex;flex-direction:column;gap:10px"><div style="width:150px;height:92px;border-radius:20px;background:rgba(30,32,38,0.9);padding:10px 12px"><p style="margin:0;font-size:11px;font-weight:800;color:#FF5A1F">HOY EN EL BOX</p><p style="margin:4px 0 0 0;font-size:13px;font-weight:700;line-height:1.3">19:00 CrossFit<br><span style="opacity:0.7">Iván · tienes plaza</span></p></div><div style="width:150px;height:92px;border-radius:20px;background:rgba(30,32,38,0.9);padding:10px 12px"><p style="margin:0;font-size:11px;font-weight:800;color:#C6FF3D">HYROX MADRID</p><p style="margin:4px 0 0 0;font-size:26px;font-weight:800">98 días</p></div></div></div><p style="margin:0;font-size:12px;opacity:0.6">Apple Watch y Garmin · widgets de pantalla de inicio</p></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  renderVals() {
+    const P = palette(this.props.theme);
+    const dark = this.props.theme === 'dark';
+    return { ...P, danger: dark ? '#FF6B6B' : '#C62828', dangerBg: dark ? '#2A1515' : '#FDECEC', warnBg: dark ? '#2B2410' : '#FFF4D6', warnText: dark ? '#F2C94C' : '#8A5A00' };
+  }
+}
+</script>
+</body>
+</html>

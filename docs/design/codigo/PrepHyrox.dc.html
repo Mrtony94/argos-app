@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Prepárate para tu Hyrox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 24px 0 24px;display:flex;align-items:center;gap:14px">
+    <a href="Home.dc.html" aria-label="Volver" style="width:36px;height:36px;border-radius:10px;background:{{surface}};display:flex;align-items:center;justify-content:center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="{{text}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:19px">Prepárate para tu Hyrox</h1>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:20px 24px 16px 24px;display:flex;flex-direction:column;gap:20px">
+
+    <div style="background:{{surface}};border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between">
+        <div>
+          <p style="margin:0;font-size:13px;color:{{textDim}}">Hyrox Madrid</p>
+          <h2 style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:26px;color:{{accent2}}">{{semanasRestantes}} semanas</h2>
+        </div>
+        <span style="font-size:12px;color:{{textDim}}">18 ene 2027</span>
+      </div>
+      <div>
+        <div style="display:flex;height:8px;border-radius:999px;overflow:hidden;background:{{border}}">
+          <sc-for list="{{fases}}" as="f" hint-placeholder-count="4">
+            <div style="{{f.barStyle}}flex:1"></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px">
+          <sc-for list="{{fases}}" as="f" hint-placeholder-count="4">
+            <span style="{{f.labelStyle}}font-size:10px;font-weight:600;text-align:center;flex:1">{{f.label}}</span>
+          </sc-for>
+        </div>
+      </div>
+      <p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5">Estás en fase de <strong style="color:{{text}}">{{faseActual}}</strong>: {{faseDesc}}</p>
+    </div>
+
+    <div style="background:{{highlightBg}};border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <p style="margin:0;font-size:12px;color:{{highlightText}};font-weight:600;text-transform:uppercase;letter-spacing:1px">Según tus datos de esta semana</p>
+        <button onClick="{{reanalizar}}" aria-label="Volver a analizar" style="width:30px;height:30px;border-radius:9px;background:rgba(0,0,0,0.12);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.1 5.4M20 5v6h-6" stroke="{{highlightText}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <h3 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:21px">{{recomendacion.titulo}}</h3>
+      <p style="margin:0;font-size:13px;color:{{highlightText}};line-height:1.5">{{recomendacion.motivo}}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{recomendacion.tags}}" as="tg" hint-placeholder-count="3">
+          <span style="background:{{accent}};color:{{ink}};font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px">{{tg}}</span>
+        </sc-for>
+      </div>
+      <a href="WOD.dc.html" style="margin-top:4px;display:flex;align-items:center;justify-content:center;height:50px;background:{{accent}};color:{{ink}};font-weight:700;font-size:15px;border-radius:12px;text-transform:uppercase;letter-spacing:0.5px">Empezar este entrenamiento</a>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Tus estaciones Hyrox</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{estaciones}}" as="e" hint-placeholder-count="8">
+          <div style="background:{{surface}};border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="{{e.dotStyle}}width:10px;height:10px;border-radius:3px;flex-shrink:0"></span>
+                <span style="font-size:13px;font-weight:600">{{e.nombre}}</span>
+              </div>
+              <span style="{{e.pctColor}}font-size:12px;font-weight:700">{{e.pctLabel}}</span>
+            </div>
+            <div style="height:6px;border-radius:999px;background:{{border}};overflow:hidden">
+              <div style="{{e.barStyle}}height:100%;border-radius:999px"></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <a href="Generador.dc.html" style="display:flex;align-items:center;justify-content:center;height:52px;background:{{surface}};border:1.5px dashed {{borderDashed}};color:{{text}};font-weight:600;font-size:14px;border-radius:14px">Ver más opciones en el generador</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { scenario: 0 };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const semanasRestantes = 7;
+
+    const faseDefs = [
+      { id: 'base', label: 'Base', desc: 'volumen aeróbico y técnica de las estaciones a baja intensidad.', weeks: [0, 3] },
+      { id: 'fuerza', label: 'Fuerza', desc: 'fuerza máxima en sentadilla, peso muerto y tirón, combinada con carrera.', weeks: [3, 6] },
+      { id: 'especifica', label: 'Específica', desc: 'simulaciones completas de carrera + estación al ritmo de competición.', weeks: [6, 9] },
+      { id: 'tape', label: 'Taper', desc: 'reducción de volumen manteniendo intensidad para llegar fresco.', weeks: [9, 12] }
+    ];
+    // weeksLeft counts down from 12 to 0; map to elapsed weeks since start of block
+    const weeksElapsed = 12 - semanasRestantes;
+    const faseIdx = faseDefs.findIndex((f) => weeksElapsed >= f.weeks[0] && weeksElapsed < f.weeks[1]);
+    const activeIdx = faseIdx === -1 ? faseDefs.length - 1 : faseIdx;
+
+    const fases = faseDefs.map((f, i) => ({
+      label: f.label,
+      barStyle: 'background:' + (i <= activeIdx ? P.accent2 : P.border) + ';',
+      labelStyle: 'color:' + (i === activeIdx ? P.text : P.textFaint) + (i === activeIdx ? ';font-weight:700;' : ';')
+    }));
+
+    const estacionesBase = [
+      { id: 'ski', nombre: 'SkiErg 1000 m' },
+      { id: 'sledpush', nombre: 'Sled Push' },
+      { id: 'sledpull', nombre: 'Sled Pull' },
+      { id: 'burpee', nombre: 'Burpee Broad Jump' },
+      { id: 'row', nombre: 'Rowing 1000 m' },
+      { id: 'farmers', nombre: 'Farmers Carry' },
+      { id: 'lunges', nombre: 'Sandbag Lunges' },
+      { id: 'wallball', nombre: 'Wall Balls' }
+    ];
+
+    const escenarios = [
+      {
+        pct: { ski: 82, sledpush: 48, sledpull: 70, burpee: 75, row: 88, farmers: 60, lunges: 72, wallball: 45 },
+        titulo: 'Empuje + Wall Balls',
+        motivo: 'Tu Sled Push y los Wall Balls son tus puntos más débiles esta semana: hoy toca fuerza de tren inferior con un bloque específico de esas dos estaciones.',
+        tags: ['Fuerza específica', 'Sled Push', 'Wall Balls']
+      },
+      {
+        pct: { ski: 55, sledpush: 78, sledpull: 50, burpee: 68, row: 60, farmers: 85, lunges: 74, wallball: 80 },
+        titulo: 'Tracción + Cardio',
+        motivo: 'El Sled Pull y el SkiErg se han quedado atrás frente al resto de estaciones: sesión centrada en tracción y ritmo aeróbico.',
+        tags: ['Tracción', 'SkiErg', 'Cardio']
+      },
+      {
+        pct: { ski: 70, sledpush: 65, sledpull: 68, burpee: 40, row: 75, farmers: 58, lunges: 50, wallball: 66 },
+        titulo: 'Potencia + Agarre',
+        motivo: 'Burpee Broad Jump y Farmers Carry muestran tu mayor caída de rendimiento respecto a hace dos semanas: tocan potencia de salto y resistencia de agarre.',
+        tags: ['Potencia', 'Farmers Carry', 'Burpees']
+      }
+    ];
+    const esc = escenarios[this.state.scenario % escenarios.length];
+
+    const estaciones = estacionesBase
+      .map((e) => {
+        const pct = esc.pct[e.id];
+        const color = pct < 55 ? P.accent : pct < 75 ? P.textDim : P.accent2;
+        return {
+          dotStyle: 'background:' + color + ';',
+          nombre: e.nombre,
+          pct,
+          pctLabel: pct + '%',
+          pctColor: 'color:' + color + ';',
+          barStyle: 'width:' + pct + '%;background:' + color + ';'
+        };
+      })
+      .sort((a, b) => a.pct - b.pct);
+
+    return {
+      ...P,
+      semanasRestantes,
+      fases,
+      faseActual: faseDefs[activeIdx].label,
+      faseDesc: faseDefs[activeIdx].desc,
+      estaciones,
+      recomendacion: { titulo: esc.titulo, motivo: esc.motivo, tags: esc.tags },
+      reanalizar: () => this.setState({ scenario: this.state.scenario + 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

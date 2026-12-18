@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — WOD en curso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 24px 0 24px;display:flex;align-items:center;gap:14px">
+    <a href="Generador.dc.html" aria-label="Volver" style="width:36px;height:36px;border-radius:10px;background:{{surface}};display:flex;align-items:center;justify-content:center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="{{text}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div>
+      <span style="background:{{accent}};color:{{ink}};font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px">HYROX</span>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:14px 24px 16px 24px;display:flex;flex-direction:column;gap:20px">
+
+    <div style="flex-shrink:0;height:150px;border-radius:20px;overflow:hidden;position:relative">
+      <dc-import name="Ilustracion" alto="150px" tipo="ball" tono="naranja" theme="{{themeName}}" hint-size="100%,150px"></dc-import>
+      <span style="position:absolute;left:14px;bottom:12px;background:{{surface}};color:{{text}};font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px">3 rondas · For Time</span>
+    </div>
+
+    <div>
+      <h1 style="margin:0 0 4px 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:24px">Simulación + piernas</h1>
+      <p style="margin:0;font-size:13px;color:{{textDim}}">Piernas · Core · Cardio · ~45 min</p>
+    </div>
+
+    <div style="background:{{surface}};border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px">
+      <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:48px;letter-spacing:2px;font-variant-numeric:tabular-nums">{{timeDisplay}}</p>
+      <div style="display:flex;gap:10px;width:100%">
+        <button onClick="{{toggleRunning}}" style="{{runBtnStyle}}flex:1;height:48px;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">{{runLabel}}</button>
+        <button onClick="{{reset}}" aria-label="Reiniciar" style="width:48px;height:48px;border:none;border-radius:12px;background:{{border}};color:{{text}};cursor:pointer;display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600">Escala</p>
+      <div style="display:flex;gap:4px;background:{{surface}};border:1px solid {{border}};border-radius:14px;padding:4px">
+        <sc-for list="{{escalas}}" as="e" hint-placeholder-count="3">
+          <button onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="{{e.segStyle}}flex:1;height:40px;border:none;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer">{{e.label}}</button>
+        </sc-for>
+      </div>
+      <p style="margin:8px 0 0 0;font-size:12px;color:{{textDim}}">{{escalaNota}}</p>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Calentamiento</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px;background:{{surface}};border-radius:10px;padding:12px 14px"><span style="width:6px;height:6px;border-radius:50%;background:{{textFaint}}"></span><p style="margin:0;font-size:14px">2 min remo suave</p></div>
+        <div style="display:flex;align-items:center;gap:10px;background:{{surface}};border-radius:10px;padding:12px 14px"><span style="width:6px;height:6px;border-radius:50%;background:{{textFaint}}"></span><p style="margin:0;font-size:14px">10 air squats + 10 círculos de brazos</p></div>
+      </div>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Bloque principal — For Time, 3 rondas</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ejercicios}}" as="ex" hint-placeholder-count="3">
+          <div style="{{ex.rowStyle}}display:flex;align-items:center;gap:12px;border-radius:12px;padding:12px 14px">
+            <div style="width:48px;height:48px;flex-shrink:0;border-radius:12px;overflow:hidden"><dc-import name="Ilustracion" alto="48px" tipo="{{ex.ilus}}" tono="{{ex.tono}}" theme="{{themeName}}" hint-size="48px,48px"></dc-import></div>
+            <input type="checkbox" id="{{ex.id}}" checked="{{ex.checked}}" onClick="{{ex.toggle}}" style="width:20px;height:20px;accent-color:{{accent2}};flex-shrink:0">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+              <label for="{{ex.id}}" style="{{ex.textStyle}}font-size:14px;font-weight:600;line-height:1.35">{{ex.label}}</label>
+              <sc-if value="{{ex.hasKg}}" hint-placeholder-val="{{true}}">
+                <div style="display:flex;align-items:center;gap:6px">
+                  <span style="font-size:11px;color:{{textDim}}">Tu carga</span>
+                  <button onClick="{{ex.menos}}" aria-label="Bajar carga" style="width:28px;height:28px;border-radius:8px;border:1px solid {{border}};background:{{bg}};color:{{text}};font-size:15px;font-weight:700;cursor:pointer">−</button>
+                  <span style="min-width:44px;text-align:center;font-size:13px;font-weight:800">{{ex.kgLabel}}</span>
+                  <button onClick="{{ex.mas}}" aria-label="Subir carga" style="width:28px;height:28px;border-radius:8px;border:1px solid {{border}};background:{{bg}};color:{{text}};font-size:15px;font-weight:700;cursor:pointer">+</button>
+                </div>
+              </sc-if>
+            </div>
+            <button onClick="{{ex.swap}}" aria-label="Sustituir ejercicio" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid {{border}};background:{{bg}};color:{{text}};font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0">{{ex.swapLabel}}</button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Vuelta a la calma</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px;background:{{surface}};border-radius:10px;padding:12px 14px"><span style="width:6px;height:6px;border-radius:50%;background:{{textFaint}}"></span><p style="margin:0;font-size:14px">Estiramiento de cuádriceps — 30s/lado</p></div>
+        <div style="display:flex;align-items:center;gap:10px;background:{{surface}};border-radius:10px;padding:12px 14px"><span style="width:6px;height:6px;border-radius:50%;background:{{textFaint}}"></span><p style="margin:0;font-size:14px">Estiramiento de isquiotibiales — 30s/lado</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex-shrink:0;padding:16px 24px 24px 24px;background:{{navBg}};border-top:1px solid {{navBorder}}">
+    <a href="PRNuevo.dc.html" style="display:flex;align-items:center;justify-content:center;height:56px;background:{{accent}};color:{{ink}};font-weight:700;font-size:16px;border-radius:14px;text-transform:uppercase;letter-spacing:0.5px">Guardar resultado y compartir</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { running: false, seconds: 0, done: [] };
+    this._interval = null;
+    this.toggleRunning = () => this.setState({ running: !this.state.running });
+    this.reset = () => this.setState({ running: false, seconds: 0 });
+  }
+  componentDidMount() {
+    this._interval = setInterval(() => {
+      if (this.state.running) {
+        this.setState({ seconds: this.state.seconds + 1 });
+      }
+    }, 1000);
+  }
+  componentWillUnmount() {
+    if (this._interval) clearInterval(this._interval);
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const mm = Math.floor(s.seconds / 60).toString().padStart(2, '0');
+    const ss = (s.seconds % 60).toString().padStart(2, '0');
+
+    const esc = s.escala || 'rx';
+    const exDefs = [
+      { id: 'ex1', rx: '15 Wall Balls (9/6 kg)', int: '15 Wall Balls (6/4 kg)', pri: '12 Wall Balls (4/3 kg) a diana baja', sub: '15 Thrusters con mancuernas (2 × 12,5 kg)', ilus: 'ball', subIlus: 'press', tono: 'naranja', kg: { rx: 9, int: 6, pri: 4 }, paso: 1 },
+      { id: 'ex2', rx: '12 KB Swings (24/16 kg)', int: '12 KB Swings (16/12 kg)', pri: '12 Swings rusos (12/8 kg)', sub: '12 Swings con mancuerna (22,5 kg)', ilus: 'kb', subIlus: 'kb', tono: 'lima', kg: { rx: 24, int: 16, pri: 12 }, paso: 4 },
+      { id: 'ex3', rx: '400 m carrera', int: '400 m carrera', pri: '300 m carrera', sub: '500 m remo', ilus: 'run', subIlus: 'erg', tono: 'azul' }
+    ];
+    const subs = s.subs || [];
+    const ejercicios = exDefs.map((ex) => {
+      const checked = s.done.includes(ex.id);
+      const swapped = subs.includes(ex.id);
+      const cargas = s.cargas || {};
+      const kg = cargas[ex.id + esc] ?? (ex.kg ? ex.kg[esc] : 0);
+      const setKg = (v) => this.setState({ cargas: { ...cargas, [ex.id + esc]: Math.max(0, v) } });
+      return {
+        id: ex.id,
+        hasKg: !!ex.kg && !swapped,
+        kgLabel: kg + ' kg',
+        menos: () => setKg(kg - (ex.paso || 1)),
+        mas: () => setKg(kg + (ex.paso || 1)),
+        label: swapped ? ex.sub : ex[esc],
+        ilus: swapped ? ex.subIlus : ex.ilus,
+        tono: ex.tono,
+        checked,
+        swapLabel: swapped ? 'Original' : 'Cambiar',
+        swap: () => this.setState({ subs: swapped ? subs.filter((x) => x !== ex.id) : [...subs, ex.id] }),
+        rowStyle: checked ? 'background:' + P.successBg + ';' : 'background:' + P.surface + ';',
+        textStyle: checked ? 'color:' + P.textFaint + ';text-decoration:line-through;' : 'color:' + P.text + ';',
+        toggle: () => {
+          const done = s.done.includes(ex.id) ? s.done.filter((x) => x !== ex.id) : [...s.done, ex.id];
+          this.setState({ done });
+        }
+      };
+    });
+    const segOn = 'background:' + P.text + ';color:' + P.bg + ';';
+    const segOff = 'background:transparent;color:' + P.textDim + ';';
+    const escalas = [{ id: 'rx', label: 'RX' }, { id: 'int', label: 'Intermedio' }, { id: 'pri', label: 'Principiante' }]
+      .map((e) => ({ label: e.label, on: e.id === esc, segStyle: e.id === esc ? segOn : segOff, pick: () => this.setState({ escala: e.id }) }));
+    const notas = { rx: 'Pesos y distancias oficiales.', int: 'Cargas un 30 % más ligeras, mismo volumen.', pri: 'Menos repeticiones y cargas bajas para aprender el movimiento.' };
+
+    return {
+      ...P,
+      themeName: this.props.theme || 'light',
+      escalas, escalaNota: notas[esc],
+      timeDisplay: mm + ':' + ss,
+      runLabel: s.running ? 'Pausar' : 'Empezar',
+      runBtnStyle: s.running ? 'background:' + P.border + ';color:' + P.text + ';' : 'background:' + P.accent + ';color:' + P.ink + ';',
+      toggleRunning: this.toggleRunning,
+      reset: this.reset,
+      ejercicios
+    };
+  }
+}
+</script>
+</body>
+</html>

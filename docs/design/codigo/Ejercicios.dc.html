@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Biblioteca de ejercicios</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 24px 0 24px;display:flex;align-items:center;gap:14px">
+    <a href="Generador.dc.html" aria-label="Volver" style="width:36px;height:36px;border-radius:10px;background:{{surface}};display:flex;align-items:center;justify-content:center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="{{text}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:19px">Biblioteca de ejercicios</h1>
+  </div>
+
+  <div style="padding:16px 24px 0 24px;display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px">
+      <sc-for list="{{filtros}}" as="f" hint-placeholder-count="6">
+        <button onClick="{{f.pick}}" style="{{f.chipStyle}}flex-shrink:0;height:36px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">{{f.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">
+      <sc-for list="{{divisiones}}" as="v" hint-placeholder-count="5">
+        <button onClick="{{v.pick}}" style="{{v.chipStyle}}flex-shrink:0;height:32px;padding:0 14px;border-radius:999px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap">{{v.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:16px 24px 20px 24px">
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <sc-for list="{{ejercicios}}" as="e" hint-placeholder-count="8">
+        <a href="EjercicioDetalle.dc.html" style="display:block;background:{{surface}};border-radius:14px;overflow:hidden">
+          <div style="width:100%;height:110px"><dc-import name="Ilustracion" alto="110px" tipo="{{e.ilus}}" tono="{{e.tono}}" theme="{{themeName}}" hint-size="100%,110px"></dc-import></div>
+          <div style="padding:10px 12px 12px 12px;display:flex;flex-direction:column;gap:6px">
+            <p style="margin:0;font-size:13px;font-weight:600;line-height:1.3">{{e.label}}</p>
+            <span style="align-self:flex-start;background:{{bg}};color:{{textDim}};font-size:10px;padding:3px 8px;border-radius:999px">{{e.muscle}}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filtro: 'todos', division: 'todas' };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const activeChip = 'background:' + P.accent2 + ';color:' + P.textOnAccent2 + ';border:1px solid ' + P.accent2 + ';';
+    const inactiveChip = 'background:' + P.surface + ';color:' + P.text + ';border:1px solid ' + P.border + ';';
+    const activeSeg = 'background:' + P.accent + ';color:' + P.ink + ';border:1px solid ' + P.accent + ';';
+    const inactiveSeg = 'background:transparent;color:' + P.textDim + ';border:1px solid ' + P.border + ';';
+
+    const categorias = [
+      { id: 'todos', label: 'Todos' },
+      { id: 'piernas', label: 'Piernas' },
+      { id: 'gluteos', label: 'Glúteos' },
+      { id: 'espalda', label: 'Espalda' },
+      { id: 'pecho', label: 'Pecho' },
+      { id: 'core', label: 'Core' }
+    ];
+    const filtros = categorias.map((c) => ({
+      label: c.label,
+      chipStyle: c.id === this.state.filtro ? activeChip : inactiveChip,
+      pick: () => this.setState({ filtro: c.id })
+    }));
+
+    const divisionDefs = [
+      { id: 'todas', label: 'Todas las divisiones' },
+      { id: 'fullbody', label: 'Full Body' },
+      { id: 'push', label: 'Push' },
+      { id: 'pull', label: 'Pull' },
+      { id: 'pierna', label: 'Pierna' }
+    ];
+    const divisiones = divisionDefs.map((v) => ({
+      label: v.label,
+      chipStyle: v.id === this.state.division ? activeSeg : inactiveSeg,
+      pick: () => this.setState({ division: v.id })
+    }));
+
+    const todosEjercicios = [
+      { label: 'Back Squat', ilus: 'squat', muscle: 'Piernas', cat: 'piernas', div: 'pierna' },
+      { label: 'Peso muerto', ilus: 'hinge', muscle: 'Espalda', cat: 'espalda', div: 'pull' },
+      { label: 'Press banca', ilus: 'bench', muscle: 'Pecho', cat: 'pecho', div: 'push' },
+      { label: 'Dominadas', ilus: 'pull', muscle: 'Espalda', cat: 'espalda', div: 'pull' },
+      { label: 'Remo con barra', ilus: 'hinge', muscle: 'Espalda', cat: 'espalda', div: 'pull' },
+      { label: 'Press militar', ilus: 'press', muscle: 'Hombros', cat: 'pecho', div: 'push' },
+      { label: 'Zancadas', ilus: 'lunge', muscle: 'Piernas', cat: 'piernas', div: 'pierna' },
+      { label: 'Kettlebell swing', ilus: 'kb', muscle: 'Glúteos', cat: 'gluteos', div: 'pierna' },
+      { label: 'Plancha', ilus: 'plank', muscle: 'Core', cat: 'core', div: 'fullbody' },
+      { label: 'Wall Ball', ilus: 'ball', muscle: 'Piernas', cat: 'piernas', div: 'fullbody' },
+      { label: 'Front Squat', ilus: 'squat', muscle: 'Piernas', cat: 'piernas', div: 'pierna' },
+      { label: 'Hip Thrust', ilus: 'hinge', muscle: 'Glúteos', cat: 'gluteos', div: 'pierna' }
+    ];
+    const tonos = { push: 'naranja', pull: 'azul', pierna: 'lima', fullbody: 'gris' };
+    const ejercicios = todosEjercicios.map((e) => ({ ...e, tono: tonos[e.div] })).filter((e) =>
+      (this.state.filtro === 'todos' || e.cat === this.state.filtro) &&
+      (this.state.division === 'todas' || e.div === this.state.division)
+    );
+
+    return { ...P, themeName: this.props.theme || 'light', filtros, divisiones, ejercicios };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Acceso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 24px 0 24px;display:flex;align-items:center;justify-content:space-between">
+    <a href="Main.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <span style="font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:14px;letter-spacing:3px">ARGOS</span>
+    <span style="width:40px"></span>
+  </div>
+
+  <div style="padding:4px;display:flex;gap:4px;background:{{surface}};border:1px solid {{border}};margin:20px 24px 0 24px;border-radius:14px">
+    <button onClick="{{toSignup}}" style="{{signupTabStyle}}flex:1;height:44px;border:none;border-radius:11px;font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:14px;cursor:pointer">Crear cuenta</button>
+    <button onClick="{{toLogin}}" style="{{loginTabStyle}}flex:1;height:44px;border:none;border-radius:11px;font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:14px;cursor:pointer">Iniciar sesión</button>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:24px 24px 20px 24px;display:flex;flex-direction:column;gap:16px">
+
+    <div>
+      <h1 style="margin:0 0 4px 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:28px">{{titulo}}</h1>
+      <p style="margin:0;color:{{textDim}};font-size:14px">{{subtitulo}}</p>
+    </div>
+
+    <sc-if value="{{isLogin}}" hint-placeholder-val="{{false}}">
+      <a href="Desbloqueo.dc.html" style="height:56px;border-radius:16px;background:{{text}};color:{{bg}};font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px">
+        <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 16V10a4 4 0 0 1 4-4h6M32 6h6a4 4 0 0 1 4 4v6M42 32v6a4 4 0 0 1-4 4h-6M16 42h-6a4 4 0 0 1-4-4v-6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M17 18v3M31 18v3M24 19v8h-2M18 32c3.5 3 8.5 3 12 0" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Entrar con Face ID o huella
+      </a>
+    </sc-if>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button style="height:52px;border-radius:14px;border:none;background:{{text}};color:{{bg}};font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+        Continuar con Apple
+      </button>
+      <button style="height:52px;border-radius:14px;border:1px solid {{border}};background:{{surface}};color:{{text}};font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continuar con Google
+      </button>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;color:{{textFaint}};font-size:12px">
+      <span style="flex:1;height:1px;background:{{border}}"></span>o con tu email<span style="flex:1;height:1px;background:{{border}}"></span>
+    </div>
+
+    <sc-if value="{{isSignup}}" hint-placeholder-val="{{true}}">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label for="su-name" style="font-size:13px;color:{{textDim}};font-weight:500">Nombre y apellido</label>
+        <input id="su-name" type="text" placeholder="Alex Martín" style="height:52px;border-radius:14px;border:1px solid {{border}};background:{{surface}};color:{{text}};padding:0 16px;font-size:15px">
+      </div>
+    </sc-if>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label for="su-email" style="font-size:13px;color:{{textDim}};font-weight:500">Email</label>
+      <input id="su-email" type="email" placeholder="tu@email.com" style="height:52px;border-radius:14px;border:1px solid {{border}};background:{{surface}};color:{{text}};padding:0 16px;font-size:15px">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label for="su-pass" style="font-size:13px;color:{{textDim}};font-weight:500">Contraseña</label>
+      <input id="su-pass" type="password" placeholder="Mínimo 8 caracteres" style="height:52px;border-radius:14px;border:1px solid {{border}};background:{{surface}};color:{{text}};padding:0 16px;font-size:15px">
+    </div>
+
+    <sc-if value="{{isLogin}}" hint-placeholder-val="{{false}}">
+      <a href="#" style="font-size:13px;color:{{accent2}};font-weight:600;align-self:flex-end">¿Olvidaste tu contraseña?</a>
+    </sc-if>
+
+    <a href="{{ctaHref}}" style="margin-top:4px;display:flex;align-items:center;justify-content:center;height:56px;background:{{accent}};color:{{ink}};font-weight:700;font-size:16px;border-radius:16px">{{ctaLabel}}</a>
+
+    <sc-if value="{{isSignup}}" hint-placeholder-val="{{true}}">
+      <p style="margin:0;font-size:12px;color:{{textFaint}};text-align:center;line-height:1.5">Al crear la cuenta aceptas los Términos y la Política de privacidad. Tus datos se guardan cifrados y puedes borrar tu cuenta cuando quieras.</p>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'signup' };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const signup = this.state.tab === 'signup';
+    const on = 'background:' + P.text + ';color:' + P.bg + ';';
+    const off = 'background:transparent;color:' + P.textDim + ';';
+    return {
+      ...P,
+      isSignup: signup,
+      isLogin: !signup,
+      signupTabStyle: signup ? on : off,
+      loginTabStyle: signup ? off : on,
+      toSignup: () => this.setState({ tab: 'signup' }),
+      toLogin: () => this.setState({ tab: 'login' }),
+      titulo: signup ? 'Crea tu cuenta' : 'Hola de nuevo',
+      subtitulo: signup ? 'Un minuto y tienes tu primer WOD.' : 'Entra para seguir con tu plan.',
+      ctaLabel: signup ? 'Continuar' : 'Entrar',
+      ctaHref: signup ? 'Onboarding.dc.html' : 'Home.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

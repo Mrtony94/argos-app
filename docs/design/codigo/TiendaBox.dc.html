@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Tienda del box</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden"><div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px"><a href="Box.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Tienda del box</h1></div></div><div style="flex:1;overflow:auto;padding:6px 20px 20px 20px;display:flex;flex-direction:column;gap:12px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <sc-for list="{{prods}}" as="p" hint-placeholder-count="4">
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;overflow:hidden">
+        <div style="{{p.img}}height:96px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#0C0D10">{{p.tag}}</div>
+        <div style="padding:10px"><p style="margin:0;font-size:13px;font-weight:700">{{p.n}}</p><p style="margin:2px 0 8px 0;font-size:14px;font-weight:900">{{p.precio}}</p>
+          <button onClick="{{p.add}}" style="{{p.bst}}width:100%;height:34px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit">{{p.btn}}</button></div>
+      </div>
+    </sc-for>
+  </div>
+  <p style="margin:0;font-size:12px;color:{{textDim}}">Se recoge en recepción. Pagas con la tarjeta o la cuenta que ya tienes en el box.</p>
+</div><div style="padding:12px 20px 22px 20px;border-top:1px solid {{border}};background:{{bg}}"><button style="width:100%;height:54px;border:none;border-radius:16px;background:{{text}};color:{{bg}};font-size:15px;font-weight:800;font-family:inherit">{{carrito}}</button></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { c: {} }; }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const PR = [['Camiseta del box', 22, '#FFD6C2', 'CAMISETA'], ['Sudadera', 45, '#E3ECFF', 'SUDADERA'], ['Calleras', 18, '#FFF1CC', 'CALLERAS'], ['Bono regalo 1 mes', 69, '#EBF4D6', 'BONO']];
+    const prods = PR.map(([n, p, col, tag]) => { const q = this.state.c[n] || 0; return { n, tag, precio: p + ' €', img: 'background:' + col + ';',
+      btn: q ? 'En la cesta · ' + q : 'Añadir', bst: q ? 'background:' + P.accent2 + ';color:#FFFFFF;border:none;' : 'background:' + P.bg + ';color:' + P.text + ';border:1px solid ' + P.border + ';',
+      add: () => { const c = { ...this.state.c }; c[n] = (c[n] || 0) + 1; this.setState({ c }); } }; });
+    const tot = PR.reduce((s, [n, p]) => s + (this.state.c[n] || 0) * p, 0);
+    const n = Object.values(this.state.c).reduce((a, b) => a + b, 0);
+    return { ...P, prods, carrito: n ? 'Pagar ' + n + ' producto' + (n > 1 ? 's' : '') + ' · ' + tot + ' €' : 'La cesta está vacía' };
+  }
+}
+</script>
+</body>
+</html>

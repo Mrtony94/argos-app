@@ -1,0 +1,1585 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Ajustes.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Configuración",
+   "w": 390,
+   "x": 1410,
+   "y": 1200
+  },
+  "Box.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Mi box / club",
+   "w": 390,
+   "x": 940,
+   "y": 6176
+  },
+  "Calendario.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Calendario semanal",
+   "w": 390,
+   "x": 0,
+   "y": 3688
+  },
+  "Carrera.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Congelado en la beta · Carrera en curso",
+   "w": 390,
+   "x": 0,
+   "y": 4932
+  },
+  "CarreraCompartir.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Imagen para compartir (tipo Strava)",
+   "w": 390,
+   "x": 2350,
+   "y": 4932
+  },
+  "CarreraDetalle.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Resumen de carrera",
+   "w": 390,
+   "x": 470,
+   "y": 4932
+  },
+  "Chat.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Congelado en la beta · Chat de la quedada",
+   "w": 390,
+   "x": 1410,
+   "y": 6176
+  },
+  "CompartirEntreno.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Publicar: detecta tu clase del día",
+   "w": 390,
+   "x": 1410,
+   "y": 4932
+  },
+  "Comunidad.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Comunidad: tu box y sus clases",
+   "w": 390,
+   "x": 940,
+   "y": 4932
+  },
+  "Conexiones.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Reloj y apps conectadas",
+   "w": 390,
+   "x": 470,
+   "y": 7420
+  },
+  "EjercicioDetalle.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Detalle de ejercicio",
+   "w": 390,
+   "x": 940,
+   "y": 2444
+  },
+  "Ejercicios.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Biblioteca de ejercicios",
+   "w": 390,
+   "x": 470,
+   "y": 2444
+  },
+  "Generador.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Generador de WOD",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Inicio",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "Ilustracion.dc.html": {
+   "h": 120,
+   "title": "Componente: ilustración de ejercicio",
+   "w": 160,
+   "x": 2820,
+   "y": 5092
+  },
+  "Main.dc.html": {
+   "h": 844,
+   "title": "Bienvenida",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "NavBar.dc.html": {
+   "h": 80,
+   "title": "Componente: barra de navegación",
+   "w": 390,
+   "x": 2820,
+   "y": 4932
+  },
+  "Onboarding.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Onboarding: tus métricas",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "Perfil.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Perfil",
+   "w": 390,
+   "x": 940,
+   "y": 1200
+  },
+  "PlanCarrera.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Plan de carrera (voz)",
+   "w": 390,
+   "x": 0,
+   "y": 6176
+  },
+  "PlanPrincipiante.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Empieza a correr (plan adaptable)",
+   "w": 390,
+   "x": 0,
+   "y": 7420
+  },
+  "Premium.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Planes: todo gratis y Pro",
+   "w": 390,
+   "x": 1880,
+   "y": 6176
+  },
+  "PrepHyrox.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Preparación Hyrox",
+   "w": 390,
+   "x": 940,
+   "y": 3688
+  },
+  "Progreso.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Progreso",
+   "w": 390,
+   "x": 470,
+   "y": 1200
+  },
+  "Registro.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Acceso / Alta",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "RelojWidget.dc.html": {
+   "h": 844,
+   "title": "Pantalla de bloqueo y reloj",
+   "w": 390,
+   "x": 2350,
+   "y": 6176
+  },
+  "Retos.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Retos y comunidad",
+   "w": 390,
+   "x": 470,
+   "y": 3688
+  },
+  "RunnersCerca.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Runners cerca y quedadas",
+   "w": 390,
+   "x": 1880,
+   "y": 4932
+  },
+  "Rutas.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Congelado en la beta · Rutas y mapa de calor",
+   "w": 390,
+   "x": 470,
+   "y": 6176
+  },
+  "SesionFuerza.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Sesión de fuerza",
+   "w": 390,
+   "x": 0,
+   "y": 2444
+  },
+  "WOD.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "WOD en curso",
+   "w": 390,
+   "x": 0,
+   "y": 1200
+  },
+  "Personalizar.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Congelado en la beta · Crea tu avatar (tipo videojuego)",
+   "w": 390,
+   "x": 0,
+   "y": 8664
+  },
+  "Zapatillas.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Mis zapatillas",
+   "w": 390,
+   "x": 470,
+   "y": 8664
+  },
+  "Logros.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Récords y logros",
+   "w": 390,
+   "x": 940,
+   "y": 8664
+  },
+  "MarcaCarrera.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Detalle de récord de carrera",
+   "w": 390,
+   "x": 1410,
+   "y": 8664
+  },
+  "PRNuevo.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Aviso de nuevo récord",
+   "w": 390,
+   "x": 1880,
+   "y": 8664
+  },
+  "AnalisisCarrera.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Análisis con datos del reloj",
+   "w": 390,
+   "x": 2350,
+   "y": 8664
+  },
+  "Mensajes.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Congelado en la beta · Mensajes y desafíos",
+   "w": 390,
+   "x": 2820,
+   "y": 8664
+  },
+  "Admin.dc.html": {
+   "h": 1070,
+   "is_interactive": true,
+   "title": "Panel: resumen",
+   "w": 1440,
+   "x": 1540,
+   "y": 17500
+  },
+  "Web.dc.html": {
+   "h": 2869,
+   "is_interactive": true,
+   "title": "Web: inicio",
+   "w": 1440,
+   "x": 0,
+   "y": 11152
+  },
+  "Suscripcion.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Mi suscripción (subir, bajar o darse de baja)",
+   "w": 390,
+   "x": 0,
+   "y": 9908
+  },
+  "MisDatos.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Mis datos: descargar o borrar",
+   "w": 390,
+   "x": 470,
+   "y": 9908
+  },
+  "EliminarCuenta.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Eliminar cuenta",
+   "w": 390,
+   "x": 940,
+   "y": 9908
+  },
+  "WebFunciones.dc.html": {
+   "h": 5573,
+   "is_interactive": true,
+   "title": "Web: funciones",
+   "w": 1440,
+   "x": 1540,
+   "y": 11152
+  },
+  "WebPrecios.dc.html": {
+   "h": 1878,
+   "is_interactive": true,
+   "title": "Web: precios",
+   "w": 1440,
+   "x": 3080,
+   "y": 11152
+  },
+  "WebBoxes.dc.html": {
+   "h": 1323,
+   "is_interactive": true,
+   "title": "Web: para boxes",
+   "w": 1440,
+   "x": 4620,
+   "y": 11152
+  },
+  "WebAyuda.dc.html": {
+   "h": 1151,
+   "is_interactive": true,
+   "title": "Web: ayuda",
+   "w": 1440,
+   "x": 6160,
+   "y": 11152
+  },
+  "WebCuenta.dc.html": {
+   "h": 910,
+   "is_interactive": true,
+   "title": "Web: mi cuenta (baja y borrado)",
+   "w": 1440,
+   "x": 7700,
+   "y": 11152
+  },
+  "WebPrivacidad.dc.html": {
+   "h": 1509,
+   "is_interactive": true,
+   "title": "Web: privacidad",
+   "w": 1440,
+   "x": 9240,
+   "y": 11152
+  },
+  "AdminLogin.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "title": "Panel: acceso con 2FA",
+   "w": 1440,
+   "x": 0,
+   "y": 17500
+  },
+  "AdminUsuarios.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "title": "Panel: usuarios",
+   "w": 1440,
+   "x": 3080,
+   "y": 17500
+  },
+  "AdminUsuario.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "title": "Panel: ficha de usuario",
+   "w": 1440,
+   "x": 4620,
+   "y": 17500
+  },
+  "AdminSuscripciones.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "title": "Panel: suscripciones",
+   "w": 1440,
+   "x": 6160,
+   "y": 17500
+  },
+  "AdminModeracion.dc.html": {
+   "h": 1171,
+   "is_interactive": true,
+   "title": "Panel: moderación",
+   "w": 1440,
+   "x": 7700,
+   "y": 17500
+  },
+  "AdminContenido.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "title": "Panel: contenido",
+   "w": 1440,
+   "x": 0,
+   "y": 18900
+  },
+  "AdminAnuncios.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "title": "Panel: anuncios",
+   "w": 1440,
+   "x": 1540,
+   "y": 18900
+  },
+  "AdminIntegraciones.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "title": "Panel: integraciones",
+   "w": 1440,
+   "x": 3080,
+   "y": 18900
+  },
+  "AdminPrivacidad.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "title": "Panel: privacidad y RGPD",
+   "w": 1440,
+   "x": 4620,
+   "y": 18900
+  },
+  "AdminEquipo.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "title": "Panel: equipo y ajustes",
+   "w": 1440,
+   "x": 6160,
+   "y": 18900
+  },
+  "BoxPanel.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Panel del box: hoy",
+   "w": 1440,
+   "x": 0,
+   "y": 20600
+  },
+  "BoxProgramacion.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Panel del box: programación",
+   "w": 1440,
+   "x": 1540,
+   "y": 20600
+  },
+  "BoxAtletas.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Panel del box: atletas",
+   "w": 1440,
+   "x": 3080,
+   "y": 20600
+  },
+  "BoxPizarra.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Panel del box: pizarra (TV)",
+   "w": 1440,
+   "x": 4620,
+   "y": 20600
+  },
+  "BoxAjustes.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Panel del box: ajustes y facturación",
+   "w": 1440,
+   "x": 6160,
+   "y": 20600
+  },
+  "Desbloqueo.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Entrar con Face ID o huella",
+   "w": 390,
+   "x": 1410,
+   "y": 9908
+  },
+  "Anatomia.dc.html": {
+   "h": 300,
+   "title": "Componente: anatomía muscular (músculos iluminados)",
+   "w": 360,
+   "x": 2820,
+   "y": 5272
+  },
+  "UnirseBox.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Unirte a tu box con un código",
+   "w": 390,
+   "x": 0,
+   "y": 22060
+  },
+  "WODObjetivos.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "WOD del box con tus objetivos",
+   "w": 390,
+   "x": 470,
+   "y": 22060
+  },
+  "TarjetaCarrera.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Tarjeta de carrera del simulacro",
+   "w": 390,
+   "x": 940,
+   "y": 22060
+  },
+  "PerfilHyrox.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Perfil Hyrox: predicción y dónde mejorar",
+   "w": 390,
+   "x": 1410,
+   "y": 22060
+  },
+  "EquipoCarrera.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Equipo de carrera del box",
+   "w": 390,
+   "x": 1880,
+   "y": 22060
+  },
+  "Liga.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Liga de boxes",
+   "w": 390,
+   "x": 2350,
+   "y": 22060
+  },
+  "BoxHibrido.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Bloque híbrido con objetivos personales",
+   "w": 1440,
+   "x": 0,
+   "y": 23420
+  },
+  "BoxSimulacros.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Simulacros",
+   "w": 1440,
+   "x": 1540,
+   "y": 23420
+  },
+  "BoxRetencion.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Retención y carga",
+   "w": 1440,
+   "x": 3080,
+   "y": 23420
+  },
+  "BoxMercado.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Liga de boxes y mercado de programación",
+   "w": 1440,
+   "x": 4620,
+   "y": 23420
+  },
+  "BoxAlta.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Alta del box en 30 minutos",
+   "w": 1440,
+   "x": 6160,
+   "y": 23420
+  },
+  "BoxSimulacroTablet.dc.html": {
+   "h": 820,
+   "is_interactive": true,
+   "title": "Modo simulacro en la tablet",
+   "w": 1180,
+   "x": 7700,
+   "y": 23420
+  },
+  "ZonasCarrera.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Zonas para correr sugeridas según lo que corres",
+   "w": 390,
+   "x": 2820,
+   "y": 20760
+  },
+  "BoxHorario.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Horario y reservas",
+   "w": 1440,
+   "x": 0,
+   "y": 24860
+  },
+  "BoxCoaches.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Equipo de coaches",
+   "w": 1440,
+   "x": 1540,
+   "y": 24860
+  },
+  "BoxPlanificacion.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Planificación con el equipo",
+   "w": 1440,
+   "x": 3080,
+   "y": 24860
+  },
+  "BoxClase.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Clase: apuntados, salud y adaptaciones",
+   "w": 1440,
+   "x": 4620,
+   "y": 24860
+  },
+  "BoxSocio.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Ficha del socio: compromiso y lesiones",
+   "w": 1440,
+   "x": 6160,
+   "y": 24860
+  },
+  "ReservarClase.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Reservar clase y lista de espera",
+   "w": 390,
+   "x": 0,
+   "y": 26300
+  },
+  "CheckinSalud.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Check-in antes de clase",
+   "w": 390,
+   "x": 470,
+   "y": 26300
+  },
+  "CoachClase.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "App del coach: pasar lista",
+   "w": 390,
+   "x": 940,
+   "y": 26300
+  },
+  "BoxTarifas.dc.html": {
+   "h": 1000,
+   "is_interactive": true,
+   "title": "Tarifas del box (bonos de clases)",
+   "w": 1440,
+   "x": 7700,
+   "y": 24860
+  },
+  "BoxCobros.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Cobros, devoluciones y cambios de los socios",
+   "w": 1440,
+   "x": 9240,
+   "y": 24860
+  },
+  "MiTarifa.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Mi tarifa: cambiar bono e IBAN",
+   "w": 390,
+   "x": 1410,
+   "y": 26300
+  },
+  "BoxCompeticiones.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Centro de competiciones",
+   "w": 1440,
+   "x": 0,
+   "y": 27664
+  },
+  "BoxRanking.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Clasificación entre boxes con KPIs",
+   "w": 1440,
+   "x": 1540,
+   "y": 27664
+  },
+  "BoxEventoCrear.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Crear evento entre boxes",
+   "w": 1440,
+   "x": 3080,
+   "y": 27664
+  },
+  "BoxEventoGestion.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "Evento en directo: heats, jueces y validación",
+   "w": 1440,
+   "x": 4620,
+   "y": 27664
+  },
+  "BoxEventoTV.dc.html": {
+   "h": 720,
+   "is_interactive": true,
+   "title": "Pantalla del evento para la TV",
+   "w": 1280,
+   "x": 6160,
+   "y": 27664
+  },
+  "CompeticionesApp.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Competiciones (app)",
+   "w": 390,
+   "x": 0,
+   "y": 29104
+  },
+  "EventoDetalle.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Evento: info, pruebas, horario y resultados",
+   "w": 390,
+   "x": 470,
+   "y": 29104
+  },
+  "EnviarResultado.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Enviar resultado con vídeo",
+   "w": 390,
+   "x": 940,
+   "y": 29104
+  },
+  "BoxNuevos.dc.html": {
+   "h": 1080,
+   "is_interactive": true,
+   "title": "Nuevos socios: 90 días y documentos",
+   "w": 1440,
+   "x": 0,
+   "y": 30468
+  },
+  "BoxComunicacion.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Comunicación: avisos, encuestas y chat",
+   "w": 1440,
+   "x": 1540,
+   "y": 30468
+  },
+  "BoxNegocio.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Números del negocio y valoración de clases",
+   "w": 1440,
+   "x": 3080,
+   "y": 30468
+  },
+  "BoxPizarraFoto.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "De la pizarra a la app con una foto",
+   "w": 1440,
+   "x": 4620,
+   "y": 30468
+  },
+  "BoxTienda.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Tienda del box",
+   "w": 1440,
+   "x": 6160,
+   "y": 30468
+  },
+  "BoxServicios.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Servicios 1:1 (opcional)",
+   "w": 1440,
+   "x": 7700,
+   "y": 30468
+  },
+  "RegistrarResultado.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Apuntar resultado: RX, pesos y series",
+   "w": 390,
+   "x": 0,
+   "y": 31948
+  },
+  "VideoTecnica.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Técnica con vídeo comentado",
+   "w": 390,
+   "x": 470,
+   "y": 31948
+  },
+  "CargaFatiga.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Carga y fatiga",
+   "w": 390,
+   "x": 940,
+   "y": 31948
+  },
+  "CalculadoraDiscos.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Calculadora de discos",
+   "w": 390,
+   "x": 1410,
+   "y": 31948
+  },
+  "PantallaBloqueo.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "WOD en el reloj y la pantalla de bloqueo",
+   "w": 390,
+   "x": 1880,
+   "y": 31948
+  },
+  "SinConexion.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Modo sin conexión",
+   "w": 390,
+   "x": 2350,
+   "y": 31948
+  },
+  "Primeros90.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Tus primeros 90 días",
+   "w": 390,
+   "x": 0,
+   "y": 32948
+  },
+  "DocumentosFirma.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Documentos y cuestionario de salud",
+   "w": 390,
+   "x": 470,
+   "y": 32948
+  },
+  "AvisosBox.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Avisos, encuestas y chat",
+   "w": 390,
+   "x": 940,
+   "y": 32948
+  },
+  "TiendaBox.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Tienda del box",
+   "w": 390,
+   "x": 1410,
+   "y": 32948
+  },
+  "ReservarSesion.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Entreno personal y fisio",
+   "w": 390,
+   "x": 1880,
+   "y": 32948
+  },
+  "Idioma.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Idioma: ES, EN, FR, IT, PT",
+   "w": 390,
+   "x": 2350,
+   "y": 32948
+  },
+  "Nutricion.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Nutrición de hoy",
+   "w": 390,
+   "x": 0,
+   "y": 34152
+  },
+  "NutricionRegistrar.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Añadir comida",
+   "w": 390,
+   "x": 470,
+   "y": 34152
+  },
+  "NutricionObjetivos.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Objetivos de nutrición",
+   "w": 390,
+   "x": 1410,
+   "y": 34152
+  },
+  "NutricionProgreso.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Evolución de nutrición",
+   "w": 390,
+   "x": 1880,
+   "y": 34152
+  },
+  "NutricionCarrera.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Comer para competir",
+   "w": 390,
+   "x": 2350,
+   "y": 34152
+  },
+  "Nutricionista.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Tu nutricionista del box",
+   "w": 390,
+   "x": 2820,
+   "y": 34152
+  },
+  "BoxNutricion.dc.html": {
+   "h": 1300,
+   "is_interactive": true,
+   "title": "Nutrición del box (panel)",
+   "w": 1440,
+   "x": 0,
+   "y": 35096
+  },
+  "NutricionEscaner.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Escanear etiqueta o código",
+   "w": 390,
+   "x": 940,
+   "y": 34152
+  },
+  "AspectoApp.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Aspecto de la app (Pro)",
+   "w": 390,
+   "x": 2820,
+   "y": 6176
+  },
+  "ClaseHilo.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Hilo de la clase: ranking, pizarra y fotos",
+   "w": 390,
+   "x": 3290,
+   "y": 4932
+  },
+  "BoxesCerca.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Boxes cerca: clase de prueba y drop-in",
+   "w": 390,
+   "x": 3760,
+   "y": 4932
+  },
+  "DropInPago.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Pago de clase suelta (drop-in)",
+   "w": 390,
+   "x": 0,
+   "y": 36820
+  },
+  "InscripcionEvento.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Inscripción de pago a simulacros y eventos",
+   "w": 390,
+   "x": 470,
+   "y": 36820
+  },
+  "RetoPatrocinado.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Reto patrocinado",
+   "w": 390,
+   "x": 940,
+   "y": 36820
+  },
+  "RegaloReferidos.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Bonos regalo e invitar amigos",
+   "w": 390,
+   "x": 1410,
+   "y": 36820
+  },
+  "Profesionales.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Fisios y coaches cerca",
+   "w": 390,
+   "x": 1880,
+   "y": 36820
+  },
+  "CoachHoy.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Modo coach: hoy, WOD, nota y felicitar",
+   "w": 390,
+   "x": 2350,
+   "y": 36820
+  },
+  "Competir.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Competir: retos, liga y eventos en un sitio",
+   "w": 390,
+   "x": 2820,
+   "y": 36820
+  },
+  "PerfilAtleta.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Perfil público del atleta",
+   "w": 390,
+   "x": 3290,
+   "y": 36820
+  },
+  "Notificaciones.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Centro de notificaciones",
+   "w": 390,
+   "x": 3760,
+   "y": 36820
+  },
+  "BoxCaptacion.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Panel del box: captación (pruebas y drop-ins)",
+   "w": 1440,
+   "x": 0,
+   "y": 37784
+  },
+  "BoxFormacion.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Panel del box: formación de coaches",
+   "w": 1440,
+   "x": 1540,
+   "y": 37784
+  },
+  "BoxMerch.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Panel del box: merchandising bajo pedido",
+   "w": 1440,
+   "x": 3080,
+   "y": 37784
+  },
+  "AdminPatrocinios.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Administración: retos patrocinados",
+   "w": 1440,
+   "x": 4620,
+   "y": 37784
+  },
+  "WebEmpresas.dc.html": {
+   "h": 1300,
+   "is_interactive": true,
+   "title": "Web: para empresas",
+   "w": 1440,
+   "x": 0,
+   "y": 38864
+  },
+  "WebBox.dc.html": {
+   "h": 1300,
+   "is_interactive": true,
+   "title": "Web: página pública del box",
+   "w": 1440,
+   "x": 1540,
+   "y": 38864
+  },
+  "NutriConsulta.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Mi nutricionista: plan del día y consulta",
+   "w": 390,
+   "x": 0,
+   "y": 40760
+  },
+  "RevisionSemanal.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Revisión semanal para el nutricionista",
+   "w": 390,
+   "x": 470,
+   "y": 40760
+  },
+  "PedirCita.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Pedir cita con un profesional",
+   "w": 390,
+   "x": 940,
+   "y": 40760
+  },
+  "FisioConsulta.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Mi fisio: readaptación por fases",
+   "w": 390,
+   "x": 1410,
+   "y": 40760
+  },
+  "AsistentesIA.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Asistentes de IA (MCP): permisos y accesos",
+   "w": 390,
+   "x": 1880,
+   "y": 40760
+  },
+  "ProAgenda.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Argos Nutri: hoy y agenda",
+   "w": 1440,
+   "x": 0,
+   "y": 41724
+  },
+  "ProCliente.dc.html": {
+   "h": 1110,
+   "is_interactive": true,
+   "title": "Argos Nutri: ficha del cliente",
+   "w": 1440,
+   "x": 1540,
+   "y": 41724
+  },
+  "ProPlan.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Argos Nutri: plan por intercambios",
+   "w": 1440,
+   "x": 3080,
+   "y": 41724
+  },
+  "ProFisioCliente.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Argos Fisio: ficha del paciente",
+   "w": 1440,
+   "x": 4620,
+   "y": 41724
+  },
+  "ProServicios.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Profesional: servicios, precios y cobros",
+   "w": 1440,
+   "x": 6160,
+   "y": 41724
+  },
+  "AdminProfesionales.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "title": "Administración: profesionales y verificación",
+   "w": 1440,
+   "x": 7700,
+   "y": 41724
+  },
+  "WebProfesionales.dc.html": {
+   "h": 1650,
+   "is_interactive": true,
+   "title": "Web: para profesionales",
+   "w": 1440,
+   "x": 0,
+   "y": 42804
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-11-12T22:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {
+  "n1": {
+   "kind": "title1",
+   "maxW": 2270,
+   "text": "Alta y panel principal",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "n2": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "Generador de WOD y seguimiento",
+   "w": 240,
+   "x": 0,
+   "y": 940
+  },
+  "n3": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "Fuerza y biblioteca de ejercicios",
+   "w": 240,
+   "x": 0,
+   "y": 2184
+  },
+  "n4": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "Calendario, retos y preparación Hyrox",
+   "w": 240,
+   "x": 0,
+   "y": 3428
+  },
+  "n5": {
+   "kind": "title1",
+   "maxW": 4150,
+   "text": "Running y comunidad: el feed gira en torno a tu box y sus clases",
+   "w": 240,
+   "x": 0,
+   "y": 4672
+  },
+  "n6": {
+   "kind": "title1",
+   "maxW": 3220,
+   "text": "Planes (todo gratis y Pro estético), box, chat, rutas, reloj y aspecto de la app",
+   "w": 240,
+   "x": 0,
+   "y": 5916
+  },
+  "n7": {
+   "kind": "title1",
+   "maxW": 1900,
+   "text": "Principiantes y conexiones",
+   "w": 240,
+   "x": 0,
+   "y": 7160
+  },
+  "n8": {
+   "kind": "title1",
+   "maxW": 3210,
+   "text": "Personalización, récords, análisis y mensajes",
+   "w": 240,
+   "x": 0,
+   "y": 8404
+  },
+  "n9": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "Cuenta, acceso biométrico, baja y borrado (app)",
+   "w": 240,
+   "x": 0,
+   "y": 9648
+  },
+  "n10": {
+   "kind": "title1",
+   "maxW": 10700,
+   "text": "Web",
+   "w": 240,
+   "x": 0,
+   "y": 10892
+  },
+  "n11": {
+   "kind": "title1",
+   "maxW": 9100,
+   "text": "Panel de administración",
+   "w": 240,
+   "x": 0,
+   "y": 17240
+  },
+  "n12": {
+   "kind": "title1",
+   "maxW": 7600,
+   "text": "Panel del box (para coaches, plan Box)",
+   "w": 240,
+   "x": 0,
+   "y": 20340
+  },
+  "n13": {
+   "kind": "title1",
+   "maxW": 2740,
+   "text": "Capa Hyrox del box · app del socio (lo que nos diferencia)",
+   "w": 240,
+   "x": 0,
+   "y": 21800
+  },
+  "n14": {
+   "kind": "title1",
+   "maxW": 8900,
+   "text": "Capa Hyrox del box · panel del coach y tablet de simulacros",
+   "w": 240,
+   "x": 0,
+   "y": 23160
+  },
+  "n15": {
+   "kind": "title1",
+   "maxW": 10700,
+   "text": "Gestión del box: horario, coaches, planificación, clase y socios",
+   "w": 240,
+   "x": 0,
+   "y": 24600
+  },
+  "n16": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "Gestión del box: app del socio y del coach",
+   "w": 240,
+   "x": 0,
+   "y": 26040
+  },
+  "n17": {
+   "kind": "title1",
+   "maxW": 9100,
+   "text": "Competiciones entre boxes: liga, clasificación con KPIs y eventos",
+   "w": 240,
+   "x": 0,
+   "y": 27404
+  },
+  "n18": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "Competiciones: app del socio",
+   "w": 240,
+   "x": 0,
+   "y": 28844
+  },
+  "n19": {
+   "kind": "title1",
+   "maxW": 9100,
+   "text": "Panel del box: nuevos socios, comunicación, negocio, pizarra con foto, tienda y servicios 1:1",
+   "w": 240,
+   "x": 0,
+   "y": 30208
+  },
+  "n20": {
+   "kind": "title1",
+   "maxW": 5600,
+   "text": "App del socio: resultado, técnica, carga, calculadora, reloj, sin conexión, 90 días, documentos, avisos, tienda, sesiones e idioma",
+   "w": 240,
+   "x": 0,
+   "y": 31688
+  },
+  "n21": {
+   "kind": "title1",
+   "maxW": 5600,
+   "text": "Nutrición: objetivos según la carga, escáner de etiquetas, evolución, plan para competir, nutricionista del box y su panel",
+   "w": 240,
+   "x": 0,
+   "y": 33892
+  },
+  "n22": {
+   "kind": "title1",
+   "maxW": 5600,
+   "text": "Negocios nuevos y comunidad: drop-in, eventos de pago, retos patrocinados, regalos, profesionales, modo coach, competir, perfil y notificaciones",
+   "w": 240,
+   "x": 0,
+   "y": 36560
+  },
+  "n23": {
+   "kind": "title1",
+   "maxW": 5600,
+   "text": "Profesionales: Argos Nutri y Argos Fisio (consulta, citas de pago, planes por intercambios, readaptación) y asistentes de IA por MCP",
+   "w": 240,
+   "x": 0,
+   "y": 40500
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Registro.dc.html",
+  "Onboarding.dc.html",
+  "Home.dc.html",
+  "Generador.dc.html",
+  "WOD.dc.html",
+  "Progreso.dc.html",
+  "Perfil.dc.html",
+  "Ajustes.dc.html",
+  "SesionFuerza.dc.html",
+  "Ejercicios.dc.html",
+  "EjercicioDetalle.dc.html",
+  "Calendario.dc.html",
+  "Retos.dc.html",
+  "PrepHyrox.dc.html",
+  "Carrera.dc.html",
+  "CarreraDetalle.dc.html",
+  "Comunidad.dc.html",
+  "CompartirEntreno.dc.html",
+  "ClaseHilo.dc.html",
+  "BoxesCerca.dc.html",
+  "RunnersCerca.dc.html",
+  "CarreraCompartir.dc.html",
+  "NavBar.dc.html",
+  "PlanCarrera.dc.html",
+  "Rutas.dc.html",
+  "Box.dc.html",
+  "Chat.dc.html",
+  "Premium.dc.html",
+  "AspectoApp.dc.html",
+  "RelojWidget.dc.html",
+  "Ilustracion.dc.html",
+  "PlanPrincipiante.dc.html",
+  "Conexiones.dc.html",
+  "Personalizar.dc.html",
+  "Zapatillas.dc.html",
+  "Logros.dc.html",
+  "MarcaCarrera.dc.html",
+  "PRNuevo.dc.html",
+  "AnalisisCarrera.dc.html",
+  "Mensajes.dc.html",
+  "Suscripcion.dc.html",
+  "MisDatos.dc.html",
+  "EliminarCuenta.dc.html",
+  "Web.dc.html",
+  "WebFunciones.dc.html",
+  "WebPrecios.dc.html",
+  "WebBoxes.dc.html",
+  "WebAyuda.dc.html",
+  "WebCuenta.dc.html",
+  "WebPrivacidad.dc.html",
+  "AdminLogin.dc.html",
+  "Admin.dc.html",
+  "AdminUsuarios.dc.html",
+  "AdminUsuario.dc.html",
+  "AdminSuscripciones.dc.html",
+  "AdminModeracion.dc.html",
+  "AdminContenido.dc.html",
+  "AdminAnuncios.dc.html",
+  "AdminIntegraciones.dc.html",
+  "AdminPrivacidad.dc.html",
+  "AdminEquipo.dc.html",
+  "BoxPanel.dc.html",
+  "BoxProgramacion.dc.html",
+  "BoxAtletas.dc.html",
+  "BoxPizarra.dc.html",
+  "BoxAjustes.dc.html",
+  "Desbloqueo.dc.html",
+  "Anatomia.dc.html",
+  "UnirseBox.dc.html",
+  "WODObjetivos.dc.html",
+  "TarjetaCarrera.dc.html",
+  "PerfilHyrox.dc.html",
+  "EquipoCarrera.dc.html",
+  "Liga.dc.html",
+  "BoxHibrido.dc.html",
+  "BoxSimulacros.dc.html",
+  "BoxRetencion.dc.html",
+  "BoxMercado.dc.html",
+  "BoxAlta.dc.html",
+  "BoxSimulacroTablet.dc.html",
+  "ZonasCarrera.dc.html",
+  "BoxHorario.dc.html",
+  "BoxCoaches.dc.html",
+  "BoxPlanificacion.dc.html",
+  "BoxClase.dc.html",
+  "BoxSocio.dc.html",
+  "ReservarClase.dc.html",
+  "CheckinSalud.dc.html",
+  "CoachClase.dc.html",
+  "BoxTarifas.dc.html",
+  "BoxCobros.dc.html",
+  "MiTarifa.dc.html",
+  "BoxCompeticiones.dc.html",
+  "BoxRanking.dc.html",
+  "BoxEventoCrear.dc.html",
+  "BoxEventoGestion.dc.html",
+  "BoxEventoTV.dc.html",
+  "CompeticionesApp.dc.html",
+  "EventoDetalle.dc.html",
+  "EnviarResultado.dc.html",
+  "BoxNuevos.dc.html",
+  "BoxComunicacion.dc.html",
+  "BoxNegocio.dc.html",
+  "BoxPizarraFoto.dc.html",
+  "BoxTienda.dc.html",
+  "BoxServicios.dc.html",
+  "RegistrarResultado.dc.html",
+  "VideoTecnica.dc.html",
+  "CargaFatiga.dc.html",
+  "CalculadoraDiscos.dc.html",
+  "PantallaBloqueo.dc.html",
+  "SinConexion.dc.html",
+  "Primeros90.dc.html",
+  "DocumentosFirma.dc.html",
+  "AvisosBox.dc.html",
+  "TiendaBox.dc.html",
+  "ReservarSesion.dc.html",
+  "Idioma.dc.html",
+  "Nutricion.dc.html",
+  "NutricionRegistrar.dc.html",
+  "NutricionEscaner.dc.html",
+  "NutricionObjetivos.dc.html",
+  "NutricionProgreso.dc.html",
+  "NutricionCarrera.dc.html",
+  "Nutricionista.dc.html",
+  "BoxNutricion.dc.html",
+  "DropInPago.dc.html",
+  "InscripcionEvento.dc.html",
+  "RetoPatrocinado.dc.html",
+  "RegaloReferidos.dc.html",
+  "Profesionales.dc.html",
+  "CoachHoy.dc.html",
+  "Competir.dc.html",
+  "PerfilAtleta.dc.html",
+  "Notificaciones.dc.html",
+  "BoxCaptacion.dc.html",
+  "BoxFormacion.dc.html",
+  "BoxMerch.dc.html",
+  "AdminPatrocinios.dc.html",
+  "WebEmpresas.dc.html",
+  "WebBox.dc.html",
+  "NutriConsulta.dc.html",
+  "RevisionSemanal.dc.html",
+  "PedirCita.dc.html",
+  "FisioConsulta.dc.html",
+  "AsistentesIA.dc.html",
+  "ProAgenda.dc.html",
+  "ProCliente.dc.html",
+  "ProPlan.dc.html",
+  "ProFisioCliente.dc.html",
+  "ProServicios.dc.html",
+  "AdminProfesionales.dc.html",
+  "WebProfesionales.dc.html"
+ ],
+ "pages": [],
+ "title": "Argos – App de entrenamiento CrossFit, Hyrox, fuerza y running"
+}

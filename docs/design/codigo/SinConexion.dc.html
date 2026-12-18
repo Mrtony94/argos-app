@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Modo sin conexión</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden"><div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px"><a href="Home.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Hoy</h1><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Box Vallecas · jueves 17</p></div></div><div style="flex:1;overflow:auto;padding:6px 20px 20px 20px;display:flex;flex-direction:column;gap:12px"><div style="flex-shrink:0;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:{{warnBg}};color:{{warnText}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9a14 14 0 0 1 18 0M6.5 12.5a9 9 0 0 1 11 0M10 16a4 4 0 0 1 4 0M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p style="margin:0;font-size:13px;font-weight:800">Sin conexión</p><p style="margin:2px 0 0 0;font-size:12px">Puedes entrenar y apuntar resultados. Se envían solos al recuperar la señal.</p></div></div><div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;"><p style="margin:0;font-size:12px;font-weight:800;color:{{accent}}">WOD DE HOY · GUARDADO EN EL MÓVIL</p><p style="margin:6px 0 0 0;font-size:14px;line-height:1.6">Sentadilla trasera 5 × 3 al 80 % (84 kg)<br>AMRAP 14: 10 wall balls · 10 KB swings · 200 m</p></div><div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;"><div style="display:flex;justify-content:space-between;align-items:center"><div><p style="margin:0;font-size:14px;font-weight:700">Resultados por enviar</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Sentadilla 5 series · AMRAP 8 + 20</p></div><span style="background:{{warnBg}};color:{{warnText}};display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">2 en cola</span></div></div><div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;"><div style="display:flex;justify-content:space-between;align-items:center;opacity:0.55"><div><p style="margin:0;font-size:14px;font-weight:700">Reservar clase</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Necesita conexión para no quitarle la plaza a nadie</p></div><span style="background:{{surface2}};color:{{textDim}};display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">No disponible</span></div></div><div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;"><div style="display:flex;justify-content:space-between;align-items:center;opacity:0.55"><div><p style="margin:0;font-size:14px;font-weight:700">Lista de espera, pagos y chat</p><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Vuelven cuando haya señal</p></div><span style="background:{{surface2}};color:{{textDim}};display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">No disponible</span></div></div><p style="margin:0;font-size:12px;color:{{textDim}};line-height:1.5">La app guarda la semana de WODs, tus marcas, los vídeos de ejercicios que has visto y tu calculadora de discos.</p></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  renderVals() {
+    const P = palette(this.props.theme);
+    const dark = this.props.theme === 'dark';
+    return { ...P, danger: dark ? '#FF6B6B' : '#C62828', dangerBg: dark ? '#2A1515' : '#FDECEC', warnBg: dark ? '#2B2410' : '#FFF4D6', warnText: dark ? '#F2C94C' : '#8A5A00' };
+  }
+}
+</script>
+</body>
+</html>

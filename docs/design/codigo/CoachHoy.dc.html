@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Modo coach: hoy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden"><div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px"><a href="Perfil.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div style="flex:1;min-width:0"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Hola, Marta</h1><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Modo coach · Box Vallecas · martes 15 dic</p></div></div><div style="flex:1;overflow:auto;padding:4px 20px 20px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0">
+  <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;padding:10px 12px;"><p style="margin:0;font-size:11px;color:{{textDim}}">Clases hoy</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px">3</p></div>
+  <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;padding:10px 12px;"><p style="margin:0;font-size:11px;color:{{textDim}}">Apuntados</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px">38</p></div>
+  <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;padding:10px 12px;"><p style="margin:0;font-size:11px;color:{{textDim}}">Récords</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px;color:{{accent}}">3</p></div>
+</div>
+<p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Tus clases de hoy</p>
+<div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:4px 14px;flex-shrink:0">
+  <a href="CoachClase.dc.html" style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;color:{{text}}"><span><b>09:30 · Fuerza</b><br><span style="font-size:12px;color:{{textDim}}">10 de 12 · terminada</span></span><span style="background:{{surface2}};color:{{textDim}};display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">Ver resultados</span></a>
+  <a href="CoachClase.dc.html" style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid {{border}};color:{{text}}"><span><b>19:00 · WOD Fran</b><br><span style="font-size:12px;color:{{textDim}}">16 de 16 · 2 en espera · 1 aviso de salud</span></span><span style="background:#0C0D10;color:#C6FF3D;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">Pasar lista</span></a>
+  <a href="CoachClase.dc.html" style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid {{border}};color:{{text}}"><span><b>20:30 · Open box</b><br><span style="font-size:12px;color:{{textDim}}">12 de 20</span></span><span style="background:{{surface2}};color:{{textDim}};display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">Luego</span></a>
+</div>
+<p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">WOD de mañana</p>
+<div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:18px">EMOM 20 · gimnásticos</b><span style="{{pubBadge}}">{{pubEstado}}</span></div>
+  <p style="margin:0;font-size:13px;color:{{textDim}};line-height:1.5">De la planificación de la semana 2. Al publicarlo, cada socio lo ve con sus números y la pizarra de la TV se actualiza.</p>
+  <div style="display:flex;gap:8px"><button onClick="{{publicar}}" style="{{pubBtn}}">{{pubLabel}}</button><a href="BoxPizarraFoto.dc.html" style="height:40px;padding:0 12px;border-radius:12px;border:1px solid {{border}};display:flex;align-items:center;font-size:13px;font-weight:700">Desde una foto</a></div>
+</div>
+<p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Nota para la clase de las 19:00</p>
+<div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{notas}}" as="n" hint-placeholder-count="4"><button onClick="{{n.pick}}" style="{{n.style}}">{{n.label}}</button></sc-for></div>
+  <p style="margin:0;font-size:14px;line-height:1.5">{{notaTexto}}</p>
+</div>
+<p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Récords de hoy para felicitar</p>
+<div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+  <sc-for list="{{prs}}" as="p" hint-placeholder-count="3">
+    <div style="{{p.rowStyle}}"><span style="{{p.avStyle}}">{{p.ini}}</span><span style="{{p.midStyle}}"><b>{{p.nombre}}</b><span style="{{p.detStyle}}">{{p.det}}</span></span><button onClick="{{p.pick}}" style="{{p.btnStyle}}">{{p.btn}}</button></div>
+  </sc-for>
+</div>
+</div><div style="padding:12px 20px 22px 20px;border-top:1px solid {{border}};background:{{bg}}"><a href="#" style="background:{{text}};color:{{bg}};height:54px;border-radius:16px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:0.02em">Enviar la nota a la clase</a></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+
+
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pub: false, nota: 'brutal', fel: [] }; }
+  renderVals() {
+    const P = { ...palette(this.props.theme), warnBg: this.props.theme === 'dark' ? '#2B2410' : '#FFF4D6', warnText: this.props.theme === 'dark' ? '#F2C94C' : '#8A5A00' };
+    const s = this.state;
+    const notasDef = { brutal: ['Gran clase', 'Clase brutal: tres récords y todos por debajo del cap. Los que escalasteis, el jueves probamos con más peso.'], tecnica: ['Técnica', 'Ojo con la extensión de cadera en los thrusters: mirad el vídeo que he subido antes del jueves.'], recuperar: ['Recuperar', 'Mañana EMOM suave. Si hoy fuisteis al límite, dormid bien y bebed agua.'], material: ['Material', 'Traed muñequeras mañana: hay ring muscle-ups.'] };
+    const notas = Object.entries(notasDef).map(([id, [label]]) => ({ label, style: 'height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;' + (s.nota === id ? 'background:' + P.text + ';color:' + P.bg + ';border:1px solid ' + P.text + ';' : 'background:' + P.surface2 + ';color:' + P.text + ';border:1px solid ' + P.border + ';'), pick: () => this.setState({ nota: id }) }));
+    const prsDef = [['marcos', 'M', 'Marcos R.', 'Fran 6:58 · antes 7:21', '#C6FF3D'], ['sara', 'S', 'Sara G.', 'Fran 8:10 · primera vez RX', '#7AB8FF'], ['lucia', 'L', 'Lucía G.', 'Back squat 85 kg · +5 kg', '#FF4F8B']];
+    const prs = prsDef.map(([id, ini, nombre, det, col]) => {
+      const on = s.fel.includes(id);
+      return { ini, nombre, det, btn: on ? 'Felicitado' : 'Felicitar',
+        rowStyle: 'display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:' + P.surface + ';border:1px solid ' + P.border + ';',
+        avStyle: 'width:34px;height:34px;border-radius:50%;background:' + col + ';color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;',
+        midStyle: 'flex:1;display:flex;flex-direction:column;gap:1px;font-size:14px;min-width:0;', detStyle: 'font-size:12px;color:' + P.textDim + ';',
+        btnStyle: 'height:34px;padding:0 12px;border-radius:10px;border:none;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;' + (on ? 'background:' + P.successBg + ';color:' + P.accent2 + ';' : 'background:' + P.accent + ';color:' + P.ink + ';'),
+        pick: () => this.setState({ fel: on ? s.fel.filter((x) => x !== id) : [...s.fel, id] }) };
+    });
+    return { ...P, themeName: this.props.theme || 'light', notas, prs, notaTexto: notasDef[s.nota][1],
+      pubEstado: s.pub ? 'Publicado' : 'Borrador',
+      pubBadge: 'height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;' + (s.pub ? 'background:' + P.successBg + ';color:' + P.accent2 + ';' : 'background:' + P.warnBg + ';color:' + P.warnText + ';'),
+      pubLabel: s.pub ? 'Publicado · deshacer' : 'Publicar para mañana 6:00',
+      pubBtn: 'flex:1;height:40px;border-radius:12px;border:none;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;' + (s.pub ? 'background:' + P.surface2 + ';color:' + P.text + ';' : 'background:' + P.accent + ';color:' + P.ink + ';'),
+      publicar: () => this.setState({ pub: !s.pub }) };
+  }
+}
+</script>
+</body>
+</html>

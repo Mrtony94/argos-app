@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Generador</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&amp;family=Schibsted+Grotesk:wght@400..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:20px 24px 0 24px;display:flex;align-items:center;gap:14px">
+    <a href="Home.dc.html" aria-label="Volver" style="width:36px;height:36px;border-radius:10px;background:{{surface}};display:flex;align-items:center;justify-content:center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="{{text}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </a>
+    <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:700;font-size:20px">Generador de WOD</h1>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:20px 24px;display:flex;flex-direction:column;gap:22px">
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Tipo de entrenamiento</p>
+      <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; width: 354px; height: 46px">
+        <sc-for list="{{tipos}}" as="t" hint-placeholder-count="3">
+          <button onClick="{{t.pick}}" style="{{t.chipStyle}}height:40px;padding:0 16px;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{isCrossfit}}" hint-placeholder-val="{{true}}">
+      <div style="background:{{highlightBg}};border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+        <p style="margin:0;font-size:12px;font-weight:700;color:{{highlightText}}">WODS OFICIALES DE CROSSFIT</p>
+        <div style="display:flex;gap:6px">
+          <sc-for list="{{fuentes}}" as="o" hint-placeholder-count="3">
+            <button onClick="{{o.pick}}" style="{{o.chipStyle}}flex:1;height:36px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer">{{o.label}}</button>
+          </sc-for>
+        </div>
+        <p style="margin:0;font-size:12px;color:{{textDim}}">Encajan con los músculos que marques:</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <sc-for list="{{coincidencias}}" as="c" hint-placeholder-count="3">
+            <span style="height:30px;padding:0 10px;border-radius:999px;background:{{surface}};font-size:12px;font-weight:700;display:flex;align-items:center">{{c.nombre}}</span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showEnfoque}}" hint-placeholder-val="{{false}}">
+      <div>
+        <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Enfoque</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{enfoques}}" as="f" hint-placeholder-count="4">
+            <button onClick="{{f.pick}}" style="{{f.chipStyle}}height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer">{{f.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showDivision}}" hint-placeholder-val="{{true}}">
+      <div>
+        <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">División</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{divisiones}}" as="v" hint-placeholder-count="6">
+            <button onClick="{{v.pick}}" style="{{v.chipStyle}}height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer">{{v.label}}</button>
+          </sc-for>
+        </div>
+        <p style="margin:8px 0 0 0;font-size:12px;color:{{textDim}}">Al elegir división se marcan sus músculos; puedes ajustarlos debajo.</p>
+      </div>
+    </sc-if>
+
+    <div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
+        <p style="margin:0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Músculos a trabajar</p>
+        <span style="font-size:12px;color:{{accent2}}">{{musculoCount}}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <sc-for list="{{musculos}}" as="m" hint-placeholder-count="9">
+          <button onClick="{{m.pick}}" style="{{m.chipStyle}}height:42px;border-radius:12px;font-size:13px;font-weight:500;cursor:pointer;padding:0 4px">{{m.label}}</button>
+        </sc-for>
+      </div>
+      <button onClick="{{toggleAmpliar}}" style="margin-top:10px;width:100%;height:40px;border-radius:12px;border:1px dashed {{borderDashed}};background:transparent;color:{{text}};font-size:13px;font-weight:600;cursor:pointer">{{ampliarLabel}}</button>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Duración</p>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{duraciones}}" as="d" hint-placeholder-count="4">
+          <button onClick="{{d.pick}}" style="{{d.chipStyle}}flex:1;height:44px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer">{{d.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Nivel</p>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{niveles}}" as="n" hint-placeholder-count="3">
+          <button onClick="{{n.pick}}" style="{{n.chipStyle}}flex:1;height:44px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer">{{n.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <p style="margin:0 0 10px 0;font-size:13px;color:{{textDim}};font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Equipo disponible</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{equipos}}" as="e" hint-placeholder-count="6">
+          <button onClick="{{e.pick}}" style="{{e.chipStyle}}height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer">{{e.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <a href="Ejercicios.dc.html" style="font-size:13px;color:{{accent2}};text-align:center;padding:4px 0">Ver biblioteca de ejercicios</a>
+  </div>
+
+  <div style="flex-shrink:0;padding:16px 24px;background:{{navBg}};border-top:1px solid {{navBorder}}">
+    <p style="margin:0 0 10px 0;font-size:12px;color:{{textDim}};text-align:center">{{resumen}}</p>
+    <sc-if value="{{isWorkout}}" hint-placeholder-val="{{true}}">
+      <a href="WOD.dc.html" style="display:flex;align-items:center;justify-content:center;height:56px;background:{{accent}};color:{{ink}};font-weight:700;font-size:16px;border-radius:14px;text-transform:uppercase;letter-spacing:0.5px">Generar WOD</a>
+    </sc-if>
+    <sc-if value="{{isStrength}}" hint-placeholder-val="{{false}}">
+      <a href="SesionFuerza.dc.html" style="display:flex;align-items:center;justify-content:center;height:56px;background:{{accent2}};color:{{textOnAccent2}};font-weight:700;font-size:16px;border-radius:14px;text-transform:uppercase;letter-spacing:0.5px">Generar sesión</a>
+    </sc-if>
+  </div>
+
+  <dc-import name="NavBar" active="entrenar" theme="{{themeName}}" hint-size="390px,80px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tipo: 'crossfit', fuente: 'girls', enfoque: 'fuerza_max', division: 'fullbody',
+      musculos: ['pecho', 'dorsal', 'hombros', 'core', 'gluteos', 'cuadriceps'],
+      ampliado: false, duracion: 30, nivel: 'intermedio', equipo: ['barra', 'dominadas']
+    };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const activeSeg = 'background:' + P.accent + ';color:' + P.ink + ';border:1px solid ' + P.accent + ';';
+    const inactiveSeg = 'background:' + P.surface + ';color:' + P.textDim + ';border:1px solid ' + P.border + ';';
+    const activeChip = 'background:' + P.accent2 + ';color:' + P.textOnAccent2 + ';border:1px solid ' + P.accent2 + ';';
+    const inactiveChip = 'background:' + P.surface + ';color:' + P.text + ';border:1px solid ' + P.border + ';';
+    const toggleIn = (arr, val) => arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val];
+
+    const tipoDefs = [{ id: 'crossfit', label: 'CrossFit' }, { id: 'hyrox', label: 'Hyrox' }, { id: 'fuerza', label: 'Fuerza' }];
+    const tipos = tipoDefs.map((t) => ({ label: t.label, chipStyle: (t.id === s.tipo ? activeSeg : inactiveSeg) + 'flex:1;', pick: () => this.setState({ tipo: t.id }) }));
+    const isStrength = s.tipo === 'fuerza';
+    const isCrossfit = s.tipo === 'crossfit';
+
+    const fuentes = [{ id: 'girls', label: 'The Girls' }, { id: 'hero', label: 'Hero' }, { id: 'open', label: 'Open' }]
+      .map((f) => ({ label: f.label, chipStyle: f.id === s.fuente ? 'background:' + P.text + ';color:' + P.bg + ';border:none;' : 'background:' + P.surface + ';color:' + P.text + ';border:none;', pick: () => this.setState({ fuente: f.id }) }));
+    const oficiales = [
+      { nombre: 'Fran', fuente: 'girls', m: ['cuadriceps', 'gluteos', 'hombros', 'dorsal', 'biceps'] },
+      { nombre: 'Grace', fuente: 'girls', m: ['cuadriceps', 'gluteos', 'hombros', 'trapecio', 'lumbar'] },
+      { nombre: 'Diane', fuente: 'girls', m: ['isquios', 'gluteos', 'lumbar', 'hombros', 'triceps'] },
+      { nombre: 'Elizabeth', fuente: 'girls', m: ['cuadriceps', 'gluteos', 'trapecio', 'pecho', 'triceps'] },
+      { nombre: 'Karen', fuente: 'girls', m: ['cuadriceps', 'gluteos', 'hombros'] },
+      { nombre: 'Cindy', fuente: 'girls', m: ['dorsal', 'biceps', 'pecho', 'triceps', 'cuadriceps', 'core'] },
+      { nombre: 'Helen', fuente: 'girls', m: ['isquios', 'gluteos', 'dorsal', 'biceps', 'cardio'] },
+      { nombre: 'Murph', fuente: 'hero', m: ['dorsal', 'biceps', 'pecho', 'triceps', 'cuadriceps', 'cardio'] },
+      { nombre: 'DT', fuente: 'hero', m: ['isquios', 'lumbar', 'trapecio', 'hombros', 'gluteos'] },
+      { nombre: 'Michael', fuente: 'hero', m: ['lumbar', 'core', 'cardio'] },
+      { nombre: 'Open: thrusters y burpees', fuente: 'open', m: ['cuadriceps', 'hombros', 'pecho', 'cardio'] },
+      { nombre: 'Open: toes to bar y muscle-ups', fuente: 'open', m: ['core', 'dorsal', 'biceps', 'triceps'] }
+    ];
+    const coincidencias = oficiales.filter((w) => w.fuente === s.fuente)
+      .map((w) => ({ nombre: w.nombre, score: w.m.filter((x) => s.musculos.includes(x)).length }))
+      .filter((w) => w.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+
+    const enfoques = [
+      { id: 'fuerza_max', label: 'Fuerza máxima' }, { id: 'hipertrofia', label: 'Hipertrofia' },
+      { id: 'potencia', label: 'Potencia' }, { id: 'resistencia', label: 'Resistencia muscular' }
+    ].map((f) => ({ label: f.label, chipStyle: f.id === s.enfoque ? activeChip : inactiveChip, pick: () => this.setState({ enfoque: f.id }) }));
+
+    const presets = {
+      fullbody: ['pecho', 'dorsal', 'hombros', 'core', 'gluteos', 'cuadriceps'],
+      torso: ['pecho', 'dorsal', 'hombros', 'biceps', 'triceps'],
+      pierna: ['cuadriceps', 'isquios', 'gluteos', 'gemelos', 'aductores'],
+      push: ['pecho', 'hombros', 'triceps'],
+      pull: ['dorsal', 'trapecio', 'biceps', 'antebrazo', 'lumbar'],
+      pushpull: ['pecho', 'hombros', 'triceps', 'dorsal', 'biceps']
+    };
+    const divisionDefs = [
+      { id: 'fullbody', label: 'Full Body' }, { id: 'torso', label: 'Torso' }, { id: 'pierna', label: 'Pierna' },
+      { id: 'push', label: 'Push' }, { id: 'pull', label: 'Pull' }, { id: 'pushpull', label: 'Push + Pull' }
+    ];
+    const divisiones = divisionDefs.map((v) => ({
+      label: v.label,
+      chipStyle: v.id === s.division ? activeChip : inactiveChip,
+      pick: () => this.setState({ division: v.id, musculos: presets[v.id] })
+    }));
+
+    const musculoDefs = [
+      { id: 'pecho', label: 'Pecho' }, { id: 'dorsal', label: 'Dorsal' }, { id: 'hombros', label: 'Hombros' },
+      { id: 'biceps', label: 'Bíceps' }, { id: 'triceps', label: 'Tríceps' }, { id: 'core', label: 'Core' },
+      { id: 'gluteos', label: 'Glúteos' }, { id: 'cuadriceps', label: 'Cuádriceps' }, { id: 'isquios', label: 'Isquios' },
+      { id: 'trapecio', label: 'Trapecio' }, { id: 'antebrazo', label: 'Antebrazo' }, { id: 'lumbar', label: 'Lumbar' },
+      { id: 'gemelos', label: 'Gemelos' }, { id: 'aductores', label: 'Aductores' }, { id: 'cardio', label: 'Cardio' }
+    ];
+    const visibles = s.ampliado ? musculoDefs : musculoDefs.slice(0, 9);
+    const musculos = visibles.map((m) => ({
+      label: m.label,
+      chipStyle: s.musculos.includes(m.id) ? activeChip : inactiveChip,
+      pick: () => this.setState({ musculos: toggleIn(s.musculos, m.id) })
+    }));
+
+    const duraciones = [15, 30, 45, 60].map((d) => ({ label: d + ' min', chipStyle: d === s.duracion ? activeSeg : inactiveSeg, pick: () => this.setState({ duracion: d }) }));
+    const niveles = [{ id: 'principiante', label: 'Principiante' }, { id: 'intermedio', label: 'Intermedio' }, { id: 'rx', label: 'RX' }]
+      .map((n) => ({ label: n.label, chipStyle: n.id === s.nivel ? activeSeg : inactiveSeg, pick: () => this.setState({ nivel: n.id }) }));
+    const equipos = [
+      { id: 'barra', label: 'Barra' }, { id: 'mancuernas', label: 'Mancuernas' }, { id: 'kettlebell', label: 'Kettlebell' },
+      { id: 'dominadas', label: 'Barra de dominadas' }, { id: 'comba', label: 'Comba' }, { id: 'cajon', label: 'Cajón' },
+      { id: 'remo', label: 'Remo / Bici' }, { id: 'sinequipo', label: 'Sin equipo' }
+    ].map((e) => ({ label: e.label, chipStyle: s.equipo.includes(e.id) ? activeChip : inactiveChip, pick: () => this.setState({ equipo: toggleIn(s.equipo, e.id) }) }));
+
+    const n = s.musculos.length;
+    const musculoCount = n + (n === 1 ? ' músculo' : ' músculos');
+    const tipoLabel = tipoDefs.find((t) => t.id === s.tipo).label;
+    const divisionLabel = divisionDefs.find((v) => v.id === s.division).label;
+    const resumen = isStrength
+      ? 'Fuerza · ' + divisionLabel + ' · ' + musculoCount
+      : tipoLabel + ' · ' + s.duracion + ' min · ' + musculoCount;
+
+    return {
+      ...P,
+      themeName: this.props.theme || 'light',
+      tipos, fuentes, coincidencias, enfoques, divisiones, musculos, duraciones, niveles, equipos,
+      musculoCount, resumen,
+      isCrossfit,
+      showEnfoque: isStrength,
+      showDivision: s.tipo !== 'hyrox',
+      ampliarLabel: s.ampliado ? 'Ver menos grupos' : 'Ver más grupos musculares (' + (musculoDefs.length - 9) + ')',
+      toggleAmpliar: () => this.setState({ ampliado: !s.ampliado }),
+      isWorkout: !isStrength,
+      isStrength
+    };
+  }
+}
+</script>
+</body>
+</html>

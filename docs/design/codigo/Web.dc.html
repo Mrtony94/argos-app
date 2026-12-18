@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Web</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}}">
+
+  <header style="max-width:1200px;margin:0 auto;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+    <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:118%;font-weight:900;font-size:24px">ARGOS<span style="color:{{accent}}">.</span></p>
+    <nav style="display:flex;gap:26px;font-size:14px;font-weight:600;color:{{textDim}}">
+      <a href="WebFunciones.dc.html">Funciones</a><a href="WebPrecios.dc.html">Precios</a><a href="WebBoxes.dc.html">Para boxes</a><a href="WebAyuda.dc.html">Ayuda</a>
+    </nav>
+    <div style="display:flex;gap:10px"><a href="WebCuenta.dc.html" style="height:42px;padding:0 16px;border-radius:12px;border:1px solid {{border}};color:{{text}};font-size:14px;font-weight:700;display:flex;align-items:center">Mi cuenta</a><a href="#descargar" style="height:42px;padding:0 18px;border-radius:12px;background:{{text}};color:{{bg}};font-size:14px;font-weight:700;display:flex;align-items:center">Descargar</a></div>
+  </header>
+
+  <section style="max-width:1200px;margin:0 auto;padding:40px 32px 70px 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:48px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <span style="align-self:flex-start;height:32px;padding:0 12px;border-radius:999px;background:{{highlightBg}};color:{{highlightText}};font-size:13px;font-weight:800;display:flex;align-items:center">Todas las funciones gratis, para siempre</span>
+      <h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:118%;letter-spacing:-0.02em;font-weight:900;font-size:68px;line-height:0.98">Todo tu entreno,<br>a la <span style="color:{{accent}}">vista</span>.</h1>
+      <p style="margin:0;font-size:19px;line-height:1.55;color:{{textDim}};max-width:520px">CrossFit, Hyrox, fuerza y running en una sola app. Genera WODs por músculo, sigue planes que se adaptan a ti y analiza lo que dice tu reloj.</p>
+      <div id="descargar" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#" style="height:56px;padding:0 22px;border-radius:14px;background:{{ink}};color:#FFFFFF;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Descargar para iPhone
+        </a>
+        <a href="#" style="height:56px;padding:0 22px;border-radius:14px;border:2px solid {{text}};color:{{text}};display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4l13 8-13 8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Descargar para Android
+        </a>
+      </div>
+      <p style="margin:0;font-size:13px;color:{{textFaint}}">Funciona con Galaxy Watch, Garmin, Apple Watch, Wear OS y más relojes.</p>
+    </div>
+    <div style="position:relative;height:560px">
+      <div style="position:absolute;inset:40px 0 0 60px;border-radius:40px;background:{{accent}};transform:rotate(4deg)"></div>
+      <div style="position:absolute;top:0;left:30px;width:290px;height:560px;border-radius:44px;background:{{ink}};padding:12px;box-shadow:0 30px 60px rgba(0,0,0,0.25)">
+        <div style="width:100%;height:100%;border-radius:34px;background:#16181D;color:#FFFFFF;padding:24px 18px;display:flex;flex-direction:column;gap:14px">
+          <p style="margin:0;font-size:12px;color:#C6FF3D;font-weight:800">HOY · CROSSFIT</p>
+          <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:26px;line-height:1.05">AMRAP 16'<br>Piernas y core</p>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+            <span style="padding:11px 12px;border-radius:12px;background:#1F2228">15 Wall Balls · 9 kg</span>
+            <span style="padding:11px 12px;border-radius:12px;background:#1F2228">12 KB Swings · 24 kg</span>
+            <span style="padding:11px 12px;border-radius:12px;background:#1F2228">400 m carrera</span>
+          </div>
+          <div style="margin-top:auto;padding:14px;border-radius:16px;background:#C6FF3D;color:#0C0D10">
+            <p style="margin:0;font-size:11px;font-weight:800">NUEVO RÉCORD</p>
+            <p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:900;font-size:28px">5K · 23:48</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funciones" style="background:{{surface}};border-top:1px solid {{border}};border-bottom:1px solid {{border}}">
+    <div style="max-width:1200px;margin:0 auto;padding:70px 32px;display:flex;flex-direction:column;gap:32px">
+      <h2 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:40px;max-width:640px">Todo lo que entrenas, en un solo sitio</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+        <sc-for list="{{funciones}}" as="f" hint-placeholder-count="6">
+          <div style="background:{{bg}};border:1px solid {{border}};border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px">
+            <span style="{{f.tagStyle}}align-self:flex-start;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800">{{f.tag}}</span>
+            <p style="margin:0;font-size:19px;font-weight:700">{{f.t}}</p>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:{{textDim}}">{{f.d}}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios" style="max-width:1200px;margin:0 auto;padding:70px 32px;display:flex;flex-direction:column;gap:32px">
+    <div>
+      <h2 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:40px">Precios claros</h2>
+      <p style="margin:8px 0 0 0;font-size:17px;color:{{textDim}}">Entrenar con Argos es gratis y sin límites. Pro solo quita anuncios y cambia el aspecto. Pagan los boxes.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+      <sc-for list="{{planes}}" as="p" hint-placeholder-count="3">
+        <div style="{{p.cardStyle}}border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px">
+          <p style="margin:0;font-size:14px;font-weight:800;opacity:0.8">{{p.nombre}}</p>
+          <p style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:900;font-size:40px">{{p.precio}}</p>
+          <p style="margin:0;font-size:14px;opacity:0.8">{{p.sub}}</p>
+          <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.45">
+            <sc-for list="{{p.items}}" as="i" hint-placeholder-count="5"><li>{{i.t}}</li></sc-for>
+          </ul>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="boxes" style="max-width:1200px;margin:0 auto 70px auto;padding:0 32px">
+    <div style="background:{{ink}};color:#FFFFFF;border-radius:28px;padding:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,0.7fr);gap:32px;align-items:center">
+      <div>
+        <p style="margin:0;font-size:13px;color:#C6FF3D;font-weight:800">PARA BOXES Y GIMNASIOS</p>
+        <h2 style="margin:8px 0 12px 0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:36px">Publica el WOD del día y sigue a tus atletas</h2>
+        <p style="margin:0;font-size:16px;line-height:1.55;opacity:0.8">Bloques híbridos con los números de cada socio, simulacros cronometrados desde una tablet y liga entre boxes. Desde 49,99 € al mes; para tus socios, gratis.</p>
+      </div>
+      <a href="WebBoxes.dc.html" style="justify-self:end;height:54px;padding:0 24px;border-radius:14px;background:#FF5A1F;color:#0C0D10;font-weight:800;font-size:15px;display:flex;align-items:center">Pedir una demo</a>
+    </div>
+  </section>
+
+  <section id="faq" style="max-width:820px;margin:0 auto;padding:0 32px 70px 32px;display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0 0 8px 0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:32px">Preguntas frecuentes</h2>
+    <sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:18px 20px">
+        <p style="margin:0;font-size:16px;font-weight:700">{{q.p}}</p>
+        <p style="margin:6px 0 0 0;font-size:14px;line-height:1.55;color:{{textDim}}">{{q.r}}</p>
+      </div>
+    </sc-for>
+  </section>
+
+  <footer style="border-top:1px solid {{border}}">
+    <div style="max-width:1200px;margin:0 auto;padding:28px 32px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:{{textDim}}">
+      <span>© 2026 Argos · Hecho en Madrid</span>
+      <span style="display:flex;gap:18px"><a href="WebPrivacidad.dc.html">Privacidad</a><a href="WebPrivacidad.dc.html">Términos</a><a href="WebCuenta.dc.html">Eliminar mi cuenta</a><a href="WebAyuda.dc.html">Contacto</a></span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  renderVals() {
+    const P = palette(this.props.theme);
+    const t1 = 'background:' + P.highlightBg + ';color:' + P.highlightText + ';';
+    const t2 = 'background:' + P.successBg + ';color:' + P.accent2 + ';';
+    const funciones = [
+      { tag: 'CrossFit', t: 'WODs oficiales por músculo', d: 'Elige división y grupos musculares, y te proponemos Girls, Hero u Open que encajan.', tagStyle: t1 },
+      { tag: 'Hyrox', t: 'Prepara tu carrera', d: 'Un plan que mira tus estaciones débiles y tu ritmo de carrera.', tagStyle: t1 },
+      { tag: 'Fuerza', t: 'Rutinas para el gimnasio', d: 'Full body, torso-pierna, push, pull. Ajusta el peso en cada serie y detecta tus récords.', tagStyle: t1 },
+      { tag: 'Running', t: 'Mapa, fotos y récords', d: 'Graba tus carreras, comparte la foto con tu ruta y lleva la cuenta de tus zapatillas.', tagStyle: t2 },
+      { tag: 'Reloj', t: 'Análisis de cada sesión', d: 'Qué hiciste bien y qué mejorar, con tu pulso, ritmo y zonas.', tagStyle: t2 },
+      { tag: 'Comunidad', t: 'Corre con gente cerca', d: 'Encuentra corredores de tu nivel, chatea y lanza desafíos a tus amigos.', tagStyle: t2 }
+    ];
+    const plan = (o) => ({ ...o, items: o.items.map((t) => ({ t })) });
+    const planes = [
+      plan({ nombre: 'GRATIS', precio: '0 €', sub: 'Todas las funciones, para siempre', cardStyle: 'background:' + P.surface + ';border:2px solid ' + P.accent + ';color:' + P.text + ';',
+        items: ['WODs, generador y biblioteca sin límite', 'Carreras con GPS y planes de 0 a maratón y Hyrox', 'Análisis de cada sesión con tu reloj', 'Nutrición según tu entrenamiento', 'Comunidad, retos y ligas', 'Anuncios discretos solo en la comunidad'] }),
+      plan({ nombre: 'PRO', precio: '2,99 €/mes', sub: 'o 19,99 €/año · solo estético', cardStyle: 'background:' + P.ink + ';border:2px solid #C6FF3D;color:#FFFFFF;',
+        items: ['Sin anuncios', 'Temas de color', 'Iconos de la app', 'Skins de avatar exclusivas', 'Marcos para tus tarjetas de carrera', 'Ninguna función de pago: todo lo demás es igual'] }),
+      plan({ nombre: 'BOX', precio: 'Desde 49,99 €/mes', sub: 'Starter 49,99 € · Hyrox 79 € · socios gratis', cardStyle: 'background:' + P.surface + ';border:1px solid ' + P.border + ';color:' + P.text + ';',
+        items: ['Panel para coaches, horario y reservas', 'WOD del día con los números de cada socio', 'Cobros, tarifas y retención', 'Competiciones entre boxes', 'Pro incluido para todos los socios'] })
+    ];
+    const faq = [
+      { p: '¿De verdad es todo gratis?', r: 'Sí. Todas las funciones de entrenamiento son gratis y sin límites. Pro solo quita los anuncios y desbloquea temas, iconos y skins. Argos se paga con los boxes que la usan.' },
+      { p: '¿Funciona con mi reloj?', r: 'Sí con Samsung Health, Health Connect, Apple Salud, Garmin, Polar, Coros y Suunto.' },
+      { p: '¿Mis datos de salud se venden?', r: 'No. Se guardan cifrados en la UE y puedes descargarlos o borrarlos cuando quieras.' },
+      { p: '¿Puedo usarla sin hacer CrossFit?', r: 'Claro: hay modo fuerza para el gimnasio y planes de carrera desde cero.' }
+    ];
+    return { ...P, funciones, planes, faq };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Calculadora de discos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden"><div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px"><a href="SesionFuerza.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Calculadora de discos</h1></div></div><div style="flex:1;overflow:auto;padding:6px 20px 20px 20px;display:flex;flex-direction:column;gap:12px">
+  <div style="flex-shrink:0;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;">
+    <p style="margin:0 0 8px 0;font-size:12px;font-weight:700;color:{{textDim}}">Ejercicio</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ejs}}" as="e" hint-placeholder-count="4"><button onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="{{e.st}}height:34px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">{{e.t}}</button></sc-for></div>
+    <p style="margin:12px 0 8px 0;font-size:12px;font-weight:700;color:{{textDim}}">Porcentaje de tu 1RM ({{rm}})</p>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px"><sc-for list="{{pcts}}" as="p" hint-placeholder-count="6"><button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.st}}height:38px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">{{p.t}}</button></sc-for></div>
+    <p style="margin:12px 0 8px 0;font-size:12px;font-weight:700;color:{{textDim}}">Barra</p>
+    <div style="display:flex;gap:6px"><sc-for list="{{barras}}" as="b" hint-placeholder-count="3"><button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="{{b.st}}flex:1;height:34px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">{{b.t}}</button></sc-for></div>
+  </div>
+  <div style="flex-shrink:0;background:#0C0D10;color:#FFFFFF;border-radius:18px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><p style="margin:0;font-size:12px;opacity:0.7">Peso objetivo</p><p style="margin:2px 0 0 0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:40px">{{total}}</p></div><p style="margin:0;font-size:12px;opacity:0.7;text-align:right">{{exacto}}</p></div>
+    <p style="margin:14px 0 8px 0;font-size:12px;font-weight:800;color:#C6FF3D">EN CADA LADO</p>
+    <div style="display:flex;align-items:center;gap:3px;height:90px">
+      <span style="width:46px;height:8px;background:#9AA0AA;border-radius:2px"></span>
+      <sc-for list="{{discos}}" as="d" hint-placeholder-count="3"><span style="{{d.st}}border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#0C0D10;writing-mode:vertical-rl">{{d.kg}}</span></sc-for>
+      <span style="width:10px;height:22px;background:#9AA0AA;border-radius:2px"></span><span style="flex:1;height:8px;background:#9AA0AA;border-radius:2px"></span>
+    </div>
+    <p style="margin:8px 0 0 0;font-size:13px">{{lista}}</p>
+  </div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ej: 'Sentadilla', pct: 80, barra: 20 }; }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const RM = { 'Sentadilla': 105, 'Peso muerto': 140, 'Clean': 82.5, 'Press': 57.5 };
+    const chip = (on) => on ? 'background:' + P.text + ';color:' + P.bg + ';border:none;' : 'background:' + P.bg + ';color:' + P.text + ';border:1px solid ' + P.border + ';';
+    const ejs = Object.keys(RM).map(t => ({ t, on: t === this.state.ej ? 'true' : 'false', st: chip(t === this.state.ej), pick: () => this.setState({ ej: t }) }));
+    const pcts = [60, 70, 75, 80, 85, 90].map(p => ({ t: p + '%', on: p === this.state.pct ? 'true' : 'false', st: chip(p === this.state.pct), pick: () => this.setState({ pct: p }) }));
+    const barras = [[20, 'Hombre 20 kg'], [15, 'Mujer 15 kg'], [10, 'Técnica 10 kg']].map(([kg, t]) => ({ t, on: kg === this.state.barra ? 'true' : 'false', st: chip(kg === this.state.barra), pick: () => this.setState({ barra: kg }) }));
+    const exact = RM[this.state.ej] * this.state.pct / 100;
+    const target = Math.round(exact / 2.5) * 2.5;
+    let lado = Math.max(0, (target - this.state.barra) / 2);
+    const DISC = [[25, '#E0452B', 86], [20, '#3A6FE0', 80], [15, '#F2C230', 72], [10, '#3FA34D', 62], [5, '#F4F4F0', 50], [2.5, '#E0452B', 40], [1.25, '#9AA0AA', 32]];
+    const out = [];
+    for (const [kg, col, h] of DISC) { while (lado + 1e-9 >= kg) { out.push({ kg: String(kg).replace('.', ','), st: 'width:' + (kg >= 10 ? 16 : 11) + 'px;height:' + h + 'px;background:' + col + ';' }); lado -= kg; } }
+    const fmt = n => String(n).replace('.', ',');
+    return { ...P, ejs, pcts, barras, discos: out, rm: fmt(RM[this.state.ej]) + ' kg',
+      total: fmt(target) + ' kg', exacto: 'Exacto: ' + fmt(exact.toFixed(1)) + ' kg · redondeado a 2,5',
+      lista: out.length ? out.map(d => d.kg).join(' + ') + ' kg por lado' : 'Solo la barra' };
+  }
+}
+</script>
+</body>
+</html>

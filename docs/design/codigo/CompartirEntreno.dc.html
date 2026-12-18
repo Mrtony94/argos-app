@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Publicar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden">
+  <div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px">
+    <a href="Comunidad.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div style="flex:1"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Publicar</h1><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">Martes 15 dic · Box Vallecas</p></div>
+  </div>
+  <div style="flex:1;overflow:auto;padding:4px 20px 20px 20px;display:flex;flex-direction:column;gap:10px">
+
+    <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:{{successBg}};color:{{accent2}};flex-shrink:0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span style="font-size:13px;font-weight:700">Hiciste check-in en la clase de las 19:00 (18:57)</span>
+    </div>
+
+    <p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">¿De qué clase es?</p>
+    <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+      <sc-for list="{{clases}}" as="c" hint-placeholder-count="5">
+        <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.rowStyle}}">
+          <span style="{{c.horaStyle}}">{{c.hora}}</span>
+          <span style="{{c.midStyle}}"><b style="{{c.tituloStyle}}">{{c.titulo}}</b><span style="{{c.detStyle}}">{{c.detalle}}</span></span>
+          <span style="{{c.tagStyle}}">{{c.tag}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Añade a la publicación</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0">
+      <sc-for list="{{extras}}" as="e" hint-placeholder-count="8"><button onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="{{e.style}}">{{e.label}}</button></sc-for>
+    </div>
+
+    <sc-if value="{{verCompis}}" hint-placeholder-val="{{true}}">
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+        <p style="margin:0;font-size:12px;color:{{textDim}}">Estaban en tu clase. Toca para etiquetarlos.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{compis}}" as="m" hint-placeholder-count="6"><button onClick="{{m.pick}}" style="{{m.style}}">{{m.nombre}}</button></sc-for></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{verSens}}" hint-placeholder-val="{{false}}">
+      <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+        <p style="margin:0;font-size:12px;color:{{textDim}}">¿Cómo te sentó? (también cuenta para tu carga)</p>
+        <div style="display:flex;gap:6px"><sc-for list="{{sensaciones}}" as="x" hint-placeholder-count="4"><button onClick="{{x.pick}}" style="{{x.style}}">{{x.label}}</button></sc-for></div>
+      </div>
+    </sc-if>
+
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:12px 14px;flex-shrink:0">
+      <p style="margin:0;font-size:14px;line-height:1.5">{{texto}}<span style="display:inline-block;width:2px;height:16px;background:{{accent}};vertical-align:-3px;margin-left:2px"></span></p>
+    </div>
+
+    <p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Así se verá</p>
+    <div style="background:{{surface}};border:1px solid {{border}};border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+      <div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#FF5A1F;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">A</span><div><p style="margin:0;font-size:14px;font-weight:800">Alex Martín</p><p style="margin:1px 0 0 0;font-size:12px;color:{{textDim}}">{{prevMeta}}</p></div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{prevChips}}" as="p" hint-placeholder-count="3"><span style="{{p.style}}">{{p.label}}</span></sc-for></div>
+      <sc-if value="{{prevResultado}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;justify-content:space-between;align-items:center;background:{{surface2}};border-radius:12px;padding:10px 12px"><span style="font-size:13px;color:{{textDim}}">{{prevDet}}</span><b style="font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:900;font-size:22px">{{prevScore}}</b></div>
+      </sc-if>
+      <sc-if value="{{prevPizarra}}" hint-placeholder-val="{{true}}">
+        <div style="background:#1E2A22;color:#EAF2E4;border-radius:12px;padding:10px 12px;font-family:'Archivo',sans-serif;font-size:13px;line-height:1.5;border:4px solid #8A6A45"><b>FRAN</b> · 21-15-9<br>Thruster 43/30 · Pull-up<br><span style="opacity:0.7">Cap 10:00 · Coach Marta</span></div>
+      </sc-if>
+      <p style="margin:0;font-size:12px;color:{{textDim}}">{{prevCon}}</p>
+    </div>
+
+    <p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Quién lo ve</p>
+    <div style="display:flex;gap:4px;padding:4px;border-radius:14px;background:{{surface2}};flex-shrink:0"><sc-for list="{{audiencias}}" as="a" hint-placeholder-count="3"><button onClick="{{a.pick}}" style="{{a.style}}">{{a.label}}</button></sc-for></div>
+    <button onClick="{{toggleCopiar}}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:12px 14px;cursor:pointer;font-family:inherit;color:{{text}};text-align:left;flex-shrink:0">
+      <span><b style="font-size:14px">Dejar que copien el WOD</b><br><span style="font-size:12px;color:{{textDim}}">Otros lo añaden a su plan con un toque</span></span>
+      <span style="{{copTrack}}width:46px;height:28px;border-radius:99px;position:relative;flex-shrink:0"><span style="{{copThumb}}position:absolute;top:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF"></span></span>
+    </button>
+  </div>
+  <div style="padding:12px 20px 22px 20px;border-top:1px solid {{border}};background:{{bg}}">
+    <a href="Comunidad.dc.html" style="background:{{accent}};color:{{ink}};height:54px;border-radius:16px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:0.02em">{{cta}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { clase: 'c19', extras: ['resultado', 'compis', 'pizarra', 'pr'], compis: ['sara', 'marcos'], sens: 'duro', aud: 'box', copiar: true };
+  }
+  renderVals() {
+    const P = palette(this.props.theme);
+    const s = this.state;
+    const toggle = (arr, v) => arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v];
+    const clasesDef = {
+      c07: { hora: '07:00', titulo: 'Hyrox · Coach Iván', detalle: 'No fuiste', tag: '', score: '', det: '', fue: false },
+      c0930: { hora: '09:30', titulo: 'Fuerza · Back squat 5×3', detalle: 'No fuiste', tag: '', score: '', det: '', fue: false },
+      c19: { hora: '19:00', titulo: 'WOD Fran · Coach Marta', detalle: 'Fuiste · tu resultado 7:42 RX', tag: 'Fuiste', score: '7:42', det: 'Fran · RX · thrusters 43 kg', fue: true },
+      run: { hora: '07:12', titulo: 'Carrera de la mañana', detalle: 'Desde tu reloj · 4,8 km a 5:11', tag: 'Reloj', score: '4,8 km', det: 'Rodaje · 5:11 /km · 24:53', fue: true },
+      c2030: { hora: '20:30', titulo: 'Open box', detalle: 'Apuntado · empieza en 1 h', tag: 'Luego', score: '', det: '', fue: false }
+    };
+    const clases = Object.entries(clasesDef).map(([id, c]) => {
+      const on = s.clase === id;
+      return {
+        hora: c.hora, titulo: c.titulo, detalle: c.detalle, tag: c.tag, on,
+        rowStyle: 'display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;color:' + P.text + ';background:' + P.surface + ';' + (on ? 'border:2px solid ' + P.accent + ';' : 'border:1px solid ' + P.border + ';') + (c.fue || on ? '' : 'opacity:0.7;'),
+        horaStyle: "font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:900;font-size:16px;width:50px;",
+        midStyle: 'flex:1;display:flex;flex-direction:column;gap:1px;min-width:0;',
+        tituloStyle: 'font-size:14px;', detStyle: 'font-size:12px;color:' + P.textDim + ';',
+        tagStyle: c.tag ? 'height:22px;padding:0 8px;border-radius:999px;font-size:10px;font-weight:800;display:flex;align-items:center;' + (c.tag === 'Fuiste' ? 'background:' + P.successBg + ';color:' + P.accent2 + ';' : 'background:' + P.surface2 + ';color:' + P.textDim + ';') : 'display:none;',
+        pick: () => this.setState({ clase: id })
+      };
+    });
+    const extrasDef = [['resultado', 'Resultado y pesos'], ['compis', 'Compañeros de clase'], ['pizarra', 'Pizarra del coach'], ['pr', 'Récord'], ['foto', 'Foto o vídeo'], ['sens', 'Sensaciones'], ['reto', 'Sumar al reto'], ['coach', 'Etiquetar al coach']];
+    const extras = extrasDef.map(([id, label]) => {
+      const on = s.extras.includes(id);
+      return { label: (on ? '✓ ' : '+ ') + label, on, style: 'height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;' + (on ? 'background:' + P.text + ';color:' + P.bg + ';border:1px solid ' + P.text + ';' : 'background:' + P.surface + ';color:' + P.text + ';border:1px solid ' + P.border + ';'), pick: () => this.setState({ extras: toggle(s.extras, id) }) };
+    });
+    const compisDef = [['sara', 'Sara G.'], ['marcos', 'Marcos R.'], ['diego', 'Diego L.'], ['paula', 'Paula N.'], ['ivan', 'Iván C.'], ['lucia', 'Lucía G.']];
+    const compis = compisDef.map(([id, nombre]) => {
+      const on = s.compis.includes(id);
+      return { nombre, style: 'height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;' + (on ? 'background:' + P.accent2 + ';color:' + P.textOnAccent2 + ';border:1px solid ' + P.accent2 + ';' : 'background:' + P.surface2 + ';color:' + P.text + ';border:1px solid ' + P.border + ';'), pick: () => this.setState({ compis: toggle(s.compis, id) }) };
+    });
+    const sensaciones = [['facil', 'Fácil'], ['bien', 'Bien'], ['duro', 'Duro'], ['limite', 'Al límite']].map(([id, label]) => ({ label, style: 'flex:1;height:34px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;' + (s.sens === id ? 'background:' + P.accent + ';color:' + P.ink + ';border:none;' : 'background:' + P.surface2 + ';color:' + P.text + ';border:none;'), pick: () => this.setState({ sens: id }) }));
+    const audiencias = [['box', 'Mi box'], ['seg', 'Seguidores'], ['todos', 'Todos']].map(([id, label]) => ({ label, style: 'flex:1;height:36px;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;' + (s.aud === id ? 'background:' + P.surface + ';color:' + P.text + ';' : 'background:transparent;color:' + P.textDim + ';'), pick: () => this.setState({ aud: id }) }));
+    const c = clasesDef[s.clase];
+    const has = (x) => s.extras.includes(x);
+    const nombres = compisDef.filter(([id]) => s.compis.includes(id)).map(([, n]) => n.split(' ')[0]);
+    const chipSt = (k) => 'height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;' + ({ off: 'background:' + P.surface2 + ';color:' + P.textDim + ';', ok: 'background:' + P.successBg + ';color:' + P.accent2 + ';', hot: 'background:' + P.highlightBg + ';color:' + P.highlightText + ';', dark: 'background:#0C0D10;color:#C6FF3D;' })[k];
+    const prevChips = [];
+    prevChips.push({ label: s.clase === 'run' ? 'Carrera' : 'Clase ' + c.hora, style: chipSt('off') });
+    if (s.clase === 'c19' && has('resultado')) prevChips.push({ label: 'RX', style: chipSt('ok') });
+    if (s.clase === 'c19' && has('pr')) prevChips.push({ label: 'Récord personal', style: chipSt('hot') });
+    if (has('reto')) prevChips.push({ label: 'Reto de diciembre', style: chipSt('dark') });
+    if (has('sens')) prevChips.push({ label: { facil: 'Fácil', bien: 'Bien', duro: 'Duro', limite: 'Al límite' }[s.sens], style: chipSt('off') });
+    let con = [];
+    if (has('compis') && nombres.length && s.clase !== 'run') con.push('Con ' + nombres.join(', '));
+    if (has('coach') && s.clase !== 'run') con.push('Coach Marta etiquetada');
+    if (has('foto')) con.push('1 foto');
+    const audTxt = { box: 'Box Vallecas', seg: 'tus seguidores', todos: 'todo el mundo' }[s.aud];
+    return {
+      ...P,
+      clases, extras, compis, sensaciones, audiencias,
+      verCompis: has('compis') && s.clase !== 'run',
+      verSens: has('sens'),
+      texto: s.clase === 'c19' ? 'Fran por debajo de 8 por primera vez. La de 15 se me hizo eterna.' : (s.clase === 'run' ? 'Rodaje suave antes del trabajo.' : 'Escribe algo sobre la clase…'),
+      prevMeta: 'Ahora · ' + (s.clase === 'run' ? 'Carrera · Retiro' : c.titulo),
+      prevChips,
+      prevResultado: has('resultado') && !!c.score,
+      prevScore: c.score, prevDet: c.det,
+      prevPizarra: has('pizarra') && s.clase === 'c19',
+      prevCon: con.length ? con.join(' · ') : 'Solo tu publicación',
+      copTrack: 'background:' + (s.copiar ? P.accent2 : P.trackOff) + ';', copThumb: s.copiar ? 'left:21px;' : 'left:3px;',
+      toggleCopiar: () => this.setState({ copiar: !s.copiar }),
+      cta: s.clase === 'c2030' ? 'Publicar al acabar la clase' : 'Publicar para ' + audTxt
+    };
+  }
+}
+</script>
+</body>
+</html>

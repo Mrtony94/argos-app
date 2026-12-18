@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Argos — Notificaciones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+[style*="overflow:auto"] > *,[style*="overflow: auto"] > *{flex-shrink:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:{{bg}};font-family:'Schibsted Grotesk',sans-serif;color:{{text}};display:flex;flex-direction:column;overflow:hidden"><div style="padding:20px 20px 10px 20px;display:flex;align-items:center;gap:14px"><a href="Comunidad.dc.html" aria-label="Volver" style="width:40px;height:40px;border-radius:12px;background:{{surface}};border:1px solid {{border}};display:flex;align-items:center;justify-content:center;color:{{text}};flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div style="flex:1;min-width:0"><h1 style="margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-0.01em;font-weight:800;font-size:21px">Notificaciones</h1><p style="margin:2px 0 0 0;font-size:12px;color:{{textDim}}">5 sin leer</p></div></div><div style="flex:1;overflow:auto;padding:4px 20px 20px 20px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;gap:6px;flex-shrink:0"><span style="background:#0C0D10;color:#C6FF3D;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">Todas</span><span style="background:{{surface2}};color:{{textDim}};display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">Mi box</span><span style="background:{{surface2}};color:{{textDim}};display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">Comunidad</span><span style="background:{{surface2}};color:{{textDim}};display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap">Pagos</span></div><div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:14px 16px;flex-shrink:0;border:2px solid {{accent}};"><div style="display:flex;gap:10px;align-items:center"><span style="flex:1"><b style="font-size:14px">Plaza libre en la de 20:30</b><br><span style="font-size:12px;color:{{textDim}}">Eres el primero de la lista de espera · te quedan 11 min</span></span><a href="ReservarClase.dc.html" style="height:38px;padding:0 12px;border-radius:10px;background:{{accent}};color:{{ink}};font-size:13px;font-weight:800;display:flex;align-items:center">Aceptar</a></div></div><p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Hoy</p><div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:0 14px;flex-shrink:0"><a href="ClaseHilo.dc.html" style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;color:{{text}}"><span style="width:36px;height:36px;border-radius:50%;background:#0C0D10;color:#C6FF3D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">M</span><span style="flex:1;min-width:0"><span style="font-size:14px;line-height:1.45;font-weight:700;">Coach Marta te ha felicitado por tu Fran</span><br><span style="font-size:12px;color:{{textDim}}">«Muy bien esas dominadas, a por el sub 7»</span></span><span style="font-size:11px;color:{{textFaint}};white-space:nowrap">20:41</span></a><a href="ClaseHilo.dc.html" style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid {{border}};color:{{text}}"><span style="width:36px;height:36px;border-radius:50%;background:#7AB8FF;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">S</span><span style="flex:1;min-width:0"><span style="font-size:14px;line-height:1.45;">Sara G. y 13 más chocaron tu resultado</span><br><span style="font-size:12px;color:{{textDim}}">Clase de las 19:00 · Fran</span></span><span style="font-size:11px;color:{{textFaint}};white-space:nowrap">20:30</span></a><a href="Comunidad.dc.html" style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid {{border}};color:{{text}}"><span style="width:36px;height:36px;border-radius:50%;background:#E8B021;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">D</span><span style="flex:1;min-width:0"><span style="font-size:14px;line-height:1.45;">Diego L. comentó tu publicación</span><br><span style="font-size:12px;color:{{textDim}}">«Mis antebrazos no van a volver a ser los mismos»</span></span><span style="font-size:11px;color:{{textFaint}};white-space:nowrap">20:22</span></a><a href="RetoPatrocinado.dc.html" style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid {{border}};color:{{text}}"><span style="width:36px;height:36px;border-radius:50%;background:#FF5A1F;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">K</span><span style="flex:1;min-width:0"><span style="font-size:14px;line-height:1.45;">El reto de diciembre va al 74 %</span><br><span style="font-size:12px;color:{{textDim}}">Has sumado 21 wall balls hoy</span></span><span style="font-size:11px;color:{{textFaint}};white-space:nowrap">19:58</span></a></div><p style="margin:6px 0 0 2px;font-size:13px;font-weight:800;color:{{textDim}}">Ayer</p><div style="background:{{surface}};border:1px solid {{border}};border-radius:16px;padding:0 14px;flex-shrink:0"><a href="InscripcionEvento.dc.html" style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;color:{{text}}"><span style="width:36px;height:36px;border-radius:50%;background:#7AB8FF;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">S</span><span style="flex:1;min-width:0"><span style="font-size:14px;line-height:1.45;">Sara aceptó ser tu pareja en el simulacro</span><br><span style="font-size:12px;color:{{textDim}}">Su parte está pagada · Sáb 19 dic, 9:40</span></span><span style="font-size:11px;color:{{textFaint}};white-space:nowrap">21:10</span></a><a href="AvisosBox.dc.html" style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid {{border}};color:{{text}}"><span style="width:36px;height:36px;border-radius:50%;background:#C6FF3D;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">B</span><span style="flex:1;min-width:0"><span style="font-size:14px;line-height:1.45;">Box Vallecas publicó un aviso</span><br><span style="font-size:12px;color:{{textDim}}">Horario de Navidad: cerramos el 25 y el 1</span></span><span style="font-size:11px;color:{{textFaint}};white-space:nowrap">12:05</span></a><a href="RegaloReferidos.dc.html" style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid {{border}};color:{{text}}"><span style="width:36px;height:36px;border-radius:50%;background:#18C29C;color:#0C0D10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">J</span><span style="flex:1;min-width:0"><span style="font-size:14px;line-height:1.45;">Javier T. ha ido a su clase de prueba</span><br><span style="font-size:12px;color:{{textDim}}">Le invitaste tú · si se apunta, os toca el mes a mitad de precio</span></span><span style="font-size:11px;color:{{textFaint}};white-space:nowrap">09:40</span></a></div><a href="Ajustes.dc.html" style="font-size:13px;font-weight:700;color:{{accent}};flex-shrink:0">Elegir qué notificaciones recibo ›</a></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"],"section":"Tema"}}'>
+function palette(theme) {
+  if (theme !== 'dark') {
+    return {
+      bg: '#F5F6F8', surface: '#FFFFFF', surface2: '#EEF0F3', text: '#0F1115', textDim: '#4E5562', textFaint: '#636A77',
+      border: '#E3E6EB', trackOff: '#D3D7DE', borderDashed: '#C9CED6', navBg: '#FFFFFF', navBorder: '#E3E6EB',
+      highlightBg: '#FFEDE3', highlightText: '#A8420F', successBg: '#E6F4D7', barMuted: '#D3D7DE',
+      accent: '#FF5A1F', accent2: '#4D6B00', ink: '#0C0D10', textOnAccent2: '#FFFFFF', thumb: '#FFFFFF',
+      mapBg: '#E9EDE4', mapRoad: '#FFFFFF', mapPark: '#CFE5C0', mapWater: '#BFD9EE', route: '#FF5A1F'
+    };
+  }
+  return {
+    bg: '#0C0D10', surface: '#16181D', surface2: '#1F2228', text: '#F3F4F6', textDim: '#A6ABB5', textFaint: '#8A909B',
+    border: '#2A2E36', trackOff: '#2F333C', borderDashed: '#3B404A', navBg: '#121418', navBorder: '#23262D',
+    highlightBg: '#241A13', highlightText: '#F2B48C', successBg: '#1A2412', barMuted: '#3A3F49',
+    accent: '#FF5A1F', accent2: '#C6FF3D', ink: '#0C0D10', textOnAccent2: '#0C0D10', thumb: '#FFFFFF',
+    mapBg: '#15181C', mapRoad: '#262A31', mapPark: '#17251A', mapWater: '#142230', route: '#FF5A1F'
+  };
+}
+
+
+
+class Component extends DCLogic {
+  renderVals() {
+    const P = palette(this.props.theme);
+    const dark = this.props.theme === 'dark';
+    return { ...P, themeName: this.props.theme || 'light', danger: dark ? '#FF6B6B' : '#C62828', dangerBg: dark ? '#2A1515' : '#FDECEC', warnBg: dark ? '#2B2410' : '#FFF4D6', warnText: dark ? '#F2C94C' : '#8A5A00' };
+  }
+}
+</script>
+</body>
+</html>
