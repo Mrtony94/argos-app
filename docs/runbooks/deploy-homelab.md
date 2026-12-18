@@ -91,7 +91,46 @@ con uso real ~8,5 GB y ~4 GB en swap (páginas frías, se dejan). Headroom real 
 |---|---|
 | Firewall geo-ES | ✅ hecho |
 | Fase A RAM (topes) | ✅ hecho |
-| Acceso de ejecución (SSH) | ⛔ pendiente de Antonio |
-| Decisión ADR-0010 (LXC vs VM, observabilidad) | ⛔ pendiente de Antonio |
-| Crear contenedor + desplegar | ⛔ pendiente |
+| Acceso de ejecución (SSH) | ✅ hecho (clave `argos_claude` en root@.90) |
+| Decisión LXC vs VM | ✅ **LXC** (pendiente formalizar ADR-0010) |
+| Crear contenedor + desplegar núcleo | ✅ hecho y verificado (2026-12-18) |
+| Observabilidad (GlitchTip/Umami) | ⛔ diferida (falta RAM) |
+| Build/despliegue `web` | ⛔ pendiente (build pesado) |
+| Edge Functions | ⛔ diferido (falta `main/`, ver requests/db-backend) |
+| DNS/túnel Cloudflare + proxy | ⛔ pendiente |
 | Backups + restauración probada | ⛔ pendiente (criterio de salida) |
+
+---
+
+## Lo que quedó DESPLEGADO y verificado (2026-12-18)
+
+**Contenedor:** Proxmox nodo .90 → **CT108 `argos`**, LXC unprivileged + Docker (overlayfs),
+Debian 13, 4 GB/2 GB swap, 2 vCPU, disco 25 GB (local-lvm), **IP 192.168.0.150**, `onboot=1`,
+`keyctl=1,nesting=1`. `vm.swappiness` del nodo bajado a 10. Stack en `/opt/argos` (copia del
+repo), secretos en `/opt/argos/infra/compose/.env` (600).
+
+**Servicios arriba** (perfil recortado): `db` (healthy), `kong` (healthy), `meta` (healthy),
+`auth`, `rest`, `realtime`, `storage`, `imgproxy`, `analytics_placeholder`. **Diferidos:**
+`functions` (parado), `web`, `glitchtip-*`, `umami-*`. Huella ~600 MB; nodo con ~4 GB
+MemAvailable tras arrancar. Migraciones 1-7 aplicadas; `api` expone 5 vistas; RLS en 8 tablas;
+hook `private.custom_access_token_hook` presente; 2 cron jobs de privacidad. API verificada por
+Kong: `auth/v1/health` 200, `storage/v1/status` 200, `rest/v1/` 200 con la anon key, esquemas
+privados no expuestos.
+
+### Bootstrap que el compose NO hace solo (aplicado a mano; scriptar — ver requests/devops §Hallazgos)
+Tras `docker compose up -d db` (healthy) y aplicar migraciones:
+1. `ALTER ROLE supabase_auth_admin|authenticator|supabase_storage_admin|supabase_admin WITH PASSWORD '<POSTGRES_PASSWORD>'`.
+2. Reasignar propiedad de las funciones del esquema `auth` a `supabase_auth_admin` (bucle
+   `alter function ... owner to supabase_auth_admin`) **antes** de arrancar `auth`.
+3. Renderizar `infra/kong/kong.yml` sustituyendo `${ANON_KEY}`/`${SERVICE_ROLE_KEY}` por los
+   valores reales (sed/envsubst) y dejarlo en **644** antes de arrancar `kong`.
+Luego `docker compose up -d kong auth rest realtime storage imgproxy meta`.
+
+### Persistencia / reinicio
+Contenedores con `restart: unless-stopped`, Docker habilitado, CT con `onboot=1` → sobreviven a
+reinicio del nodo. `functions` quedó parado a propósito (no se auto-reiniciará hasta el próximo `up`).
+
+### Pendiente para cerrar Etapa 0
+DNS+proxy (api.argos → Kong; argos → web), build de `web`, GlitchTip (criterio de salida de
+errores, bloqueado por RAM), backups cifrados al NAS + ensayo de restauración, y formalizar
+**ADR-0010** (LXC recortado + observabilidad diferida).

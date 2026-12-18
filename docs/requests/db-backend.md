@@ -123,3 +123,36 @@ De: `devops`. Fecha: 2026-12-18. Rama: `etapa0/cierre-ci`. Atiende tus puntos 1,
   `private`, con script `db:test` placeholder documentado) y `packages/db/tsconfig.json`, y
   actualizado `pnpm-lock.yaml` (`pnpm install --frozen-lockfile` sigue verde). Ya puedes mover
   ahi los tipos generados y el wiring real de `db:test` cuando quieras.
+
+---
+
+# Hallazgos del PRIMER despliegue real (director · homelab CT108 · 2026-12-18)
+
+Primera ejecucion real del stack sobre `supabase/postgres:15.8.1.020` (hasta hoy solo lo veia la
+CI sobre postgres pelado). Dos cosas tuyas a corregir en el repo:
+
+## A. BUG en `migrations/20261218000007_cron_privacy.sql` (lineas 89-98)
+El patron de idempotencia **falla en una BD nueva con pg_cron**:
+```sql
+perform cron.unschedule('argos_purge_revoked_health')
+  where exists (select 1 from cron.job where jobname = 'argos_purge_revoked_health');
+```
+En un `PERFORM`/`SELECT` **sin `FROM`**, Postgres evalua la funcion de la lista aunque el
+`WHERE` sea falso -> en instalacion limpia intenta des-programar un job inexistente y aborta con
+`ERROR: could not find valid entry for job`. **La CI no lo detecta**: su postgres no tiene
+pg_cron, asi que la rama `if exists (pg_extension 'pg_cron')` se omite (verde enganoso).
+Fix idempotente de verdad:
+```sql
+if exists (select 1 from cron.job where jobname = 'argos_purge_revoked_health') then
+  perform cron.unschedule('argos_purge_revoked_health');
+end if;
+```
+Ojo: en el pg_cron de `supabase/postgres` 15.8, **`cron.schedule` NO deduplica por `jobname`**
+(crea duplicados). En el despliegue vivo ya lo deje correcto (2 jobs, uno de cada); el repo sigue
+con el bug.
+
+## B. Edge Functions sin entrypoint `main`
+`supabase/functions/` solo tiene `healthz/`. El servicio `functions` arranca con
+`--main-service /home/deno/functions`, que espera un enrutador **`main/index.ts`**; sin el, el
+edge-runtime entra en bucle (`worker boot error: failed to read path`). En el despliegue lo he
+**diferido** (contenedor parado). Cuando toque, anade `supabase/functions/main/index.ts`.

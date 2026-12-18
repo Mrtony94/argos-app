@@ -201,3 +201,38 @@ Windows **no he instalado Storybook**; dejo configuración y stories listas en
 3. Opcional: publicar `storybook-static` como artefacto.
 
 No cambia el stack: Storybook es solo herramienta de revisión del DS.
+
+---
+
+# Hallazgos del PRIMER despliegue real (director · homelab CT108 · 2026-12-18)
+
+He desplegado el núcleo de Supabase en el nodo .90 (CT108 `argos`, LXC+Docker, IP 192.168.0.150,
+perfil recortado: GlitchTip/Umami diferidos). Funciona y está verificado, pero el compose/kong
+**no bootstrapean solos** un `supabase/postgres` nuevo: tuve que aplicar a mano 3 arreglos. Para
+que el despliegue sea **reproducible**, conviene scriptarlos (p. ej. `infra/compose/bootstrap.sh`
+idempotente que corra tras `up -d db`) o integrarlos en el compose:
+
+1. **Contraseñas de roles de servicio.** `supabase/postgres` crea `supabase_auth_admin`,
+   `authenticator`, `supabase_storage_admin` pero **no** les fija la contraseña = `POSTGRES_PASSWORD`
+   (solo `supabase_admin`). Resultado: auth/rest/storage caen con *password authentication failed*.
+   Fix: tras el init, `ALTER ROLE <rol> WITH PASSWORD :pw` para esos tres (+ `supabase_admin`).
+2. **Propiedad de funciones del esquema `auth`.** La imagen pre-crea `auth.uid()/jwt()/role()`
+   con otro propietario; GoTrue (como `supabase_auth_admin`) no puede `create or replace` →
+   *must be owner of function uid*. Fix: reasignar la propiedad de las funciones de `auth` a
+   `supabase_auth_admin` antes de arrancar GoTrue.
+3. **`infra/kong/kong.yml` no sustituye `${ANON_KEY}`/`${SERVICE_ROLE_KEY}`.** Kong 2.8.1 no
+   expande esos placeholders, y además el contenedor recibe `SUPABASE_ANON_KEY` (nombre distinto).
+   Resultado: Kong registra el literal y toda petición da *Invalid authentication credentials*.
+   Fix: renderizar `kong.yml` con las claves reales al desplegar (envsubst/sed), **manteniéndolo
+   644** (el usuario `kong` del contenedor no es root y no puede leer un 600). Alternativa:
+   pasar a sintaxis Kong `${{VAR}}` con nombres de env que coincidan.
+
+Extras menores:
+- GoTrue avisa *DEPRECATION NOTICE* por `GOTRUE_JWT_DEFAULT_GROUP_NAME` y
+  `GOTRUE_JWT_ADMIN_GROUP_NAME` (no soportadas) — quitar del compose cuando puedas.
+- Sugerencia: poner `profiles: [observabilidad]` a `glitchtip-*`/`umami-*` para que el arranque
+  normal los excluya y se activen con `--profile observabilidad` cuando haya RAM.
+- Falta por cablear (no bloquean el núcleo): build de la imagen `web` (pesada, diferida),
+  DNS/túnel Cloudflare + proxy hacia Kong, y backups cifrados al NAS + ensayo de restauración.
+
+Detalle operativo completo en `docs/runbooks/deploy-homelab.md`.
