@@ -272,3 +272,17 @@ Sugerencias para el repo: documentar la limitación de DSM en `infra/backup/READ
 `run-backup.sh` versionado; opcional, soportar en `backup.sh` un transporte `cat`-ssh o activar
 el servicio rsync del NAS si se prefiere rsync. Nota: la clave **privada** age NO vive en el CT
 (se custodia en la máquina de Antonio); solo se devuelve para restaurar y se borra después.
+
+## Copia off-site de backups por nodo remoto Tailscale (ADR-0011, 2026-12-18)
+
+Antonio decidió (ADR-0011) añadir una copia off-site a un **nodo remoto unido a la tailnet**
+(opción auto-alojada; se descartó la nube). **Bloqueado por hardware**: hace falta un equipo
+(Raspberry Pi + disco o mini-NAS) colocado en otra ubicación física y unido a Tailscale.
+
+Cuando exista el equipo:
+- Ampliar `infra/backup/run-backup.sh` con un **2.º destino** (IP Tailscale del nodo remoto),
+  mismo transporte `cat`-sobre-ssh (o rsync si ese nodo lo permite), con su propia retención.
+- ACL de Tailscale mínima: solo el host/puerto que use el backup.
+- **Probar la restauración desde el off-site** y registrarla en `docs/runbooks/restore.md`.
+
+Hasta entonces el backup sigue siendo solo al NAS (destino único, RAID0).

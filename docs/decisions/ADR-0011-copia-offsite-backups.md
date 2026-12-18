@@ -1,9 +1,9 @@
 # ADR-0011: Copia off-site de backups (regla 3-2-1)
 
-- Estado: **Propuesta** (pendiente de decisión de Antonio)
+- Estado: **Aceptada** (2026-12-18)
 - Fecha: 2026-12-18
 - Decididor: Tony (propietario del proyecto)
-- Revisa / matiza: ADR-0006 (copias de seguridad en Synology NAS); afecta a ADR-0001 (todo auto-alojado) según la opción elegida
+- Revisa / matiza: ADR-0006 (copias de seguridad en Synology NAS). **No toca ADR-0001**: la opción elegida (nodo remoto por Tailscale) sigue siendo 100 % auto-alojada.
 
 ## Contexto
 
@@ -82,7 +82,20 @@ No se recomienda la opción 2 como única medida (no es off-site).
 - Trabajo de implementación: ampliar `run-backup.sh` con el 2.º destino + retención, y (opción 3)
   provisionar el nodo remoto o (opción 4) configurar `rclone`. Se asignará a `devops`.
 
-## Pendiente de decisión
+## Decisión tomada (2026-12-18)
 
-Antonio elige **qué off-site** (opción 3 vs 4, y si se añade ya la opción 1 como 2.º soporte). Al
-decidir, esta ADR pasa a **Aceptada** con la opción elegida y se abre la tarea de implementación.
+Antonio elige la **opción 3: nodo remoto por Tailscale** como copia off-site. Se mantiene así el
+principio de ADR-0001 (todo auto-alojado); se descarta la opción 4 (nube) por eso. La **opción 1**
+(disco externo rotado) queda como mejora opcional de 2.º soporte, no decidida aquí.
+
+Implementación (asignada a `devops`, **bloqueada por hardware**):
+
+1. Conseguir y colocar un equipo barato (Raspberry Pi + disco, o mini-NAS) **en otra ubicación
+   física** (p. ej. casa de un familiar) y unirlo a la tailnet existente ([[tailscale]]), con su
+   ACL mínima (solo el puerto/host que necesita el backup).
+2. Ampliar `infra/backup/run-backup.sh` con un **2.º destino** (el nodo remoto por su IP Tailscale),
+   mismo transporte `cat`/`ssh`, con su propia retención.
+3. **Probar la restauración desde la copia off-site** (no solo desde el NAS) y registrarla en
+   `docs/runbooks/restore.md`.
+
+Hasta tener ese equipo, el off-site no existe todavía: el backup sigue siendo solo al NAS.

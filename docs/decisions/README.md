@@ -15,4 +15,4 @@ Formato: Estado · Fecha · Contexto · Decisión · Consecuencias · Alternativ
 | [0008](ADR-0008-modelo-acceso-datos.md) | Modelo de acceso a datos (`api`, RPC, Edge Functions, idempotencia, multi-box) | Aceptada |
 | [0009](ADR-0009-decisiones-seguridad-etapa0.md) | Decisiones de seguridad de la Etapa 0 (2FA, captcha, retención, dudas de BD) | Aceptada |
 | [0010](ADR-0010-lxc-recortado-observabilidad-diferida.md) | Despliegue en LXC recortado + observabilidad diferida (revisa 0001) | Aceptada |
-| [0011](ADR-0011-copia-offsite-backups.md) | Copia off-site de backups, regla 3-2-1 (revisa 0006) | Propuesta |
+| [0011](ADR-0011-copia-offsite-backups.md) | Copia off-site de backups: nodo remoto por Tailscale, regla 3-2-1 (revisa 0006) | Aceptada |
