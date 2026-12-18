@@ -1,8 +1,10 @@
 # Runbook de restauracion desde el Synology NAS — Argos
 
-> **Estado: PENDIENTE DE PRUEBA REAL.** Criterio de salida de la Etapa 0 (ADR-0006): esta
-> restauracion debe ejecutarse de verdad y marcarse como probada antes de cerrar la etapa.
-> Procedimiento asociado al backup `infra/backup/backup.sh` y a `infra/backup/README.md`.
+> **Estado: PROCEDIMIENTO VALIDADO EN LOCAL (2026-12-18).** El ciclo
+> backup -> cifrado (age) -> descifrado -> restauracion -> verificacion (puerta RLS) se ha
+> ejecutado de verdad en el homelab (CT108; ver registro abajo). **Falta** el ensayo con el
+> transporte real al NAS (rsync/SSH puerto 33) para cerrar del todo el criterio de salida de la
+> Etapa 0 (ADR-0006). Procedimiento asociado al backup `infra/backup/backup.sh` y a `infra/backup/README.md`.
 
 ## Objetivo
 
@@ -75,7 +77,8 @@ rm -rf /tmp/restore
 
 | Fecha | Copia restaurada | Resultado | RTO | RPO | Notas |
 |---|---|---|---|---|---|
-| _(pendiente)_ | | | | | Primera prueba real para cerrar la Etapa 0 |
+| 2026-12-18 | 20261218T174510Z | **OK** | 1 s | ~0 (BD recien desplegada, sin datos) | Ensayo **local** en CT108 (sin NAS aun). Verificado: 6 esquemas (`api,app,billing,community,health,private`), 5 vistas en `api`, 8 tablas con RLS, hook `private.custom_access_token_hook` presente; **puerta RLS OK**. 9 avisos no fatales de `pg_restore` (extensiones `pg_cron`/`pgsodium`/`vault` ligadas a la BD `postgres`; `transaction_timeout` por cliente pg17 vs server pg15 -> conviene fijar `postgresql-client-15`). Clave privada age custodiada fuera del CT. |
+| _(pendiente)_ | | | | | Ciclo completo con transporte al NAS (rsync/SSH) |
 
 ## Riesgos
 

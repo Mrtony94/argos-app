@@ -236,3 +236,19 @@ Extras menores:
   DNS/túnel Cloudflare + proxy hacia Kong, y backups cifrados al NAS + ensayo de restauración.
 
 Detalle operativo completo en `docs/runbooks/deploy-homelab.md`.
+
+## Hallazgos del ensayo de backup/restauración (2026-12-18)
+
+El ciclo de `infra/backup/backup.sh` + `docs/runbooks/restore.md` se ha probado de verdad en
+CT108 (dump cifrado con age + restauración en BD limpia + puerta RLS OK). Dos cosas a corregir:
+
+1. **Finales de línea CRLF en los `.sh` desplegados.** La copia del repo en el contenedor llegó
+   con CRLF (working-tree Windows vía tar), y `backup.sh` falló en `set -o pipefail` (`\r` invalida
+   la opción). Fix: el bootstrap/deploy debe normalizar a LF (`sed -i 's/\r$//'` o `.gitattributes`
+   con `*.sh text eol=lf`). Afecta a cualquier script que se despliegue así.
+2. **Fijar `postgresql-client-15` para backup/restore.** Se usó el cliente pg17 (el que trae
+   Debian 13) contra un servidor pg15; funciona, pero el dump incluye `SET transaction_timeout`
+   que pg15 no conoce y da avisos. Mejor instalar `postgresql-client-15` en el entorno de backup.
+
+No bloquean: el backup cifrado y la restauración funcionan. La clave **pública** age está en el
+`.env` del CT (`BACKUP_ENCRYPTION_KEY`); la **privada** se custodia fuera del homelab.
