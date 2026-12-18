@@ -33,10 +33,10 @@ funcionan con menos fricción en VM) con Docker Compose.
 
 - El trabajo del subagente `devops` se reescribe por completo (provisión de VM,
   Docker Compose, proxy, backups) respecto al spec orientado a cloud.
-- **Riesgo abierto (RAM):** el nodo Proxmox `.90` tiene 15 GB ya sobre-comprometidos
-  (incidente OOM del 2026-12-13). Argos necesita ~6-8 GB para su VM. Debe confirmarse
-  en el checkpoint de `devops` que la VM dispone de ~8 GB o que se aloja en un nodo
-  con holgura. Si no, hay que recortar componentes o ampliar RAM.
+- **RAM — decidido (2026-12-18):** la VM de Argos se crea con **8 GB**. El nodo `.90`
+  tiene 15 GB ya sobre-comprometidos (OOM del 2026-12-13), así que es un ajuste justo; si
+  se queda corta, **se ampliará el hardware más adelante** (no se recortan componentes por
+  ahora). `devops` lo refleja en el runbook de despliegue y vigila el consumo real.
 - La disponibilidad y el mantenimiento (parches, certificados, backups) pasan a ser
   responsabilidad propia, no de un proveedor.
 - La observabilidad "desde el primer día" (requisito del spec) se cumple con alternativas
