@@ -65,7 +65,7 @@ Referencias: `docs/architecture/monorepo.md`, `docs/architecture/overview.md`,
   hay claves en el código o en el repo.
 - Build con caché de Turborepo.
 - Flujo de **build local de APK** documentado (`expo prebuild` + Gradle o `eas build
-  --local`); la publicación en tiendas queda para una etapa posterior (ADR-0007).
+--local`); la publicación en tiendas queda para una etapa posterior (ADR-0007).
 
 ## 6. Checkpoints que `devops` debe confirmar
 
@@ -179,3 +179,25 @@ mis carpetas.
 ## 6. Edge Functions
 He dejado `supabase/functions/healthz/index.ts` (sonda sin BD ni secretos) como estructura
 mínima para el servicio `functions`. Las funciones de terceros/webhooks son Etapa 1.
+---
+
+# Petición de `design-system` — Storybook y CI del catálogo (Etapa 0)
+
+De: `design-system`. Fecha: 2026-12-18.
+Afecta a: `.github/` (CI) y dependencias del workspace.
+
+El design system (`@argos/ui`) ya trae su catálogo escrito: Storybook (web) y el componente
+`Catalog` para la pantalla oculta `/_catalog` de la app. Para no cargar el arranque en
+Windows **no he instalado Storybook**; dejo configuración y stories listas en
+`packages/ui/.storybook/` y `packages/ui/stories/Catalog.stories.tsx`.
+
+1. **Instalar las devDependencies de Storybook** en `packages/ui` (framework Vite):
+   `storybook`, `@storybook/react-vite`, `@storybook/addon-essentials`,
+   `@storybook/addon-a11y` (+ `vite` y `@vitejs/plugin-react` si faltan). Los scripts
+   `storybook` y `build-storybook` ya están en `packages/ui/package.json`.
+2. **CI:** añadir `pnpm --filter @argos/ui build-storybook` como verificación de que el
+   catálogo compila. El resto del paquete (`lint`/`typecheck`/`test`/`build`) ya pasa en
+   verde hoy (40 tests, incluido el chequeo de contraste AA).
+3. Opcional: publicar `storybook-static` como artefacto.
+
+No cambia el stack: Storybook es solo herramienta de revisión del DS.
