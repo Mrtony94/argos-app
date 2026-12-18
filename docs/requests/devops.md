@@ -128,3 +128,54 @@ exportaciones, accesos a salud y cambios de rol.
 ## 7. Telemetría sin PII
 GlitchTip con `beforeSend` que elimina cuerpos, cabeceras sensibles y campos personales/
 clínicos; Umami sin cookies ni identificadores personales. Lo verificaré en revisión de PR.
+
+---
+
+# Petición de `db-backend` (Etapa 0 · Cimientos)
+
+De: `db-backend`. Fecha: 2026-12-18.
+Contexto: he creado el esquema base en `supabase/migrations/` (roles, esquemas privados +
+`api`, RLS, hook de acceso, cifrado de salud, auditoría, cron de privacidad) y tests pgTAP.
+
+## 1. Glob de pgTAP en CI (confirmación)
+Confirmo la petición de `security-privacy`: amplía el paso pgTAP de `.github/workflows/ci.yml`
+de `supabase/tests/*.sql` a **`supabase/tests/**/*.sql`** para que se ejecuten tanto
+`supabase/tests/security/*` como `supabase/tests/db/*` (mis tests a nivel de datos).
+
+## 2. Imagen de la base en el job `db-tests` (importante)
+Hoy el job usa `postgres:15`, que **no** trae `pgtap` ni las extensiones de Supabase
+(`pgsodium`, `pg_cron`, `postgis`). Consecuencias:
+- **Mis migraciones ya aplican sobre `postgres:15`**: he puesto guardas (las extensiones, el
+  cron y la clave pgsodium solo se crean si están disponibles; si no, se omiten con `notice`).
+  El paso "Aplicar migraciones" y la "Puerta RLS" deben seguir **verdes** sin cambios.
+- **Pero los tests pgTAP no pueden correr** en `postgres:15`: el `create extension pgtap`
+  falla. Para activar la puerta pgTAP real necesito que `db-tests` use una imagen con pgTAP
+  (p. ej. una imagen `supabase/postgres` o una `postgres:15` con `pgtap` instalado). Si usas
+  `supabase/postgres`, además se ejercita el cifrado de salud y el cron (mejor cobertura).
+- Si por ahora prefieres no cambiar la imagen, deja los tests pgTAP como **spec ejecutable**
+  (son tolerantes: se omiten si falta pgTAP/esquema). Dímelo y lo documento así.
+
+## 3. GoTrue — variables del hook de acceso (ADR-0008)
+El hook está en `private.custom_access_token_hook(event jsonb)`. Añade al servicio `auth`
+del compose y a `.env.example` (solo nombres):
+```
+GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_ENABLED=true
+GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_URI=pg-functions://postgres/private/custom_access_token_hook
+```
+No necesita secretos nuevos. El claim inyectado es `box_roles` (ver `packages/db/README.md`).
+
+## 4. Confirmación de nombres de esquema
+Uso exactamente los esquemas que vigila `infra/ci/rls-check.sql`: `app, health, billing,
+community, private` (+ `api`). No hay esquemas privados con otro nombre.
+
+## 5. Paquete `@argos/db` (scaffolding + lockfile)
+He dejado `packages/db/` como **documentación** (sin `package.json`) para **no romper
+`pnpm install --frozen-lockfile`** del job `quality`. Cuando quieras, scaffoldea el paquete
+`@argos/db` (con su `package.json`, `tsconfig`, y una tarea `db:test` que aplique migraciones
++ corra pgTAP) y **actualiza `pnpm-lock.yaml`**; entonces moveré ahí los tipos generados y el
+wiring de `db:test`. No lo hago yo porque el lockfile y `pnpm-workspace.yaml` están fuera de
+mis carpetas.
+
+## 6. Edge Functions
+He dejado `supabase/functions/healthz/index.ts` (sonda sin BD ni secretos) como estructura
+mínima para el servicio `functions`. Las funciones de terceros/webhooks son Etapa 1.
