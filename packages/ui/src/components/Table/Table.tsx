@@ -1,3 +1,4 @@
+"use client";
 // Table — web (DOM). Componente pensado para paneles (web). En móvil hay una
 // alternativa apilada en `Table.native.tsx`.
 import { useArgosTheme } from "../../theme/ThemeProvider.js";

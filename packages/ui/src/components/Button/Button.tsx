@@ -1,3 +1,4 @@
+"use client";
 // Button — implementación web (DOM). Metro usa `Button.native.tsx`; tsc y webpack, este.
 import type { CSSProperties } from "react";
 import { useArgosTheme } from "../../theme/ThemeProvider.js";

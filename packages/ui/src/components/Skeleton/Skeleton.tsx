@@ -1,3 +1,4 @@
+"use client";
 // Skeleton — web (DOM). Requiere `skeletonKeyframesCss` en la hoja global.
 import type { CSSProperties } from "react";
 import { useArgosTheme } from "../../theme/ThemeProvider.js";

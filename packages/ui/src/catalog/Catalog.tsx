@@ -1,3 +1,4 @@
+"use client";
 // Catálogo navegable — web (DOM). Lo consume Storybook y cualquier página de revisión.
 // Muestra todos los componentes base en el esquema dado, en estado normal y deshabilitado.
 import { useState, type ReactNode } from "react";

@@ -1,3 +1,4 @@
+"use client";
 // KPI — web (DOM).
 import { useArgosTheme } from "../../theme/ThemeProvider.js";
 import type { KPIProps } from "./KPI.types.js";

@@ -1,3 +1,4 @@
+"use client";
 // Card / DarkCard — web (DOM).
 import type { CSSProperties } from "react";
 import { darkColors } from "../../tokens.js";

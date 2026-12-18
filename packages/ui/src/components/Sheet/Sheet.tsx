@@ -1,3 +1,4 @@
+"use client";
 // Sheet — alternativa web (diálogo anclado abajo). El Sheet es un componente de móvil;
 // en web se muestra como diálogo modal inferior para no romper la importación.
 import type { CSSProperties } from "react";

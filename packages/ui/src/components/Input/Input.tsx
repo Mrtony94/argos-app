@@ -1,3 +1,4 @@
+"use client";
 // Input — web (DOM).
 import { useId, type CSSProperties } from "react";
 import { useArgosTheme } from "../../theme/ThemeProvider.js";

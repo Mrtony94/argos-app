@@ -1,3 +1,4 @@
+"use client";
 // @argos/ui — contexto de tema compartido (web y móvil). Solo depende de React.
 //
 // Los componentes base leen los colores del esquema activo con `useArgosTheme()`,

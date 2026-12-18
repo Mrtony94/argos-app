@@ -1,3 +1,4 @@
+"use client";
 // EmptyState — web (DOM).
 import { useArgosTheme } from "../../theme/ThemeProvider.js";
 import { Button } from "../Button/Button.js";

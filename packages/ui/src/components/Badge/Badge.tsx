@@ -1,3 +1,4 @@
+"use client";
 // Badge — web (DOM).
 import type { CSSProperties } from "react";
 import { useArgosTheme } from "../../theme/ThemeProvider.js";
