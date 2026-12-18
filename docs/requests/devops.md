@@ -77,3 +77,54 @@ Referencias: `docs/architecture/monorepo.md`, `docs/architecture/overview.md`,
 
 > Si algo de esta lista choca con una restricción real del homelab, páralo y anótalo como
 > ADR para que lo decida Antonio (no lo resuelvas en silencio).
+
+---
+
+# Petición de `security-privacy` (Etapa 0 · Cimientos)
+
+De: `security-privacy`. Fecha: 2026-12-18.
+Fuente: `docs/security/hardening.md`, `docs/security/threat-model.md`,
+`docs/security/privacy.md`.
+
+## 1. CI: ejecutar mis tests de seguridad (importante)
+El paso pgTAP de `.github/workflows/ci.yml` recorre **`supabase/tests/*.sql`**, que **no**
+incluye `supabase/tests/security/`. Amplía el glob a **`supabase/tests/**/*.sql`** (o añade
+`supabase/tests/security/*.sql`) para que se ejecuten. Mis tests son **tolerantes** (se omiten
+con `\gset`/`\if` si aún no hay tablas), así que no romperán la CI mientras tanto.
+
+## 2. Puertas de CI (ampliar las existentes)
+- **Secretos:** `gitleaks` en repo y pre-commit (ya previsto) + **escaneo del paquete
+  compilado** de web y app buscando patrones de clave secreta (`service_role`, `JWT_SECRET`,
+  secretos de webhook) → el build falla si aparecen.
+- **Revisión de dependencias semanal:** Dependabot/Renovate + analizador de paquetes
+  maliciosos (Socket o similar) + CodeQL por PR.
+- **OWASP ZAP** sobre la web en staging (puerta Etapa 1): hallazgos altos bloquean.
+
+## 3. Cabeceras de seguridad (web / proxy)
+CSP estricta (orígenes: `self`, `api.argos.mrtony.net`, GlitchTip, Umami), HSTS,
+`frame-ancestors`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`;
+cookies de sesión `HttpOnly`/`Secure`/`SameSite`; publicar `security.txt`.
+
+## 4. Límites de peticiones y 2FA (GoTrue/Kong)
+- Rate limit en login/registro/recuperación (por IP y por cuenta) y en Edge Functions/webhooks.
+- 2FA (TOTP) **obligatorio** en GoTrue para `owner`, `coach`, `staff` y `admin`; reautenticación
+  (AAL2) en acciones sensibles.
+- Captcha en login/registro/recuperación — **ver duda abierta** sobre Cloudflare Turnstile vs.
+  alternativa auto-alojable (`threat-model.md` §7); necesito decisión del director.
+
+## 5. Secretos y runbooks
+- `.env.example` solo con nombres (ya previsto); `service_role`/`JWT_SECRET` nunca con prefijo
+  `NEXT_PUBLIC_`/`EXPO_PUBLIC_`.
+- Crear `docs/runbooks/rotate-keys.md` (rotación < 30 min, ensayo por etapa) y un runbook de
+  **incidencias** (flags de apagado, notificación AEPD < 72 h). *(Las escribes tú; yo aporto
+  el contenido de seguridad si lo necesitas, pero `docs/runbooks/` no es mi carpeta.)*
+- Copias de seguridad **cifradas** al NAS y restauración probada (ya en tus checkpoints):
+  confirma el cifrado del dump (requisito del contrato de encargado).
+
+## 6. Alertas de seguridad a Telegram (ADR-0005)
+Enrutar a Telegram los eventos del spec §8: picos de login fallido, 401/403, rechazos de RLS,
+exportaciones, accesos a salud y cambios de rol.
+
+## 7. Telemetría sin PII
+GlitchTip con `beforeSend` que elimina cuerpos, cabeceras sensibles y campos personales/
+clínicos; Umami sin cookies ni identificadores personales. Lo verificaré en revisión de PR.
