@@ -252,3 +252,23 @@ CT108 (dump cifrado con age + restauración en BD limpia + puerta RLS OK). Dos c
 
 No bloquean: el backup cifrado y la restauración funcionan. La clave **pública** age está en el
 `.env` del CT (`BACKUP_ENCRYPTION_KEY`); la **privada** se custodia fuera del homelab.
+
+## Transporte de backup al NAS resuelto (2026-12-18) — formalizar en repo
+
+El NAS (Synology DSM 7.4) **bloquea rsync y sftp/scp por SSH** (el `ssh` con comandos de shell
+sí funciona; `rsync --server` y el subsistema sftp dan *Permission denied / subsystem failed*).
+Por eso `infra/backup/backup.sh` (rama rsync) **no sirve contra este NAS**. Solución operativa en
+CT108, **pendiente de llevar al repo**:
+
+- Nuevo wrapper `infra/backup/run-backup.sh`: ejecuta `backup.sh` con `BACKUP_NAS_DEST` **local**
+  (`/opt/argos/backups`) y luego sube el último stamp al NAS por **`cat`-sobre-ssh**
+  (`ssh … "cat > dest/fichero" < local`), crea el dir remoto y aplica retención en el NAS.
+- Clave SSH dedicada `/root/.ssh/argos_nas` en CT108, autorizada en el NAS (`Tony@192.168.0.20:33`)
+  **restringida con `from="192.168.0.150"`**; destino `/volume1/docker/argos-backups` (chmod 700).
+- Cron: `/etc/cron.d/argos-backup` → `30 3 * * *` ejecuta `run-backup.sh` a `/var/log/argos-backup.log`.
+- Ciclo completo (backup→NAS→descarga→descifrado→restauración→puerta RLS) **probado OK**.
+
+Sugerencias para el repo: documentar la limitación de DSM en `infra/backup/README.md`; añadir
+`run-backup.sh` versionado; opcional, soportar en `backup.sh` un transporte `cat`-ssh o activar
+el servicio rsync del NAS si se prefiere rsync. Nota: la clave **privada** age NO vive en el CT
+(se custodia en la máquina de Antonio); solo se devuelve para restaurar y se borra después.
