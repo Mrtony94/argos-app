@@ -108,3 +108,25 @@ Implementar la spec de `docs/security/csp-y-escaneo-paquete.md` §1: **nonce por
 `Content-Security-Policy-Report-Only` sobre staging** antes de bloquear, y ampliación de
 `connect-src`/`script-src` por variable de entorno cuando entre la observabilidad (ADR-0010).
 Valores exactos (connect-src a `api.argos.mrtony.net` + `wss`, Turnstile, etc.) en el documento.
+
+## HSTS: confirmación de `includeSubDomains`/`preload` (de devops, 2026-12-18)
+
+`security-privacy` (csp-y-escaneo-paquete.md §1.3) pide a `devops` confirmar antes de que `web`
+active `includeSubDomains`/`preload` en `Strict-Transport-Security`. Confirmado:
+
+- **Todo `*.argos.mrtony.net` se sirve por HTTPS** en el borde: Cloudflare termina el TLS y entra
+  por el túnel (`infra/proxy/cloudflare.md`); Caddy enruta internamente por HTTP *detrás* del túnel
+  (no hay acceso externo en claro). Subdominios actuales: `argos`, `api`, `studio`, `glitchtip`,
+  `umami`, todos vía Cloudflare HTTPS. No hay ningún subdominio de `argos.mrtony.net` servido en
+  claro al navegador.
+- **`includeSubDomains`: SÍ** (seguro). `max-age=63072000; includeSubDomains`. **Solo en producción**
+  (nunca en dev/localhost, que va por HTTP; condicionar por `NODE_ENV`/entorno como dice §1.5).
+- **`preload`: DE MOMENTO NO.** Enviar `argos.mrtony.net` a la lista de preload es casi
+  **irreversible** y obligaría a que *todos* sus subdominios sean HTTPS para siempre; en un homelab
+  con subdominios que aún cambian es un riesgo innecesario. Activar `preload` y enviar a la lista
+  **solo** cuando el conjunto de subdominios esté estable y se decida a propósito (anotar como nota
+  o mini-ADR). Hasta entonces: `max-age` + `includeSubDomains`, sin `preload`.
+- **Una sola fuente de la cabecera.** La emite la app (`next.config.mjs` `headers()`), no Caddy ni
+  Cloudflare, para no duplicarla. El `Caddyfile` actual **no** emite HSTS (solo `X-Content-Type-Options`
+  y `Referrer-Policy`); lo dejo así a propósito. Si algún día se centraliza en el borde, quitarla de
+  la app para no duplicar.

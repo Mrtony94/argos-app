@@ -40,3 +40,37 @@ implementación **React Native** (ficheros `.native.tsx`). Para montarlo en `app
   componentes base en normal y deshabilitado. Es el criterio de «hecho» del DS en móvil.
 
 Todo texto que pasas a los componentes debe venir ya traducido desde `@argos/i18n`.
+
+---
+
+# Petición de `devops` — escaneo de secretos del APK en el build local (Etapa 0)
+
+De: `devops`. Fecha: 2026-12-18.
+Referencias: `docs/security/csp-y-escaneo-paquete.md` §2.4, ADR-0007,
+`infra/scripts/scan-apk.sh`, `infra/scripts/README.md`.
+
+El APK se construye **en local** (ADR-0007), así que el CI de GitHub no lo produce
+y su puerta de secretos del paquete no puede vivir en `.github/workflows/`. He
+dejado la herramienta lista en `devops`:
+
+- `infra/scripts/scan-apk.sh <ruta.apk>` — descomprime el APK y pasa **gitleaks
+  filesystem** con `.gitleaks.package.toml` (misma config que el gate web). Si hay
+  secretos, **aborta** (exit 1).
+
+Lo que necesito de `mobile` (está en vuestra carpeta `apps/mobile/`, yo no la toco):
+
+1. En `apps/mobile/README.md`, marcar como **paso OBLIGATORIO** entre «generar el
+   APK» e «instalar por sideload»:
+   ```bash
+   infra/scripts/scan-apk.sh apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+   ```
+   No instalar/distribuir si el script sale != 0.
+2. Si añadís un script de build (p. ej. en `apps/mobile/package.json`, un `Makefile`
+   o un hook de `eas`), que **invoque** `infra/scripts/scan-apk.sh` tras el build y
+   **herede su exit code** (build falla si el escaneo falla). Así el gate es
+   equivalente a «falla el pipeline» de la web.
+3. No incrustéis secretos en `assets/` ni en variables `EXPO_PUBLIC_*`: solo la
+   anon key de Supabase y la Turnstile site key son públicas (están en la allowlist
+   de `.gitleaks.package.toml`). La `service_role`/`JWT_SECRET` jamás en la app.
+
+Textos: no aplica (sin UI nueva).

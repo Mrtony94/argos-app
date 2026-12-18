@@ -1,0 +1,138 @@
+# Argos — gitleaks para el PAQUETE COMPILADO (web .next/ y APK)
+#
+# Implementa docs/security/csp-y-escaneo-paquete.md §2.3 (denylist/allowlist de
+# security-privacy). Este fichero NO es el gate de fuente (ese es el job
+# `secrets-scan` con gitleaks-action y reglas por defecto sobre git); este es el
+# gate del ARTEFACTO que se distribuye al cliente/dispositivo.
+#
+# Uso (CI y build local de APK):
+#   gitleaks detect --no-git --source <ruta> --config .gitleaks.package.toml \
+#            --redact --exit-code 1
+#
+# Por qué un ruleset ENFOCADO y no `[extend] useDefault = true`:
+#   Los bundles de `.next/static` y el `.apk` son JavaScript MINIFICADO + binarios
+#   (dex/Hermes) con muchísimo texto de alta entropía (hashes, ids, chunks). El
+#   ruleset por defecto de gitleaks (reglas genéricas "generic-api-key" + entropía)
+#   dispara falsos positivos constantes sobre ese contenido y haría el gate ruidoso
+#   e inservible (tentación de ponerle continue-on-error). Aquí definimos SOLO
+#   patrones de ALTA señal: secretos que jamás deben acabar en el artefacto. Así el
+#   gate es determinista y de verdad bloqueante.
+
+title = "Argos — escaneo de secretos del paquete compilado"
+
+# ---------------------------------------------------------------------------
+# DENYLIST — si cualquiera de estas aparece en el artefacto, el gate FALLA.
+# ---------------------------------------------------------------------------
+
+# 1a) service_role de Supabase en claro (fuente, .env arrastrado, JSON embebido).
+[[rules]]
+id = "argos-supabase-service-role-plain"
+description = "Supabase service_role en claro (role=service_role)"
+regex = '''"role"\s*:\s*"service_role"'''
+
+# 1b) CUALQUIER JWT en el artefacto. Motivo: la codificación base64url de
+#     "role":"service_role" NO tiene un substring fijo (depende del offset del byte
+#     dentro del payload, que varía con iss/ref), así que no se puede detectar la
+#     service_role por fragmento base64 de forma fiable. En su lugar: se marca
+#     CUALQUIER JWT (3 segmentos base64url separados por puntos) como hallazgo, y la
+#     ÚNICA JWT legítima del bundle del cliente —la anon key, pública— se exime por
+#     VALOR en la allowlist (ver abajo). Así, cualquier JWT que no sea la anon key
+#     declarada (p. ej. una service_role filtrada) FALLA el gate. Es el enfoque que
+#     pide docs/security/csp-y-escaneo-paquete.md §2.3 ("permítela por patrón/valor").
+[[rules]]
+id = "argos-jwt-en-paquete"
+description = "JWT embebido en el paquete (solo se permite la anon key pública por valor)"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{6,}'''
+
+# 2) JWT_SECRET de GoTrue/PostgREST.
+[[rules]]
+id = "argos-jwt-secret"
+description = "JWT_SECRET con valor"
+regex = '''(?i)\bJWT_SECRET\b\s*[:=]\s*['"]?[^\s'"]{16,}'''
+keywords = ["jwt_secret"]
+
+# 3) SUPABASE_SERVICE_ROLE_KEY / SERVICE_ROLE_KEY por nombre + valor.
+[[rules]]
+id = "argos-service-role-key-name"
+description = "SERVICE_ROLE_KEY asignada"
+regex = '''(?i)\b(SUPABASE_)?SERVICE_ROLE_KEY\b\s*[:=]\s*['"]?[A-Za-z0-9._-]{20,}'''
+keywords = ["service_role_key"]
+
+# 4) Contraseña de Postgres: variable y cadena de conexión.
+[[rules]]
+id = "argos-postgres-password-env"
+description = "POSTGRES_PASSWORD con valor"
+regex = '''(?i)\bPOSTGRES_PASSWORD\b\s*[:=]\s*['"]?[^\s'"]{6,}'''
+keywords = ["postgres_password"]
+
+[[rules]]
+id = "argos-postgres-conn-password"
+description = "Contraseña en cadena de conexión postgres://user:pass@host"
+regex = '''postgres(?:ql)?://[^:@\s/]+:([^@\s/'"]{6,})@'''
+keywords = ["postgres://", "postgresql://"]
+
+# 5) Secretos de webhook (p. ej. Stripe `whsec_`).
+[[rules]]
+id = "argos-webhook-secret"
+description = "Secreto de webhook (whsec_)"
+regex = '''\bwhsec_[A-Za-z0-9]{16,}'''
+keywords = ["whsec_"]
+
+# 6) Turnstile SECRET key (lado servidor). Las secret keys son largas (>=30 chars
+#    tras 0x4AAAA); las SITE keys públicas son más cortas y van en la allowlist.
+[[rules]]
+id = "argos-turnstile-secret-key"
+description = "Cloudflare Turnstile secret key (lado servidor)"
+regex = '''0x4AAAA[A-Za-z0-9_-]{30,}'''
+keywords = ["0x4aaaa"]
+
+# 7) Claves privadas PEM (RSA/EC/OpenSSH/PGP/DSA o genéricas).
+[[rules]]
+id = "argos-private-key-pem"
+description = "Clave privada PEM"
+regex = '''-----BEGIN (?:RSA |EC |OPENSSH |DSA |PGP |ENCRYPTED )?PRIVATE KEY-----'''
+keywords = ["private key-----"]
+
+# 8) Tokens de proveedor (GitHub y otros de prefijo fijo).
+[[rules]]
+id = "argos-provider-tokens"
+description = "Tokens de proveedor (GitHub ghp_/gho_/ghs_/ghu_/ghr_/github_pat_, Slack xox..., OpenAI sk-, AWS AKIA)"
+regex = '''\b(gh[posur]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,}|xox[baprs]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b'''
+keywords = ["ghp_", "gho_", "ghs_", "ghu_", "ghr_", "github_pat_", "xox", "sk-", "akia"]
+
+# ---------------------------------------------------------------------------
+# ALLOWLIST — claves PÚBLICAS POR DISEÑO. NO deben bloquear el pipeline.
+#
+# La anon key de Supabase y la Turnstile *site key* viajan en el bundle del
+# cliente A PROPÓSITO (son públicas). Se permiten explícitamente para que el gate
+# no genere falsos positivos. `regexTarget = "line"` hace la exención robusta
+# aunque en el futuro se añadan reglas más amplias (p. ej. un rule de JWT genérico):
+# si la línea contiene una de estas claves públicas, nunca se reporta.
+#
+# IMPORTANTE: cuando se configuren los valores REALES, añádelos aquí por valor
+# (la anon key real y la Turnstile site key real son públicas y conocidas), para
+# cubrir también una regla genérica de JWT si algún día se habilita.
+# ---------------------------------------------------------------------------
+[allowlist]
+description = "Claves públicas por diseño (anon key Supabase + Turnstile site key): aparecen en el bundle del cliente a propósito."
+regexTarget = "line"
+regexes = [
+  # anon en claro (JSON/env): simétrico a la regla plana de service_role.
+  '''"role"\s*:\s*"anon"''',
+  # Turnstile site keys DE PRUEBA de Cloudflare (públicas y documentadas).
+  '''1x00000000000000000000AA''',
+  '''2x00000000000000000000AB''',
+  '''3x00000000000000000000FF''',
+  # Placeholders usados por el build de CI (no son secretos):
+  '''placeholder-anon-key-no-secreto''',
+  # Sentinela del autotest del gate (package-scan-selftest): anon JWT FALSO y
+  # público, role=anon, solo para demostrar que la anon key no bloquea. No es un
+  # secreto (firma e iss inventados).
+  '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJpc3MiOiJhcmdvcy1zZWxmdGVzdCIsInJvbGUiOiJhbm9uIiwiaWF0IjoxLCJleHAiOjJ9\.c2VsZnRlc3Rfc2ln''',
+  # --- AÑADIR AQUÍ el VALOR real de la anon key de Supabase cuando se configure ---
+  # (es pública por diseño; sin ella, cualquier JWT real en el bundle FALLA el gate,
+  # que es justo lo que queremos hasta declararla). Y, si hiciera falta, la site key
+  # pública real de Turnstile:
+  #   '''<anon key JWT real, p. ej. eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...>''',
+  #   '''0x4AAAAAAA<...site key pública real...>''',
+]
