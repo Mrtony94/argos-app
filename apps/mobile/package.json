@@ -1,0 +1,30 @@
+{
+  "name": "@argos/mobile",
+  "version": "0.0.0",
+  "private": true,
+  "description": "App movil de Argos (socio + modo coach). Expo / React Native. Depende de @argos/core, @argos/ui, @argos/config, @argos/i18n. STUB de bootstrap (Etapa 0).",
+  "main": "index.ts",
+  "scripts": {
+    "dev": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "prebuild": "expo prebuild",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"@argos/mobile: sin tests en el bootstrap de la Etapa 0\""
+  },
+  "dependencies": {
+    "@argos/core": "workspace:*",
+    "@argos/i18n": "workspace:*",
+    "@argos/ui": "workspace:*",
+    "expo": "~52.0.0",
+    "expo-status-bar": "~2.0.0",
+    "react": "18.3.1",
+    "react-native": "0.76.5"
+  },
+  "devDependencies": {
+    "@argos/config": "workspace:*",
+    "@types/react": "~18.3.12",
+    "typescript": "^5.7.2"
+  }
+}

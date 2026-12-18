@@ -1,0 +1,137 @@
+name: CI
+
+# Puertas de la Etapa 0 (ADR-0001..0008): calidad + seguridad (RLS y secretos).
+# Objetivo: < 15 min con cache de Turborepo y pnpm.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  # --- Puerta de secretos (gitleaks) ----------------------------------------
+  secrets-scan:
+    name: Puerta de secretos (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # --- Calidad: lint, typecheck, test, build (con cache de Turborepo) --------
+  quality:
+    name: Lint · Typecheck · Test · Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Instalar Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Cache de Turborepo
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test (Vitest)
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  # --- Puertas de base de datos: RLS + pgTAP --------------------------------
+  db-tests:
+    name: DB · Puerta RLS + pgTAP
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: argos_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: argos_test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar cliente de Postgres
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Aplicar migraciones (si las hay)
+        run: |
+          shopt -s nullglob
+          migs=(supabase/migrations/*.sql)
+          if [ ${#migs[@]} -eq 0 ]; then
+            echo "Sin migraciones todavia (Etapa 0 temprana): se omite. La puerta se activa cuando db-backend las anada."
+          else
+            for f in "${migs[@]}"; do
+              echo "Aplicando $f"
+              psql -v ON_ERROR_STOP=1 -f "$f"
+            done
+          fi
+
+      - name: Puerta RLS (ninguna tabla privada sin RLS)
+        run: psql -v ON_ERROR_STOP=1 -f infra/ci/rls-check.sql
+
+      - name: pgTAP (placeholder hasta que db-backend anada tests)
+        run: |
+          shopt -s nullglob
+          tests=(supabase/tests/*.sql)
+          if [ ${#tests[@]} -eq 0 ]; then
+            echo "Sin tests pgTAP todavia: placeholder OK (no falla)."
+          else
+            psql -v ON_ERROR_STOP=1 -c "create extension if not exists pgtap;"
+            for t in "${tests[@]}"; do
+              echo "pgTAP: $t"
+              psql -v ON_ERROR_STOP=1 -f "$t"
+            done
+          fi

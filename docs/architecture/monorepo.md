@@ -14,22 +14,23 @@ argos/
   packages/
     core/              # reglas de negocio puras + esquemas Zod + errores. Sin side effects.
     ui/                # design system (tokens, componentes, accesibilidad, modo oscuro)
+    i18n/              # textos y claves de traduccion (reservado desde el dia uno)
     config/            # tsconfig / eslint / prettier compartidos
   supabase/
     migrations/        # esquema, RLS, RPC, vistas api
     functions/         # Edge Functions (Deno)
     tests/             # pgTAP (seguridad y RLS)
     seed.sql
-  docker/              # docker-compose self-hosted (Supabase + GlitchTip + Umami) y Dockerfiles
+  infra/               # stack self-hosted: compose (Supabase + GlitchTip + Umami), proxy, Dockerfile web, backup
   .github/             # workflows de CI (puertas de seguridad) y plantillas
   docs/
   CLAUDE.md
 ```
 
-> **Nota de reconciliación con el spec.** El spec nombra `infra/` (devops) y paquetes extra
-> (`packages/db`, `packages/i18n`, `packages/recognition`). Esta tarea de cimientos usa
-> `docker/` para el stack auto-alojado y fija el núcleo mínimo (`core`, `ui`, `config`). Los
-> paquetes adicionales se añaden en sus etapas. Ver «dudas para el director» en el informe.
+> **Decisión de layout (Antonio).** Se usa **`infra/`** (nombre del spec) para el stack
+> auto-alojado. Paquetes iniciales: `core`, `ui`, `config` e **`i18n`** (reservado desde el
+> día uno, porque todo texto visible es clave de traducción). `packages/db` y
+> `packages/recognition` se añaden en sus etapas.
 
 ## 2. Nombres de paquetes
 
@@ -37,6 +38,7 @@ argos/
 |---------|-----------|------------|
 | `packages/core` | `@argos/core` | nada (puro) |
 | `packages/ui` | `@argos/ui` | `@argos/core` |
+| `packages/i18n` | `@argos/i18n` | nada (solo textos) |
 | `packages/config` | `@argos/config` | nada (solo configs) |
 | `apps/mobile` | `@argos/mobile` | `@argos/core`, `@argos/ui`, `@argos/config` |
 | `apps/web` | `@argos/web` | `@argos/core`, `@argos/ui`, `@argos/config` |

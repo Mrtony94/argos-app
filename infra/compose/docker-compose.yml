@@ -1,0 +1,333 @@
+# =============================================================================
+# Argos — stack auto-alojado (ADR-0001). NO SE EJECUTA EN CI NI EN EL REPO.
+# Andamiaje de la Etapa 0: define los servicios; el aprovisionamiento real (VM Proxmox,
+# arranque, certificados) lo hace Tony en el homelab (ver infra/README.md).
+#
+# Variante LIGERA para homelab con RAM limitada (ADR-0001/0003): se OMITEN los servicios
+# pesados del compose oficial de Supabase (analytics/logflare, vector, supavisor). Si en el
+# futuro hay holgura de RAM se pueden anadir (nueva ADR / checkpoint).
+#
+# Variables: se leen de un fichero .env (creado a partir de la plantilla raiz /.env.example).
+# NINGUN secreto en el repo (CLAUDE.md, ADR-0002).
+# =============================================================================
+
+name: argos
+
+services:
+  # ---------------------------------------------------------------------------
+  # Postgres 15 + PostGIS + pg_cron + Vault (base de datos y Vault de secretos)
+  # ---------------------------------------------------------------------------
+  db:
+    # Imagen de Supabase (incluye las extensiones del ecosistema; PostGIS/pg_cron/vault
+    # se habilitan por migracion en db-backend). Fijar el tag exacto en el despliegue.
+    image: supabase/postgres:15.8.1.020
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXP: ${JWT_EXPIRY}
+    command:
+      - postgres
+      - -c
+      - config_file=/etc/postgresql/postgresql.conf
+      # pg_cron necesita precargarse; la base de datos a la que apunta se fija por migracion.
+      - -c
+      - shared_preload_libraries=pg_cron,pg_stat_statements
+      - -c
+      - cron.database_name=${POSTGRES_DB}
+    volumes:
+      - ./volumes/db/data:/var/lib/postgresql/data
+      # Las migraciones (esquemas privados + api + RLS) las aporta db-backend en supabase/.
+      - ../../supabase/migrations:/docker-entrypoint-initdb.d/migrations:ro
+    ports:
+      - "5432:5432" # solo exponer en la red interna del homelab / tras firewall
+
+  # ---------------------------------------------------------------------------
+  # Kong — API gateway. Publica Auth/REST/Realtime/Storage/Functions bajo
+  # api.argos.mrtony.net (ADR-0004). Config declarativa en infra/kong/kong.yml.
+  # ---------------------------------------------------------------------------
+  kong:
+    image: kong:2.8.1
+    restart: unless-stopped
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /home/kong/kong.yml
+      KONG_DNS_ORDER: LAST,A,CNAME
+      KONG_PLUGINS: request-transformer,cors,key-auth,acl,basic-auth
+      KONG_NGINX_PROXY_PROXY_BUFFER_SIZE: 160k
+      KONG_NGINX_PROXY_PROXY_BUFFERS: 64 160k
+      SUPABASE_ANON_KEY: ${ANON_KEY}
+      SUPABASE_SERVICE_KEY: ${SERVICE_ROLE_KEY}
+      DASHBOARD_USERNAME: ${DASHBOARD_USERNAME}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD}
+    volumes:
+      - ../kong/kong.yml:/home/kong/kong.yml:ro
+    ports:
+      - "${KONG_HTTP_PORT:-8000}:8000"
+      - "${KONG_HTTPS_PORT:-8443}:8443"
+    depends_on:
+      analytics_placeholder: { condition: service_started }
+
+  # Servicio ficticio solo para ordenar dependencias sin logflare (variante ligera).
+  analytics_placeholder:
+    image: hello-world
+    restart: "no"
+
+  # ---------------------------------------------------------------------------
+  # GoTrue — autenticacion (JWT). Hook de acceso (custom access token) para cachear
+  # el rol/box en el JWT lo configura db-backend (ADR-0008 §multi-box).
+  # ---------------------------------------------------------------------------
+  auth:
+    image: supabase/gotrue:v2.167.0
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      API_EXTERNAL_URL: ${API_EXTERNAL_URL}
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      GOTRUE_SITE_URL: ${SITE_URL}
+      GOTRUE_URI_ALLOW_LIST: ${SITE_URL}
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_EXP: ${JWT_EXPIRY}
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_MAILER_AUTOCONFIRM: "false"
+
+  # ---------------------------------------------------------------------------
+  # PostgREST — expone UNICAMENTE el esquema `api` (ADR-0002/0008).
+  # ---------------------------------------------------------------------------
+  rest:
+    image: postgrest/postgrest:v12.2.3
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      # Clave de la arquitectura: solo el esquema `api` es visible desde el cliente.
+      PGRST_DB_SCHEMAS: api
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+      PGRST_DB_USE_LEGACY_GUCS: "false"
+      PGRST_APP_SETTINGS_JWT_SECRET: ${JWT_SECRET}
+      PGRST_APP_SETTINGS_JWT_EXP: ${JWT_EXPIRY}
+    command: ["postgrest"]
+
+  # ---------------------------------------------------------------------------
+  # Realtime — eventos en tiempo real.
+  # ---------------------------------------------------------------------------
+  realtime:
+    image: supabase/realtime:v2.34.7
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PORT: 4000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: supabase_admin
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_NAME: ${POSTGRES_DB}
+      DB_ENC_KEY: supabaserealtime
+      API_JWT_SECRET: ${JWT_SECRET}
+      SECRET_KEY_BASE: ${JWT_SECRET}
+      ERL_AFLAGS: -proto_dist inet_tcp
+      DNS_NODES: "''"
+      RLIMIT_NOFILE: "10000"
+      APP_NAME: realtime
+      SEED_SELF_HOST: "true"
+      RUN_JANITOR: "true"
+
+  # ---------------------------------------------------------------------------
+  # Storage + imgproxy — ficheros.
+  # ---------------------------------------------------------------------------
+  storage:
+    image: supabase/storage-api:v1.14.5
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+      rest: { condition: service_started }
+      imgproxy: { condition: service_started }
+    environment:
+      ANON_KEY: ${ANON_KEY}
+      SERVICE_KEY: ${SERVICE_ROLE_KEY}
+      POSTGREST_URL: http://rest:3000
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+      DATABASE_URL: postgres://supabase_storage_admin:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      FILE_SIZE_LIMIT: "52428800"
+      STORAGE_BACKEND: file
+      FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+      TENANT_ID: stub
+      REGION: stub
+      GLOBAL_S3_BUCKET: stub
+      ENABLE_IMAGE_TRANSFORMATION: "true"
+      IMGPROXY_URL: http://imgproxy:5001
+    volumes:
+      - ./volumes/storage:/var/lib/storage
+
+  imgproxy:
+    image: darthsim/imgproxy:v3.8.0
+    restart: unless-stopped
+    environment:
+      IMGPROXY_BIND: ":5001"
+      IMGPROXY_LOCAL_FILESYSTEM_ROOT: /
+      IMGPROXY_USE_ETAG: "true"
+      IMGPROXY_ENABLE_WEBP_DETECTION: "true"
+    volumes:
+      - ./volumes/storage:/var/lib/storage
+
+  # ---------------------------------------------------------------------------
+  # postgres-meta + Studio — panel de administracion (tras el proxy, protegido).
+  # ---------------------------------------------------------------------------
+  meta:
+    image: supabase/postgres-meta:v0.84.2
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PG_META_PORT: 8080
+      PG_META_DB_HOST: db
+      PG_META_DB_PORT: 5432
+      PG_META_DB_NAME: ${POSTGRES_DB}
+      PG_META_DB_USER: supabase_admin
+      PG_META_DB_PASSWORD: ${POSTGRES_PASSWORD}
+
+  studio:
+    image: supabase/studio:latest
+    restart: unless-stopped
+    depends_on:
+      meta: { condition: service_started }
+    environment:
+      STUDIO_PG_META_URL: http://meta:8080
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      SUPABASE_URL: http://kong:8000
+      SUPABASE_PUBLIC_URL: ${SUPABASE_PUBLIC_URL}
+      SUPABASE_ANON_KEY: ${ANON_KEY}
+      SUPABASE_SERVICE_KEY: ${SERVICE_ROLE_KEY}
+      AUTH_JWT_SECRET: ${JWT_SECRET}
+
+  # ---------------------------------------------------------------------------
+  # Edge Functions (Deno) — solo terceros y webhooks (ADR-0008).
+  # ---------------------------------------------------------------------------
+  functions:
+    image: supabase/edge-runtime:v1.67.0
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      SUPABASE_URL: http://kong:8000
+      SUPABASE_ANON_KEY: ${ANON_KEY}
+      SUPABASE_SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY}
+      SUPABASE_DB_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    volumes:
+      # Las funciones (Deno) las aporta db-backend/edge en supabase/functions.
+      - ../../supabase/functions:/home/deno/functions:ro
+    command:
+      - start
+      - --main-service
+      - /home/deno/functions
+
+  # ---------------------------------------------------------------------------
+  # Web Next.js (output: standalone). Imagen construida con infra/web/Dockerfile.
+  # ---------------------------------------------------------------------------
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      kong: { condition: service_started }
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+      NEXT_PUBLIC_GLITCHTIP_DSN: ${NEXT_PUBLIC_GLITCHTIP_DSN}
+      NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+      NEXT_PUBLIC_UMAMI_SRC: ${NEXT_PUBLIC_UMAMI_SRC}
+    expose:
+      - "3000"
+
+  # ===========================================================================
+  # OBSERVABILIDAD (ADR-0003). Alertas a Telegram (ADR-0005).
+  # ===========================================================================
+
+  # --- GlitchTip (errores; compatible con SDK de Sentry) ---------------------
+  glitchtip-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: glitchtip
+      POSTGRES_USER: glitchtip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./volumes/glitchtip/db:/var/lib/postgresql/data
+
+  glitchtip-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  glitchtip-web:
+    image: glitchtip/glitchtip:v4.1
+    restart: unless-stopped
+    depends_on:
+      glitchtip-db: { condition: service_started }
+      glitchtip-redis: { condition: service_started }
+    environment:
+      DATABASE_URL: ${GLITCHTIP_DATABASE_URL}
+      SECRET_KEY: ${GLITCHTIP_SECRET_KEY}
+      REDIS_URL: redis://glitchtip-redis:6379/0
+      GLITCHTIP_DOMAIN: https://glitchtip.argos.mrtony.net
+      EMAIL_URL: ${GLITCHTIP_EMAIL_URL}
+      # Telegram: GlitchTip envia webhooks; el puente a Telegram se documenta en infra/README.
+      ENABLE_OPEN_USER_REGISTRATION: "false"
+    expose:
+      - "8080"
+
+  glitchtip-worker:
+    image: glitchtip/glitchtip:v4.1
+    restart: unless-stopped
+    depends_on:
+      glitchtip-web: { condition: service_started }
+    command: ./bin/run-celery-with-beat.sh
+    environment:
+      DATABASE_URL: ${GLITCHTIP_DATABASE_URL}
+      SECRET_KEY: ${GLITCHTIP_SECRET_KEY}
+      REDIS_URL: redis://glitchtip-redis:6379/0
+      EMAIL_URL: ${GLITCHTIP_EMAIL_URL}
+
+  # --- Umami (analitica de producto, sin cookies) ----------------------------
+  umami-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./volumes/umami/db:/var/lib/postgresql/data
+
+  umami:
+    image: ghcr.io/umami-software/umami:postgresql-v2.15.1
+    restart: unless-stopped
+    depends_on:
+      umami-db: { condition: service_started }
+    environment:
+      DATABASE_URL: ${UMAMI_DATABASE_URL}
+      DATABASE_TYPE: postgresql
+      APP_SECRET: ${UMAMI_APP_SECRET}
+    expose:
+      - "3000"
+
+# Nota: Uptime Kuma YA existe en el homelab (ADR-0003); no se despliega aqui, solo se
+# anade el monitor de argos.mrtony.net / api.argos.mrtony.net y la alerta a Telegram.

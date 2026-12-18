@@ -1,0 +1,30 @@
+{
+  "name": "@argos/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Web de Argos (publica, panel box, panel profesional Nutri/Fisio, admin). Next.js 15 App Router. Depende de @argos/core, @argos/ui, @argos/config, @argos/i18n. STUB de bootstrap (Etapa 0).",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"@argos/web: sin tests en el bootstrap de la Etapa 0\""
+  },
+  "dependencies": {
+    "@argos/core": "workspace:*",
+    "@argos/i18n": "workspace:*",
+    "@argos/ui": "workspace:*",
+    "next": "^15.1.3",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@argos/config": "workspace:*",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "typescript": "^5.7.2"
+  }
+}

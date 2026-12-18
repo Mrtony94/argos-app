@@ -1,0 +1,2 @@
+# Carpeta de db-backend (tests pgTAP de seguridad y RLS por rol).
+# devops NO escribe aqui; la CI (.github/workflows/ci.yml) recorre estos tests si existen.

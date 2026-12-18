@@ -1,0 +1,23 @@
+{
+  "name": "@argos/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Claves de traduccion de Argos (es/en como minimo). Reservado desde el dia uno: todo texto visible es una clave (CLAUDE.md). STUB de bootstrap (Etapa 0); lo rellena el agente i18n.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "echo \"@argos/i18n: sin tests en el bootstrap de la Etapa 0\""
+  },
+  "devDependencies": {
+    "@argos/config": "workspace:*",
+    "typescript": "^5.7.2"
+  }
+}

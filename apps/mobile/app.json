@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Argos",
+    "slug": "argos",
+    "scheme": "argos",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "net.mrtony.argos"
+    },
+    "ios": {
+      "bundleIdentifier": "net.mrtony.argos",
+      "supportsTablet": true
+    }
+  }
+}

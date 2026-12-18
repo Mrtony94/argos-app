@@ -21,9 +21,22 @@ out/
 *.keystore
 *.jks
 
-# Datos locales de contenedores
+# Datos locales de contenedores (el stack vive en infra/, no en docker/)
 docker/volumes/
+infra/volumes/
+infra/**/volumes/
 *.local
+
+# Artefactos nativos de Expo (se regeneran con `expo prebuild`)
+apps/mobile/android/
+apps/mobile/ios/
+
+# Artefactos de backup locales (nunca versionar volcados)
+infra/backup/out/
+*.dump
+*.sql.gz
+*.age
+*.gpg
 
 # Tests
 coverage/

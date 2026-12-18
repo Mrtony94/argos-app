@@ -1,0 +1,2 @@
+# Carpeta de db-backend/edge (Edge Functions Deno: solo terceros y webhooks, ADR-0008).
+# devops NO escribe aqui; solo crea la carpeta porque infra/compose la monta en `functions`.

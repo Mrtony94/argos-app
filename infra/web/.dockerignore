@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/.turbo
+**/.expo
+**/dist
+**/coverage
+.git
+.github
+docs
+infra/volumes
+**/*.log
+.env
+.env.*
+!.env.example

@@ -1,0 +1,27 @@
+{
+  "name": "@argos/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reglas de negocio puras + esquemas Zod + codigos de error de Argos. Sin efectos de E/S (ADR-0008, monorepo.md §3). STUB de bootstrap (Etapa 0).",
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@argos/config": "workspace:*",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

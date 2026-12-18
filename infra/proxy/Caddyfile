@@ -1,0 +1,49 @@
+# Proxy reverso de Argos (Caddy). NO SE EJECUTA EN CI.
+# Cloudflare (DNS + tunel) va DELANTE (ver infra/proxy/cloudflare.md). Caddy termina en la VM
+# y enruta a los contenedores internos. Como Cloudflare gestiona el TLS de borde y el tunel
+# llega por HTTP a la VM, aqui se usa `http://` (sin ACME); si se expone directo, cambiar a
+# TLS automatico de Caddy.
+#
+# Dominios (ADR-0004, provisional *.argos.mrtony.net):
+#   - argos.mrtony.net        -> web Next.js (contenedor web:3000)
+#   - api.argos.mrtony.net    -> Kong gateway (Auth/REST/Realtime/Storage/Functions)
+#   - studio.argos.mrtony.net -> Studio via Kong (acceso restringido)
+
+{
+	# Admin API local; sin TLS automatico porque Cloudflare termina el TLS.
+	auto_https off
+	admin off
+}
+
+# --- Web publica + paneles (Next.js) ---------------------------------------
+http://argos.mrtony.net {
+	encode zstd gzip
+	# Cabeceras de seguridad basicas (afinar con security-privacy).
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	reverse_proxy web:3000
+}
+
+# --- API (Supabase via Kong) -----------------------------------------------
+http://api.argos.mrtony.net {
+	encode zstd gzip
+	reverse_proxy kong:8000
+}
+
+# --- Studio (panel de administracion) --------------------------------------
+# Acceso ya restringido por Cloudflare Access (Zero Trust) + basic-auth en Kong.
+http://studio.argos.mrtony.net {
+	reverse_proxy kong:8000
+}
+
+# --- Observabilidad (opcional exponer; si no, solo por tunel privado) -------
+http://glitchtip.argos.mrtony.net {
+	reverse_proxy glitchtip-web:8080
+}
+
+http://umami.argos.mrtony.net {
+	reverse_proxy umami:3000
+}
