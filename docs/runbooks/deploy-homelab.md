@@ -97,7 +97,8 @@ con uso real ~8,5 GB y ~4 GB en swap (páginas frías, se dejan). Headroom real 
 | Observabilidad (GlitchTip/Umami) | ⛔ diferida (falta RAM) |
 | Build/despliegue `web` | ⛔ pendiente (build pesado) |
 | Edge Functions | ⛔ diferido (falta `main/`, ver requests/db-backend) |
-| DNS/túnel Cloudflare + proxy | ⛔ pendiente |
+| API expuesta (`api.argos` → Kong) | ✅ hecho (túnel directo a Kong, 2026-12-18) |
+| `argos` → web expuesta | ⛔ pendiente (web sin construir) |
 | Backups + restauración probada | ⛔ pendiente (criterio de salida) |
 
 ---
@@ -130,7 +131,18 @@ Luego `docker compose up -d kong auth rest realtime storage imgproxy meta`.
 Contenedores con `restart: unless-stopped`, Docker habilitado, CT con `onboot=1` → sobreviven a
 reinicio del nodo. `functions` quedó parado a propósito (no se auto-reiniciará hasta el próximo `up`).
 
+### Exposición de la API (2026-12-18)
+`api.argos.mrtony.net` se publica por el **túnel Cloudflare `Proxmox-Homelab`** (cloudflared en
+CT105) apuntando **directo a Kong** `http://192.168.0.150:8000` (Kong enruta por path `/auth`,
+`/rest`, `/storage`…; no hace falta NPM). Se añadió 1 *public hostname* al ingress del túnel
+(PUT `/accounts/{acc}/cfd_tunnel/{tun}/configurations` **preservando** las 16 rutas previas +
+catch-all) y un **CNAME** `api.argos.mrtony.net → <tun>.cfargotunnel.com` proxied. El WAF geo-ES
+ya cubría el host; **ningún Cloudflare Access** lo tapa (solo `stats`/`homelab`). Verificado el
+tramo interno CT105→Kong (200); **no es verificable desde la LAN** por el hairpin/split-horizon
+de `*.mrtony.net` → probar desde fuera (móvil con datos). `argos.mrtony.net`→web queda pendiente
+(web sin construir); acceso LAN a `api.argos`, opcional, requeriría entrada split-horizon en AdGuard.
+
 ### Pendiente para cerrar Etapa 0
-DNS+proxy (api.argos → Kong; argos → web), build de `web`, GlitchTip (criterio de salida de
-errores, bloqueado por RAM), backups cifrados al NAS + ensayo de restauración, y formalizar
-**ADR-0010** (LXC recortado + observabilidad diferida).
+Build + exposición de `web` (`argos.mrtony.net`), GlitchTip (criterio de salida de
+errores, bloqueado por RAM), backups cifrados al NAS + ensayo de restauración, y Edge Functions
+(`main/`). (ADR-0010 ya formalizada: LXC recortado + observabilidad diferida.)
