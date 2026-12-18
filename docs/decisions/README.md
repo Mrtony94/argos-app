@@ -14,3 +14,4 @@ Formato: Estado · Fecha · Contexto · Decisión · Consecuencias · Alternativ
 | [0007](ADR-0007-codigo-github-apk-local.md) | Código en GitHub + build de APK local | Aceptada |
 | [0008](ADR-0008-modelo-acceso-datos.md) | Modelo de acceso a datos (`api`, RPC, Edge Functions, idempotencia, multi-box) | Aceptada |
 | [0009](ADR-0009-decisiones-seguridad-etapa0.md) | Decisiones de seguridad de la Etapa 0 (2FA, captcha, retención, dudas de BD) | Aceptada |
+| [0010](ADR-0010-lxc-recortado-observabilidad-diferida.md) | Despliegue en LXC recortado + observabilidad diferida (revisa 0001) | Aceptada |

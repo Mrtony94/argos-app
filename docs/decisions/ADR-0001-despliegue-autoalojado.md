@@ -1,8 +1,10 @@
 # ADR-0001: Despliegue auto-alojado en el homelab
 
-- Estado: Aceptada
+- Estado: Aceptada (revisada en parte)
 - Fecha: 2026-12-18
 - Decididor: Tony (propietario del proyecto)
+- Revisada por: **ADR-0010** — la parte de "VM dedicada 8 GB" se sustituye por **LXC recortado**
+  (RAM del nodo); el resto (todo auto-alojado) sigue vigente.
 
 ## Contexto
 
