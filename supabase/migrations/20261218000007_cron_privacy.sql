@@ -82,18 +82,33 @@ revoke all on function private.purge_expired_clinical() from public;
 -- ---------------------------------------------------------------------------
 -- Programacion (solo si pg_cron esta disponible).
 -- ---------------------------------------------------------------------------
+-- IDEMPOTENCIA REAL (ver docs/requests/db-backend.md §A, primer despliegue real):
+--   * `perform cron.unschedule('x') where exists(...)` NO es seguro: en un SELECT/PERFORM sin
+--     FROM, Postgres evalua la funcion de la lista de seleccion aunque el WHERE sea falso, asi
+--     que des-programa un job inexistente y aborta con "could not find valid entry for job" en
+--     una BD limpia. Por eso solo des-programamos tras comprobar su existencia en cron.job.
+--   * En el pg_cron de supabase/postgres 15.8, `cron.schedule` NO deduplica por jobname (crea
+--     duplicados). Por eso des-programamos por jobid TODAS las entradas previas de ESTOS dos
+--     jobnames antes de volver a crearlos (sin tocar otros jobs). Resultado: tras la migracion
+--     queda EXACTAMENTE la lista de abajo, y es re-ejecutable sin error ni duplicados.
 do $$
+declare
+  r record;
 begin
   if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    -- Limpieza: des-programa por jobid cualquier entrada previa de estos jobs (evita duplicados).
+    for r in
+      select jobid from cron.job
+      where jobname in ('argos_purge_revoked_health', 'argos_purge_expired_clinical')
+    loop
+      perform cron.unschedule(r.jobid);
+    end loop;
+
     -- borrado por revocacion: cada hora (garantiza < 24h holgadamente).
-    perform cron.unschedule('argos_purge_revoked_health')
-      where exists (select 1 from cron.job where jobname = 'argos_purge_revoked_health');
     perform cron.schedule('argos_purge_revoked_health', '0 * * * *',
       $cmd$ select private.purge_revoked_health(); $cmd$);
 
     -- retencion clinica: diario 03:30.
-    perform cron.unschedule('argos_purge_expired_clinical')
-      where exists (select 1 from cron.job where jobname = 'argos_purge_expired_clinical');
     perform cron.schedule('argos_purge_expired_clinical', '30 3 * * *',
       $cmd$ select private.purge_expired_clinical(); $cmd$);
   else
