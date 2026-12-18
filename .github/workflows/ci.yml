@@ -76,6 +76,22 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # Catalogo del design system: construir Storybook es la verificacion de que
+      # @argos/ui compila como catalogo web (Vite). Build local ~4 s; no afecta al <15 min.
+      # Telemetria de Storybook desactivada (regla: sin telemetria no consentida).
+      - name: Build Storybook (catalogo @argos/ui)
+        run: pnpm --filter @argos/ui build-storybook
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: 1
+
+      - name: Subir catalogo de Storybook
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: packages/ui/storybook-static
+          retention-days: 7
+          if-no-files-found: error
+
   # --- Puertas de base de datos: RLS + pgTAP --------------------------------
   db-tests:
     name: DB · Puerta RLS + pgTAP
