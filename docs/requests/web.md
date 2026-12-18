@@ -43,3 +43,59 @@ implementación **DOM** (ficheros `.tsx`). Para montarlo en `apps/web` (Next.js 
 
 Todo texto que pasas a los componentes debe venir ya traducido desde `@argos/i18n`: el DS no
 lleva literales.
+
+---
+
+# Petición de `devops` — `apps/web` bloquea el job `quality` de CI (Etapa 0 · cierre de CI)
+
+De: `devops`. Fecha: 2026-12-18. Rama: `etapa0/cierre-ci`.
+
+Al arreglar el paso "Instalar pnpm" del job `quality`, la CI ya avanza hasta `lint`/
+`typecheck`/`build`, y ahí **`@argos/web` falla con 3 errores pre-existentes** (ya están en
+`main`, no los he introducido yo; mi único cambio de dependencias es añadir el importer de
+`packages/db` al lockfile, sin tocar versiones). Son de **tu carpeta** (`apps/web`), por eso
+no los parcheo. Reproducido en local con `pnpm lint`/`typecheck`/`build`:
+
+## 1. `lint` — `@typescript-eslint/triple-slash-reference` en `apps/web/next-env.d.ts`
+```
+apps/web/next-env.d.ts
+  3:1  error  Do not use a triple slash reference for ./.next/types/routes.d.ts,
+             use `import` style instead  @typescript-eslint/triple-slash-reference
+```
+`next-env.d.ts` es un fichero **generado por Next** ("This file should not be edited") y está
+**commiteado**. Opciones de arreglo (elige una, en tu carpeta):
+- Ignorarlo en el lint de la web: en `apps/web/eslint.config.mjs`, además de reexportar la
+  config compartida, añade un bloque `{ ignores: ["next-env.d.ts"] }`.
+- O deja de versionarlo: Next lo regenera en cada build (habría que quitarlo de git; el
+  `.gitignore` raíz no es mi carpeta, avísame si quieres que lo ignore yo).
+- Alternativa de alcance mayor: añadir `**/next-env.d.ts` a `ignores` en
+  `packages/config/eslint.config.mjs` (afecta a todo el repo; coordínalo con quien lleve
+  `packages/config`).
+
+## 2. `typecheck` — `ReactNode`/`ReactPortal` (@types/react)
+```
+apps/web/...: Type 'ReactElement<...>' is not assignable to type 'ReactNode'.
+  Property 'children' is missing in type 'ReactElement<...>' but required in type 'ReactPortal'.
+```
+
+## 3. `build` (next build) — tipo inferido no portable en `RootLayout`
+```
+apps/web: Type error: The inferred type of 'RootLayout' cannot be named without a reference to
+'.pnpm/@types+react@18.3.33/node_modules/@types/react'. This is likely not portable.
+A type annotation is necessary.
+  export default function RootLayout({ children }: { children: ReactNode }) {
+```
+Los puntos 2 y 3 huelen a desajuste de **`@types/react`** (resuelto a `18.3.33`) y/o a que el
+`tsconfig.base.json` compartido lleva `"declaration": true`, que obliga a TS a "nombrar" el
+tipo inferido de `RootLayout` y revienta en el monorepo. Posibles arreglos (en tu carpeta):
+- Anotar explícitamente el retorno de `RootLayout` (p. ej. `: React.ReactNode` / `JSX.Element`).
+- Fijar una versión concreta y consistente de `@types/react`/`@types/react-dom` en `apps/web`.
+- En `apps/web/tsconfig.json`, desactivar el emit de declaraciones para la app
+  (`"declaration": false`, `"composite": false`) — una app Next no publica tipos.
+  (Si el origen real es `tsconfig.base.json` en `packages/config`, coordínalo con su dueño; yo
+  no edito esa carpeta.)
+
+**Estado de la puerta:** `secrets-scan`, `db-tests` (RLS + pgTAP) y el resto de paquetes
+(`@argos/core`, `@argos/ui`: 40 tests en verde) están bien; **solo `@argos/web` deja el job
+`quality` en rojo**. Hasta que arregles estos 3 puntos, `main` no puede quedar 100% verde.
+Cuando los tengas, avísame o al director y re-corremos la CI.

@@ -42,10 +42,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Sin input `version`: pnpm/action-setup lee `packageManager` del package.json raiz
+      # (pnpm@9.15.0). Fijar aqui tambien la version causaba "Multiple versions of pnpm specified".
       - name: Instalar pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - name: Instalar Node 22
         uses: actions/setup-node@v4
@@ -81,37 +81,41 @@ jobs:
     name: DB · Puerta RLS + pgTAP
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Imagen de Supabase: trae pgTAP y las extensiones del ecosistema (pgsodium, pg_cron,
+    # postgis, supabase_vault) ya precargadas, y los roles/esquema `auth` que esperan las
+    # migraciones. Asi la puerta pgTAP corre de verdad (antes se omitia sobre `postgres:15`).
+    # Usamos la base por defecto `postgres` para que cron.database_name de la imagen coincida.
     services:
       postgres:
-        image: postgres:15
+        image: supabase/postgres:15.8.1.020
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: argos_test
+          POSTGRES_DB: postgres
         ports:
           - 5432:5432
         options: >-
           --health-cmd "pg_isready -U postgres"
           --health-interval 10s
           --health-timeout 5s
-          --health-retries 10
+          --health-retries 30
     env:
       PGHOST: localhost
       PGPORT: "5432"
       PGUSER: postgres
       PGPASSWORD: postgres
-      PGDATABASE: argos_test
+      PGDATABASE: postgres
     steps:
       - uses: actions/checkout@v4
 
       - name: Instalar cliente de Postgres
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
 
-      - name: Aplicar migraciones (si las hay)
+      - name: Aplicar migraciones (db-backend)
         run: |
           shopt -s nullglob
           migs=(supabase/migrations/*.sql)
           if [ ${#migs[@]} -eq 0 ]; then
-            echo "Sin migraciones todavia (Etapa 0 temprana): se omite. La puerta se activa cuando db-backend las anada."
+            echo "Sin migraciones todavia: se omite."
           else
             for f in "${migs[@]}"; do
               echo "Aplicando $f"
@@ -122,16 +126,22 @@ jobs:
       - name: Puerta RLS (ninguna tabla privada sin RLS)
         run: psql -v ON_ERROR_STOP=1 -f infra/ci/rls-check.sql
 
-      - name: pgTAP (placeholder hasta que db-backend anada tests)
+      # Puerta pgTAP REAL. Recorre security/ y db/ (glob **). Los tests son tolerantes
+      # (se omiten con \if si aun no hay tablas), pero ya hay esquema, asi que corren de verdad.
+      # Primera ejecucion real del SQL de db-backend: si falla por un bug de esquema, el error
+      # sale aqui; NO se parchea desde devops (no es su carpeta) -> se anota en
+      # docs/requests/db-backend.md. Bloqueante: la puerta es real.
+      - name: pgTAP (seguridad + datos)
         run: |
-          shopt -s nullglob
-          tests=(supabase/tests/*.sql)
+          shopt -s globstar nullglob
+          tests=(supabase/tests/**/*.sql)
           if [ ${#tests[@]} -eq 0 ]; then
-            echo "Sin tests pgTAP todavia: placeholder OK (no falla)."
-          else
-            psql -v ON_ERROR_STOP=1 -c "create extension if not exists pgtap;"
-            for t in "${tests[@]}"; do
-              echo "pgTAP: $t"
-              psql -v ON_ERROR_STOP=1 -f "$t"
-            done
+            echo "Sin tests pgTAP todavia: no hay nada que ejecutar."
+            exit 0
           fi
+          psql -v ON_ERROR_STOP=1 -c "create extension if not exists pgtap;"
+          for t in "${tests[@]}"; do
+            echo "::group::pgTAP $t"
+            psql -v ON_ERROR_STOP=1 -f "$t"
+            echo "::endgroup::"
+          done
