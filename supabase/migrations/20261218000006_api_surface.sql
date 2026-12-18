@@ -11,6 +11,14 @@
 -- exponen como SECURITY DEFINER (security_invoker por defecto = off) y filtran por box/usuario
 -- en su propio WHERE con auth.uid()/claims; no pueden ser security_invoker porque eso exigiria
 -- conceder SELECT sobre las tablas privadas. Las tablas conservan RLS (defensa en profundidad).
+--
+-- IMPORTANTE (regla de PostgreSQL): el usuario de una vista debe poder EJECUTAR todas las
+-- funciones referenciadas en el CUERPO de la vista, aunque la vista sea definer para el acceso
+-- a tablas. Por tanto, estas vistas NO pueden llamar a helpers de `private` (eso obligaria a
+-- dar USAGE sobre `private` a `authenticated`, prohibido por el test 02 / amenaza T-06): la
+-- logica del claim `box_roles` se INLINEA con funciones de pg_catalog (current_setting + jsonb).
+-- Los helpers private.* siguen usandose en las politicas RLS y en las RPC security definer, que
+-- se evaluan en contexto del propietario, donde si son ejecutables.
 -- ALCANCE: solo vistas/RPC sobre el nucleo. Los RPC de producto (book_class, submit_result,
 -- publish_workout, etc.) y sus vistas (my_results, ...) son ETAPA 1 (ver docs/requests/*).
 -- =============================================================================
@@ -47,14 +55,39 @@ create or replace view api.my_consents as
   where user_id = auth.uid();
 
 -- El owner ve QUE consintio cada socio de su box (tipo/version/fechas), NO el contenido.
+--
+-- Nota de permisos (PostgreSQL): el USUARIO de una vista debe poder EJECUTAR todas las
+-- funciones usadas en el CUERPO de la vista, aunque la vista sea definer (owner) para el
+-- acceso a tablas. Por eso NO llamamos aqui a private.is_box_owner (exigiria conceder a
+-- `authenticated` USAGE sobre el esquema `private` + EXECUTE, violando la invariante T-06 /
+-- test security/02). En su lugar inlineamos el chequeo del claim `box_roles` (solo
+-- current_setting + funciones jsonb de pg_catalog, ejecutables por cualquier rol). La lectura
+-- de app.consents corre en contexto del propietario de la vista (defensa en profundidad RLS
+-- intacta; el cliente nunca accede a la tabla directamente).
 create or replace view api.box_consents as
   select c.id, c.box_id, c.user_id, c.type, c.version, c.granted_at, c.revoked_at
   from app.consents c
-  where private.is_box_owner(c.box_id);
+  where exists (
+    select 1
+    from jsonb_array_elements(
+      coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb -> 'box_roles', '[]'::jsonb)
+    ) e
+    where (e->>'box_id')::uuid = c.box_id
+      and (e->>'role') = 'owner'
+      and coalesce(e->>'status', 'active') = 'active'
+  );
 
 -- Vista de salud del coach: zona + restricciones estructuradas, SIN texto libre (test 04).
 -- Solo filas de socios que el coach atiende (coach_ref_id) en su box y con consentimiento
 -- de salud vigente. El acceso cae en cuanto se revoca el consentimiento o cambia el coach.
+--
+-- Nota de permisos (igual que api.box_consents): no llamamos a private.is_box_coach ni a
+-- private.has_active_consent desde el cuerpo de la vista, porque el usuario de la vista
+-- tendria que poder ejecutarlas (y eso exigiria USAGE sobre `private` para `authenticated`,
+-- rompiendo la invariante T-06 / test security/02). Inlineamos: (1) el claim de coach del box
+-- con funciones de pg_catalog, (2) la relacion coach->socio y (3) el consentimiento vigente
+-- como EXISTS sobre tablas, leidas en contexto del propietario de la vista (RLS intacta como
+-- defensa en profundidad; el cliente nunca toca las tablas).
 create or replace view api.health_coach_view as
   select
     hf.user_id,
@@ -65,9 +98,17 @@ create or replace view api.health_coach_view as
     hf.review_at
   from health.health_flags hf
   where
-    -- el solicitante es coach activo del box
-    private.is_box_coach(hf.box_id)
-    -- y es el coach que atiende a ese socio
+    -- (1) el solicitante es coach activo del box (claim box_roles del JWT)
+    exists (
+      select 1
+      from jsonb_array_elements(
+        coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb -> 'box_roles', '[]'::jsonb)
+      ) e
+      where (e->>'box_id')::uuid = hf.box_id
+        and (e->>'role') = 'coach'
+        and coalesce(e->>'status', 'active') = 'active'
+    )
+    -- (2) y es el coach que atiende a ese socio
     and exists (
       select 1 from app.box_members am
       where am.box_id = hf.box_id
@@ -75,8 +116,15 @@ create or replace view api.health_coach_view as
         and am.coach_ref_id = auth.uid()
         and am.status = 'active'
     )
-    -- y hay consentimiento de salud vigente
-    and private.has_active_consent(hf.user_id, hf.box_id, 'health_coach');
+    -- (3) y hay consentimiento de salud vigente
+    and exists (
+      select 1 from app.consents c
+      where c.user_id = hf.user_id
+        and c.box_id  = hf.box_id
+        and c.type    = 'health_coach'
+        and c.granted_at is not null
+        and c.revoked_at is null
+    );
 
 -- Concesion de lectura: solo por estas vistas (api). anon no ve nada privado.
 grant select on api.my_boxes, api.my_profile, api.my_consents,
